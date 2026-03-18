@@ -87,16 +87,14 @@ class Company extends \Faker\Provider\Company
 
     /**
      * Generates a french catch phrase.
-     *
-     * @return string
      */
-    public function catchPhrase()
+    public function catchPhrase(): string
     {
         do {
             $format = static::randomElement(static::$catchPhraseFormats);
             $catchPhrase = ucfirst($this->generator->parse($format));
 
-            if ($this->isCatchPhraseValid($catchPhrase)) {
+            if (static::isCatchPhraseValid($catchPhrase)) {
                 break;
             }
         } while (true);
@@ -108,10 +106,8 @@ class Company extends \Faker\Provider\Company
      * Generates a siret number (14 digits) that passes the Luhn check.
      *
      * @see http://fr.wikipedia.org/wiki/Syst%C3%A8me_d'identification_du_r%C3%A9pertoire_des_%C3%A9tablissements
-     *
-     * @return string
      */
-    public function siret($formatted = true)
+    public function siret($formatted = true): string
     {
         $siret = self::siren(false);
         $nicFormat = static::randomElement(static::$siretNicFormats);
@@ -119,7 +115,7 @@ class Company extends \Faker\Provider\Company
         $siret .= Luhn::computeCheckDigit($siret);
 
         if ($formatted) {
-            $siret = substr($siret, 0, 3) . ' ' . substr($siret, 3, 3) . ' ' . substr($siret, 6, 3) . ' ' . substr($siret, 9, 5);
+            return substr($siret, 0, 3) . ' ' . substr($siret, 3, 3) . ' ' . substr($siret, 6, 3) . ' ' . substr($siret, 9, 5);
         }
 
         return $siret;
@@ -129,16 +125,14 @@ class Company extends \Faker\Provider\Company
      * Generates a siren number (9 digits) that passes the Luhn check.
      *
      * @see http://fr.wikipedia.org/wiki/Syst%C3%A8me_d%27identification_du_r%C3%A9pertoire_des_entreprises
-     *
-     * @return string
      */
-    public static function siren($formatted = true)
+    public static function siren($formatted = true): string
     {
         $siren = self::numerify('%#######');
         $siren .= Luhn::computeCheckDigit($siren);
 
         if ($formatted) {
-            $siren = substr($siren, 0, 3) . ' ' . substr($siren, 3, 3) . ' ' . substr($siren, 6, 3);
+            return substr($siren, 0, 3) . ' ' . substr($siren, 3, 3) . ' ' . substr($siren, 6, 3);
         }
 
         return $siren;
@@ -156,12 +150,12 @@ class Company extends \Faker\Provider\Company
      *
      * @return bool (true if valid, false otherwise)
      */
-    protected static function isCatchPhraseValid($catchPhrase)
+    protected static function isCatchPhraseValid($catchPhrase): bool
     {
         foreach (static::$wordsWhichShouldNotAppearTwice as $word) {
             // Fastest way to check if a piece of word does not appear twice.
-            $beginPos = strpos($catchPhrase, $word);
-            $endPos = strrpos($catchPhrase, $word);
+            $beginPos = strpos($catchPhrase, (string) $word);
+            $endPos = strrpos($catchPhrase, (string) $word);
 
             if ($beginPos !== false && $beginPos != $endPos) {
                 return false;

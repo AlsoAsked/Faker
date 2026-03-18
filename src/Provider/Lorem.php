@@ -83,10 +83,8 @@ class Lorem extends Base
      * @param int  $nbWords         around how many words the sentence should contain
      * @param bool $variableNbWords set to false if you want exactly $nbWords returned,
      *                              otherwise $nbWords may vary by +/-40% with a minimum of 1
-     *
-     * @return string
      */
-    public static function sentence($nbWords = 6, $variableNbWords = true)
+    public static function sentence($nbWords = 6, $variableNbWords = true): string
     {
         if ($nbWords <= 0) {
             return '';
@@ -131,10 +129,8 @@ class Lorem extends Base
      * @param int  $nbSentences         around how many sentences the paragraph should contain
      * @param bool $variableNbSentences set to false if you want exactly $nbSentences returned,
      *                                  otherwise $nbSentences may vary by +/-40% with a minimum of 1
-     *
-     * @return string
      */
-    public static function paragraph($nbSentences = 3, $variableNbSentences = true)
+    public static function paragraph($nbSentences = 3, $variableNbSentences = true): string
     {
         if ($nbSentences <= 0) {
             return '';
@@ -175,10 +171,8 @@ class Lorem extends Base
      * @example 'Sapiente sunt omnis. Ut pariatur ad autem ducimus et. Voluptas rem voluptas sint modi dolorem amet.'
      *
      * @param int $maxNbChars Maximum number of characters the text should contain (minimum 5)
-     *
-     * @return string
      */
-    public static function text($maxNbChars = 200)
+    public static function text($maxNbChars = 200): string
     {
         if ($maxNbChars < 5) {
             throw new \InvalidArgumentException('text() can only generate text of at least 5 characters');
@@ -221,7 +215,7 @@ class Lorem extends Base
         return implode('', $text);
     }
 
-    protected static function randomizeNbElements($nbElements)
+    protected static function randomizeNbElements($nbElements): int
     {
         return (int) ($nbElements * self::numberBetween(60, 140) / 100) + 1;
     }

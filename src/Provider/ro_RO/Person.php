@@ -115,7 +115,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string 13 digits CNP code
      */
-    public function cnp($gender = null, $dateOfBirth = null, $county = null, $isResident = true)
+    public function cnp($gender = null, $dateOfBirth = null, $county = null, $isResident = true): string
     {
         $genders = [Person::GENDER_MALE, Person::GENDER_FEMALE];
 
@@ -135,7 +135,7 @@ class Person extends \Faker\Provider\Person
             $countyCode = static::$cnpCountyCodes[$county];
         }
 
-        $cnp = (string) $this->getGenderDigit($date, $gender, $isResident)
+        $cnp = static::getGenderDigit($date, $gender, $isResident)
             . $date->format('ymd')
             . $countyCode
             . static::numerify('##%')
@@ -196,10 +196,8 @@ class Person extends \Faker\Provider\Person
      *
      * @param bool   $isResident
      * @param string $gender
-     *
-     * @return int
      */
-    protected static function getGenderDigit(\DateTime $dateOfBirth, $gender, $isResident)
+    protected static function getGenderDigit(\DateTime $dateOfBirth, $gender, $isResident): int
     {
         if (!$isResident) {
             return 9;
@@ -235,7 +233,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return int checksum digit
      */
-    protected function getChecksumDigit($value)
+    protected function getChecksumDigit($value): int
     {
         $checkNumber = 279146358279;
 

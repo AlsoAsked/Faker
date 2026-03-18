@@ -10,10 +10,7 @@ use Faker\ValidGenerator;
 
 class Base
 {
-    /**
-     * @var \Faker\Generator
-     */
-    protected $generator;
+    protected \Faker\Generator $generator;
 
     /**
      * @var \Faker\UniqueGenerator
@@ -27,20 +24,16 @@ class Base
 
     /**
      * Returns a random number between 0 and 9
-     *
-     * @return int
      */
-    public static function randomDigit()
+    public static function randomDigit(): int
     {
         return Extension\Helper::randomNumberBetween(0, 9);
     }
 
     /**
      * Returns a random number between 1 and 9
-     *
-     * @return int
      */
-    public static function randomDigitNotNull()
+    public static function randomDigitNotNull(): int
     {
         return Extension\Helper::randomNumberBetween(1, 9);
     }
@@ -72,10 +65,8 @@ class Base
      * @param bool $strict   Whether the returned number should have exactly $nbDigits
      *
      * @example 79907610
-     *
-     * @return int
      */
-    public static function randomNumber($nbDigits = null, $strict = false)
+    public static function randomNumber($nbDigits = null, $strict = false): int
     {
         if (!is_bool($strict)) {
             throw new \InvalidArgumentException('randomNumber() generates numbers of fixed width. To generate numbers between two boundaries, use numberBetween() instead.');
@@ -105,10 +96,8 @@ class Base
      * @param float|int $max
      *
      * @example 48.8932
-     *
-     * @return float
      */
-    public static function randomFloat($nbMaxDecimals = null, $min = 0, $max = null)
+    public static function randomFloat($nbMaxDecimals = null, $min = 0, $max = null): float
     {
         if (null === $nbMaxDecimals) {
             $nbMaxDecimals = static::randomDigit();
@@ -138,10 +127,8 @@ class Base
      * @param int $int2 defaults to 32 bit max integer, ie 2147483647
      *
      * @example 79907610
-     *
-     * @return int
      */
-    public static function numberBetween($int1 = 0, $int2 = 2147483647)
+    public static function numberBetween($int1 = 0, $int2 = 2147483647): int
     {
         $min = $int1 < $int2 ? $int1 : $int2;
         $max = $int1 < $int2 ? $int2 : $int1;
@@ -159,20 +146,16 @@ class Base
 
     /**
      * Returns a random letter from a to z
-     *
-     * @return string
      */
-    public static function randomLetter()
+    public static function randomLetter(): string
     {
         return chr(Extension\Helper::randomNumberBetween(97, 122));
     }
 
     /**
      * Returns a random ASCII character (excluding accents and special chars)
-     *
-     * @return string
      */
-    public static function randomAscii()
+    public static function randomAscii(): string
     {
         return chr(Extension\Helper::randomNumberBetween(33, 126));
     }
@@ -191,7 +174,7 @@ class Base
      *
      * @return array New array with $count elements from $array
      */
-    public static function randomElements($array = ['a', 'b', 'c'], $count = 1, $allowDuplicates = false)
+    public static function randomElements($array = ['a', 'b', 'c'], $count = 1, $allowDuplicates = false): array
     {
         $elements = $array;
 
@@ -352,13 +335,13 @@ class Base
      *
      * @return array The shuffled set
      */
-    public static function shuffleArray($array = [])
+    public static function shuffleArray($array = []): array
     {
         $shuffledArray = [];
         $i = 0;
         reset($array);
 
-        foreach ($array as $key => $value) {
+        foreach ($array as $value) {
             if ($i == 0) {
                 $j = 0;
             } else {
@@ -395,7 +378,7 @@ class Base
      *
      * @return string The shuffled set
      */
-    public static function shuffleString($string = '', $encoding = 'UTF-8')
+    public static function shuffleString($string = '', $encoding = 'UTF-8'): string
     {
         if (function_exists('mb_strlen')) {
             // UTF8-safe str_split()
@@ -412,7 +395,7 @@ class Base
         return implode('', static::shuffleArray($array));
     }
 
-    private static function replaceWildcard($string, $wildcard, $callback)
+    private static function replaceWildcard($string, string $wildcard, $callback)
     {
         if (($pos = strpos($string, $wildcard)) === false) {
             return $string;
@@ -464,9 +447,8 @@ class Base
                 $string[$toReplace[$i]] = $numbers[$i];
             }
         }
-        $string = self::replaceWildcard($string, '%', [static::class, 'randomDigitNotNull']);
 
-        return $string;
+        return self::replaceWildcard($string, '%', [static::class, 'randomDigitNotNull']);
     }
 
     /**
@@ -491,9 +473,7 @@ class Base
      */
     public static function bothify($string = '## ??')
     {
-        $string = self::replaceWildcard($string, '*', static function () {
-            return Extension\Helper::randomNumberBetween(0, 1) === 1 ? '#' : '?';
-        });
+        $string = self::replaceWildcard($string, '*', static fn() => Extension\Helper::randomNumberBetween(0, 1) === 1 ? '#' : '?');
 
         return static::lexify(static::numerify($string));
     }
@@ -507,7 +487,7 @@ class Base
      *
      * @return string
      */
-    public static function asciify($string = '****')
+    public static function asciify($string = '****'): ?string
     {
         return preg_replace_callback('/\*/u', [static::class, 'randomAscii'], $string);
     }
@@ -536,10 +516,8 @@ class Base
      * @see https://github.com/icomefromthenet/ReverseRegex for a more robust implementation
      *
      * @param string $regex A regular expression (delimiters are optional)
-     *
-     * @return string
      */
-    public static function regexify($regex = '')
+    public static function regexify($regex = ''): string
     {
         // ditch the anchors
         $regex = preg_replace('/^\/?\^?/', '', $regex);
@@ -551,29 +529,17 @@ class Base
         $regex = preg_replace('/(?<!\\\)\*/', '{0,' . static::randomDigitNotNull() . '}', $regex);
         $regex = preg_replace('/(?<!\\\)\+/', '{1,' . static::randomDigitNotNull() . '}', $regex);
         // [12]{1,2} becomes [12] or [12][12]
-        $regex = preg_replace_callback('/(\[[^\]]+\])\{(\d+),(\d+)\}/', static function ($matches) {
-            return str_repeat($matches[1], Base::randomElement(range($matches[2], $matches[3])));
-        }, $regex);
+        $regex = preg_replace_callback('/(\[[^\]]+\])\{(\d+),(\d+)\}/', static fn($matches) => str_repeat($matches[1], Base::randomElement(range($matches[2], $matches[3]))), $regex);
         // (12|34){1,2} becomes (12|34) or (12|34)(12|34)
-        $regex = preg_replace_callback('/(\([^\)]+\))\{(\d+),(\d+)\}/', static function ($matches) {
-            return str_repeat($matches[1], Base::randomElement(range($matches[2], $matches[3])));
-        }, $regex);
+        $regex = preg_replace_callback('/(\([^\)]+\))\{(\d+),(\d+)\}/', static fn($matches) => str_repeat($matches[1], Base::randomElement(range($matches[2], $matches[3]))), $regex);
         // A{1,2} becomes A or AA or \d{3} becomes \d\d\d
-        $regex = preg_replace_callback('/(\\\?.)\{(\d+),(\d+)\}/', static function ($matches) {
-            return str_repeat($matches[1], Base::randomElement(range($matches[2], $matches[3])));
-        }, $regex);
+        $regex = preg_replace_callback('/(\\\?.)\{(\d+),(\d+)\}/', static fn($matches) => str_repeat($matches[1], Base::randomElement(range($matches[2], $matches[3]))), $regex);
         // (this|that) becomes 'this' or 'that'
-        $regex = preg_replace_callback('/\((.*?)\)/', static function ($matches) {
-            return Base::randomElement(explode('|', str_replace(['(', ')'], '', $matches[1])));
-        }, $regex);
+        $regex = preg_replace_callback('/\((.*?)\)/', static fn($matches) => Base::randomElement(explode('|', str_replace(['(', ')'], '', $matches[1]))), $regex);
         // All A-F inside of [] become ABCDEF
-        $regex = preg_replace_callback('/\[([^\]]+)\]/', static function ($matches) {
-            return '[' . preg_replace_callback('/(\w|\d)\-(\w|\d)/', static function ($range) {
-                return implode('', range($range[1], $range[2]));
-            }, $matches[1]) . ']';
-        }, $regex);
+        $regex = preg_replace_callback('/\[([^\]]+)\]/', static fn($matches) => '[' . preg_replace_callback('/(\w|\d)\-(\w|\d)/', static fn($range) => implode('', range($range[1], $range[2])), $matches[1]) . ']', $regex);
         // All [ABC] become B (or A or C)
-        $regex = preg_replace_callback('/\[([^\]]+)\]/', static function ($matches) {
+        $regex = preg_replace_callback('/\[([^\]]+)\]/', static function (array $matches) {
             // remove backslashes (that are not followed by another backslash) because they are escape characters
             $match = preg_replace('/\\\(?!\\\)/', '', $matches[1]);
             $randomElement = Base::randomElement(str_split($match));
@@ -597,10 +563,9 @@ class Base
         // remove remaining single backslashes
         $regex = str_replace('\\\\', '[:escaped_backslash:]', $regex);
         $regex = str_replace('\\', '', $regex);
-        $regex = str_replace('[:escaped_backslash:]', '\\', $regex);
 
         // phew
-        return $regex;
+        return str_replace('[:escaped_backslash:]', '\\', $regex);
     }
 
     /**
@@ -608,10 +573,8 @@ class Base
      * Uses mb_string extension if available.
      *
      * @param string $string String that should be converted to lowercase
-     *
-     * @return string
      */
-    public static function toLower($string = '')
+    public static function toLower($string = ''): string
     {
         return extension_loaded('mbstring') ? mb_strtolower($string, 'UTF-8') : strtolower($string);
     }
@@ -621,10 +584,8 @@ class Base
      * Uses mb_string extension if available.
      *
      * @param string $string String that should be converted to uppercase
-     *
-     * @return string
      */
-    public static function toUpper($string = '')
+    public static function toUpper($string = ''): string
     {
         return extension_loaded('mbstring') ? mb_strtoupper($string, 'UTF-8') : strtoupper($string);
     }
@@ -704,7 +665,7 @@ class Base
      *
      * @return ValidGenerator A proxy class returning only valid values
      */
-    public function valid($validator = null, $maxRetries = 10000)
+    public function valid($validator = null, $maxRetries = 10000): \Faker\ValidGenerator
     {
         return new ValidGenerator($this->generator, $validator, $maxRetries);
     }

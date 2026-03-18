@@ -40,8 +40,6 @@ class Image extends Base
      * @param string|null $word
      * @param bool        $gray
      * @param string      $format
-     *
-     * @return string
      */
     public static function imageUrl(
         $width = 640,
@@ -51,7 +49,7 @@ class Image extends Base
         $word = null,
         $gray = false,
         $format = 'png'
-    ) {
+    ): string {
         trigger_deprecation(
             'fakerphp/faker',
             '1.20',
@@ -122,7 +120,7 @@ class Image extends Base
             'Provider is deprecated and will no longer be available in Faker 2. Please use a custom provider instead',
         );
 
-        $dir = null === $dir ? sys_get_temp_dir() : $dir; // GNU/Linux / OS X / Windows compatible
+        $dir ??= sys_get_temp_dir(); // GNU/Linux / OS X / Windows compatible
 
         // Validate directory path
         if (!is_dir($dir) || !is_writable($dir)) {

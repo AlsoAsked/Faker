@@ -8,10 +8,8 @@ class Uuid extends Base
      * Generate name based md5 UUID (version 3).
      *
      * @example '7e57d004-2b97-0e7a-b45f-5387367791cd'
-     *
-     * @return string
      */
-    public static function uuid()
+    public static function uuid(): string
     {
         // fix for compatibility with 32bit architecture; each mt_rand call is restricted to 32bit
         // two such calls will cause 64bits of randomness regardless of architecture

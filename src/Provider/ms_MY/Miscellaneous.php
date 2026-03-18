@@ -88,7 +88,7 @@ class Miscellaneous extends \Faker\Provider\Miscellaneous
      *
      * @return string
      */
-    public function jpjNumberPlate()
+    public function jpjNumberPlate(): ?string
     {
         $formats = static::toUpper(static::lexify(static::bothify(static::randomElement(static::$jpjNumberPlateFormats))));
 
@@ -159,10 +159,8 @@ class Miscellaneous extends \Faker\Provider\Miscellaneous
      * Return a valid number sequence between 1 and 9999
      *
      * @example '1234'
-     *
-     * @return int
      */
-    public static function numberSequence()
+    public static function numberSequence(): int
     {
         return self::numberBetween(1, 9999);
     }

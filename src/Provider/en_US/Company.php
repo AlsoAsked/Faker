@@ -77,7 +77,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'Robust full-range hub'
      */
-    public function catchPhrase()
+    public function catchPhrase(): string
     {
         $result = [];
 
@@ -91,7 +91,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'integrate extensible convergence'
      */
-    public function bs()
+    public function bs(): string
     {
         $result = [];
 
@@ -109,7 +109,7 @@ class Company extends \Faker\Provider\Company
      *
      * @example '12-3456789'
      */
-    public static function ein()
+    public static function ein(): string
     {
         $prefix = static::randomElement(static::$einPrefixes);
         $suffix = self::numberBetween(0, 9999999);

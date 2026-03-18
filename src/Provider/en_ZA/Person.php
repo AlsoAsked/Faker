@@ -137,10 +137,8 @@ class Person extends \Faker\Provider\Person
      *
      * @param bool   $citizen
      * @param string $gender
-     *
-     * @return string
      */
-    public function idNumber(\DateTime $birthdate = null, $citizen = true, $gender = null)
+    public function idNumber(\DateTime $birthdate = null, $citizen = true, $gender = null): string
     {
         if (!$birthdate) {
             $birthdate = $this->generator->dateTimeThisCentury();

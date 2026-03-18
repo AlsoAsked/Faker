@@ -80,7 +80,7 @@ class Address extends \Faker\Provider\Address
     /**
      * @see https://en.wikipedia.org/wiki/Municipalities_of_Lithuania
      */
-    private static $municipality = [
+    private static array $municipality = [
         'Akmenės rajono savivaldybė',
         'Alytaus miesto savivaldybė',
         'Alytaus rajono savivaldybė',
@@ -148,7 +148,7 @@ class Address extends \Faker\Provider\Address
         return static::numerify(static::randomElement(static::$buildingNumber));
     }
 
-    public function address()
+    public function address(): ?string
     {
         $format = static::randomElement(static::$addressFormats);
 
@@ -160,7 +160,7 @@ class Address extends \Faker\Provider\Address
         return static::randomElement(static::$country);
     }
 
-    public static function postcode()
+    public static function postcode(): string
     {
         return static::toUpper(static::bothify(static::randomElement(static::$postcode)));
     }

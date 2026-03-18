@@ -32,7 +32,7 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string VAT Number
      */
-    public static function vat($spacedNationalPrefix = true)
+    public static function vat($spacedNationalPrefix = true): string
     {
         $prefix = $spacedNationalPrefix ? 'BG ' : 'BG';
 

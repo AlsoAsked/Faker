@@ -9,12 +9,11 @@ namespace Faker\Provider\zh_TW;
 class Payment extends \Faker\Provider\Payment
 {
     /**
-     * @return array
      *
      * @deprecated Use {@link \Faker\Provider\Payment::creditCardDetails()} instead
      * @see \Faker\Provider\Payment::creditCardDetails()
      */
-    public function creditCardDetails($valid = true)
+    public function creditCardDetails($valid = true): array
     {
         return parent::creditCardDetails($valid);
     }

@@ -133,12 +133,12 @@ class Address extends \Faker\Provider\Address
         return static::randomElement(static::$country);
     }
 
-    public function address()
+    public function address(): string
     {
         return $this->city() . static::area();
     }
 
-    public static function postcode()
+    public static function postcode(): string
     {
         $prefix = str_pad(self::numberBetween(1, 85), 2, 0, STR_PAD_LEFT);
         $suffix = '00';

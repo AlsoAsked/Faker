@@ -156,7 +156,7 @@ class Address extends Base
      *
      * @return float[]
      */
-    public static function localCoordinates()
+    public static function localCoordinates(): array
     {
         return [
             'latitude' => static::latitude(),

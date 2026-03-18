@@ -141,9 +141,9 @@ class Person extends \Faker\Provider\Person
 
     protected static $titleFemale = ['Sra.', 'Srita.', 'Dra.', 'Lcda.', 'Ing.'];
 
-    private static $suffix = ['Hijo'];
+    private static array $suffix = ['Hijo'];
 
-    private static $nationalityId = ['V', 'E'];
+    private static array $nationalityId = ['V', 'E'];
 
     /**
      * @example 'Hijo'
@@ -156,14 +156,12 @@ class Person extends \Faker\Provider\Person
     /**
      * Generate random national identification number (cédula de identidad). Ex V-8756432
      *
-     * @param string $separator
      *
      * @return string CNE is the official national election registry org.
      *                CNE is the official national election registry org.
-     *
      * @see http://www.cne.gob.ve/web/registro_electoral/ciudadanos_111_129_2011.php
      */
-    public function nationalId($separator = '')
+    public function nationalId(string $separator = ''): string
     {
         $id = static::randomElement(static::$nationalityId);
 

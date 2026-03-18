@@ -125,7 +125,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string on format XXXXXX-XXXX
      */
-    public function personalIdentityNumber(\DateTime $birthdate = null, $gender = null)
+    public function personalIdentityNumber(\DateTime $birthdate = null, $gender = null): string
     {
         if (!$birthdate) {
             $birthdate = \Faker\Provider\DateTime::dateTimeThisCentury();
@@ -146,7 +146,7 @@ class Person extends \Faker\Provider\Person
     protected function getBirthNumber($gender = null)
     {
         if ($gender && $gender === static::GENDER_MALE) {
-            return (string) static::numerify('##') . static::randomElement([1, 3, 5, 7, 9]);
+            return static::numerify('##') . static::randomElement([1, 3, 5, 7, 9]);
         }
 
         $zeroCheck = static function ($callback) {
@@ -158,13 +158,9 @@ class Person extends \Faker\Provider\Person
         };
 
         if ($gender && $gender === static::GENDER_FEMALE) {
-            return $zeroCheck(static function () {
-                return (string) static::numerify('##') . static::randomElement([0, 2, 4, 6, 8]);
-            });
+            return $zeroCheck(static fn() => static::numerify('##') . static::randomElement([0, 2, 4, 6, 8]));
         }
 
-        return  $zeroCheck(static function () {
-            return (string) static::numerify('###');
-        });
+        return  $zeroCheck(static fn() => (string) static::numerify('###'));
     }
 }

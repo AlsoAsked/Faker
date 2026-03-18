@@ -65,10 +65,8 @@ class Company extends \Faker\Provider\Company
 
     /**
      * @example 'Fietsenmaker Zijlemans'
-     *
-     * @return string
      */
-    public function company()
+    public function company(): string
     {
         $determinator = self::numberBetween(0, 2);
 
@@ -105,7 +103,7 @@ class Company extends \Faker\Provider\Company
      *
      * @return string VAT Number
      */
-    public static function vat()
+    public static function vat(): string
     {
         return sprintf('%s%d%s%d', 'NL', self::randomNumber(9, true), 'B', self::randomNumber(2, true));
     }

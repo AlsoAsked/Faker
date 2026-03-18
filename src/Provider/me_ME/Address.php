@@ -109,7 +109,7 @@ class Address extends \Faker\Provider\Address
         return static::randomElement(static::$cityNames);
     }
 
-    public static function localCoordinates()
+    public static function localCoordinates(): array
     {
         return [
             'latitude' => static::latitude(42.43, 42.45),

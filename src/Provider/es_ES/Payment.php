@@ -4,7 +4,7 @@ namespace Faker\Provider\es_ES;
 
 class Payment extends \Faker\Provider\Payment
 {
-    private static $vatMap = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'N', 'P', 'Q', 'R', 'S', 'U', 'V', 'W'];
+    private static array $vatMap = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'N', 'P', 'Q', 'R', 'S', 'U', 'V', 'W'];
 
     /**
      * International Bank Account Number (IBAN)
@@ -32,7 +32,7 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string VAT Number
      */
-    public static function vat()
+    public static function vat(): string
     {
         $letter = static::randomElement(self::$vatMap);
         $number = static::numerify('########');

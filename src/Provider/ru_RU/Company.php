@@ -62,7 +62,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'Robust full-range hub'
      */
-    public function catchPhrase()
+    public function catchPhrase(): string
     {
         $result = [];
 
@@ -76,7 +76,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'ООО АсбестЦементМонтаж'
      */
-    public function company()
+    public function company(): ?string
     {
         $format = static::randomElement(static::$companyNameFormats);
 
@@ -117,10 +117,8 @@ class Company extends \Faker\Provider\Company
      * Generates a Russian Taxpayer Personal Identification Number
      *
      * @param string $area_code
-     *
-     * @return string
      */
-    public static function inn10($area_code = '')
+    public static function inn10($area_code = ''): string
     {
         if ($area_code === '' || (int) $area_code === 0) {
             //Simple generation code for areas in Russian without check for valid
@@ -134,7 +132,7 @@ class Company extends \Faker\Provider\Company
         return $inn_base . self::inn10Checksum($inn_base);
     }
 
-    public static function kpp($inn = '')
+    public static function kpp($inn = ''): string
     {
         if ($inn === '' || strlen($inn) < 4) {
             $inn = self::inn10();
@@ -152,7 +150,7 @@ class Company extends \Faker\Provider\Company
      *
      * @return string Checksum (one digit)
      */
-    public static function inn10Checksum($inn)
+    public static function inn10Checksum($inn): string
     {
         $multipliers = [2, 4, 10, 3, 5, 9, 4, 6, 8];
         $sum = 0;
@@ -168,10 +166,8 @@ class Company extends \Faker\Provider\Company
      * Checks whether an INN has a valid checksum
      *
      * @param string $inn
-     *
-     * @return bool
      */
-    public static function inn10IsValid($inn)
+    public static function inn10IsValid($inn): bool
     {
         return strlen($inn) === 10 && self::inn10Checksum($inn) === $inn[9];
     }

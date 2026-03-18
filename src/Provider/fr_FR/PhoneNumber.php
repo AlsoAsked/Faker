@@ -85,12 +85,11 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @see http://www.arcep.fr/index.php?id=8146
      */
-    public function phoneNumber07WithSeparator()
+    public function phoneNumber07WithSeparator(): string
     {
         $phoneNumber = $this->generator->numberBetween(3, 9);
-        $phoneNumber .= $this->numerify('# ## ## ##');
 
-        return $phoneNumber;
+        return $phoneNumber . $this->numerify('# ## ## ##');
     }
 
     public function phoneNumber08()

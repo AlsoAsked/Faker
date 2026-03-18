@@ -46,7 +46,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
         $number = static::numerify(static::randomElement(static::$cellphoneFormats));
 
         if (!$formatted) {
-            $number = strtr($number, ['-' => '']);
+            return strtr($number, ['-' => '']);
         }
 
         return $number;
@@ -64,7 +64,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
         $number = static::numerify(static::randomElement(static::$landlineFormats));
 
         if (!$formatted) {
-            $number = strtr($number, ['-' => '']);
+            return strtr($number, ['-' => '']);
         }
 
         return $number;
@@ -91,10 +91,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @param string $type      [def: landline] One of "landline" or "cellphone". Defaults to "landline" on invalid values.
      * @param bool   $formatted [def: true] If the number should be formatted or not.
-     *
-     * @return string
      */
-    protected static function anyPhoneNumber($type, $formatted = true)
+    protected static function anyPhoneNumber($type, $formatted = true): string
     {
         $area = static::areaCode();
         $number = ($type == 'cellphone') ?

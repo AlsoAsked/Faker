@@ -509,10 +509,8 @@ class Address extends \Faker\Provider\Address
      * Return a building number
      *
      * @example '123'
-     *
-     * @return string
      */
-    public static function buildingNumber()
+    public static function buildingNumber(): string
     {
         return static::toUpper(static::lexify(static::numerify(static::randomElement(static::$buildingNumber))));
     }
@@ -522,7 +520,7 @@ class Address extends \Faker\Provider\Address
      *
      * @example 'Jalan'
      */
-    public function streetPrefix()
+    public function streetPrefix(): ?string
     {
         $format = static::randomElement(static::$streetPrefix);
 
@@ -536,7 +534,7 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public function streetName()
+    public function streetName(): ?string
     {
         $format = static::toUpper(static::lexify(static::numerify(static::randomElement(static::$streetNameFormats))));
 
@@ -550,7 +548,7 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public function township()
+    public function township(): ?string
     {
         $format = static::toUpper(static::lexify(static::numerify(static::randomElement(static::$townshipFormats))));
 
@@ -599,10 +597,8 @@ class Address extends \Faker\Provider\Address
      * @see https://en.wikipedia.org/wiki/Postal_codes_in_Malaysia#States
      *
      * @param string|null $state 'state' or null
-     *
-     * @return string
      */
-    public static function postcode($state = null)
+    public static function postcode($state = null): string
     {
         $format = [
             'perlis' => [ // (01000 - 02800)
@@ -667,10 +663,8 @@ class Address extends \Faker\Provider\Address
      * Return the complete town address with matching postcode and state
      *
      * @example 55100 Bukit Bintang, Kuala Lumpur
-     *
-     * @return string
      */
-    public function townState()
+    public function townState(): string
     {
         $state = static::randomElement(array_keys(static::$states));
         $postcode = static::postcode($state);

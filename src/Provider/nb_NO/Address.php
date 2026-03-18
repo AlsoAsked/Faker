@@ -187,10 +187,8 @@ class Address extends \Faker\Provider\Address
 
     /**
      * Randomly return a building number.
-     *
-     * @return string
      */
-    public static function buildingNumber()
+    public static function buildingNumber(): string
     {
         return static::toUpper(static::bothify(static::randomElement(static::$buildingNumber)));
     }

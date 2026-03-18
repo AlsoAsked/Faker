@@ -102,7 +102,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string on format XXXXXXXXXXX
      */
-    public function tcNo()
+    public function tcNo(): string
     {
         $randomDigits = static::numerify('#########');
         $checksum = self::tcNoChecksum($randomDigits);
@@ -120,7 +120,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string Checksum (two digit)
      */
-    public static function tcNoChecksum($identityPrefix)
+    public static function tcNoChecksum($identityPrefix): string
     {
         if (strlen((string) $identityPrefix) !== 9) {
             throw new \InvalidArgumentException('Argument should be an integer and should be 9 digits.');
@@ -149,10 +149,8 @@ class Person extends \Faker\Provider\Person
      * Checks whether a TCNo has a valid checksum
      *
      * @param string $tcNo
-     *
-     * @return bool
      */
-    public static function tcNoIsValid($tcNo)
+    public static function tcNoIsValid($tcNo): bool
     {
         return self::tcNoChecksum(substr($tcNo, 0, -2)) === substr($tcNo, -2, 2);
     }

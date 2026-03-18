@@ -72,9 +72,7 @@ final class Helper
             }
         }
 
-        return self::replaceWildcard($string, '%', static function () {
-            return self::randomNumberBetween(1, 9);
-        });
+        return self::replaceWildcard($string, '%', static fn() => self::randomNumberBetween(1, 9));
     }
 
     /**
@@ -84,9 +82,7 @@ final class Helper
      */
     public static function lexify(string $string): string
     {
-        return self::replaceWildcard($string, '?', static function () {
-            return chr(self::randomNumberBetween(97, 122));
-        });
+        return self::replaceWildcard($string, '?', static fn() => chr(self::randomNumberBetween(97, 122)));
     }
 
     /**
@@ -97,9 +93,7 @@ final class Helper
      */
     public static function bothify(string $string): string
     {
-        $string = self::replaceWildcard($string, '*', static function () {
-            return self::randomNumberBetween(0, 1) === 1 ? '#' : '?';
-        });
+        $string = self::replaceWildcard($string, '*', static fn() => self::randomNumberBetween(0, 1) === 1 ? '#' : '?');
 
         return self::lexify(self::numerify($string));
     }

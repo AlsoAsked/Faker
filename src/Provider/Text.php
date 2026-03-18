@@ -91,11 +91,10 @@ abstract class Text extends Base
 
     /**
      * @param int   $maxNbChars
-     * @param array $words
      *
      * @return string
      */
-    protected function generateText($maxNbChars, $words)
+    protected function generateText($maxNbChars, array $words)
     {
         $result = [];
         $resultLength = 0;
@@ -186,13 +185,11 @@ abstract class Text extends Base
 
     protected static function validStart($word)
     {
-        $isValid = true;
-
         if (static::$textStartsWithUppercase) {
-            $isValid = preg_match('/^\p{Lu}/u', $word);
+            return preg_match('/^\p{Lu}/u', $word);
         }
 
-        return $isValid;
+        return true;
     }
 
     protected static function appendEnd($text)

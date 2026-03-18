@@ -4,12 +4,12 @@ namespace Faker\Provider\zh_TW;
 
 class DateTime extends \Faker\Provider\DateTime
 {
-    public static function amPm($max = 'now')
+    public static function amPm($max = 'now'): string
     {
         return static::dateTime($max)->format('a') === 'am' ? '上午' : '下午';
     }
 
-    public static function dayOfWeek($max = 'now')
+    public static function dayOfWeek($max = 'now'): string
     {
         $map = [
             'Sunday' => '星期日',
@@ -25,7 +25,7 @@ class DateTime extends \Faker\Provider\DateTime
         return $map[$week] ?? $week;
     }
 
-    public static function monthName($max = 'now')
+    public static function monthName($max = 'now'): string
     {
         $map = [
             'January' => '一月',

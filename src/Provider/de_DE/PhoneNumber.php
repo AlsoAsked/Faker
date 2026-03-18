@@ -86,10 +86,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
 
     /**
      * @see https://en.wikipedia.org/wiki/List_of_dialling_codes_in_Germany
-     *
-     * @return string
      */
-    public static function areaCode()
+    public static function areaCode(): string
     {
         $firstDigit = self::numberBetween(2, 9);
 
@@ -115,10 +113,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      * @example A mobile number with spaces: '01511 123 4567'
      * @example A mobile number with international code prefix: '+4915111234567'
      * @example A mobile number with international code prefix and spaces: '+49 1511 123 4567'
-     *
-     * @return string
      */
-    public function mobileNumber()
+    public function mobileNumber(): string
     {
         return ltrim(static::numerify($this->generator->parse(
             static::randomElement(static::$mobileFormats),

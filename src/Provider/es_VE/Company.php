@@ -31,11 +31,9 @@ class Company extends \Faker\Provider\Company
     /**
      * Generate random Taxpayer Identification Number (RIF in Venezuela). Ex J-123456789-1
      *
-     * @param string $separator
      *
-     * @return string
      */
-    public function taxpayerIdentificationNumber($separator = '')
+    public function taxpayerIdentificationNumber(string $separator = ''): string
     {
         return static::randomElement(['J', 'G', 'V', 'E', 'P', 'C']) . $separator . static::numerify('########') . $separator . static::numerify('#');
     }

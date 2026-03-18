@@ -34,7 +34,7 @@ class Company extends \Faker\Provider\Company
      *
      * @return string 9 digit number
      */
-    public static function regon()
+    public static function regon(): string
     {
         $weights = [8, 9, 2, 3, 4, 5, 6, 7];
         $regionNumber = self::numberBetween(0, 49) * 2 + 1;
@@ -65,7 +65,7 @@ class Company extends \Faker\Provider\Company
      *
      * @return string 14 digit number
      */
-    public static function regonLocal()
+    public static function regonLocal(): string
     {
         $weights = [2, 4, 8, 5, 0, 9, 7, 3, 6, 1, 2, 4, 8];
         $result = str_split(static::regon());

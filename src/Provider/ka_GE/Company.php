@@ -29,7 +29,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'იმ ელექტროალმასგეოსაბჭო'
      */
-    public function company()
+    public function company(): ?string
     {
         $format = static::randomElement(static::$companyNameFormats);
 

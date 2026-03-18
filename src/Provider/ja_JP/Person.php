@@ -88,7 +88,7 @@ class Person extends \Faker\Provider\Person
      *
      * @example 'アオタ アキラ'
      */
-    public function kanaName($gender = null)
+    public function kanaName($gender = null): ?string
     {
         if ($gender === static::GENDER_MALE) {
             $format = static::randomElement(static::$maleKanaNameFormats);

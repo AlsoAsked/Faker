@@ -176,10 +176,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      * @example A number with spaces in Thessaloniki: '2310 123 456'
      * @example A number with international code prefix: '+302101234567'
      * @example A number with international code prefix and spaces: '+30 2310 123 456'
-     *
-     * @return string
      */
-    public function fixedLineNumber()
+    public function fixedLineNumber(): string
     {
         return ltrim(static::numerify($this->generator->parse(
             static::randomElement(static::$fixedLineFormats),
@@ -205,10 +203,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      * @example A mobile number with spaces: '690 123 4567'
      * @example A mobile number with international code prefix: '+306901234567'
      * @example A mobile number with international code prefix and spaces: '+30 690 123 4567'
-     *
-     * @return string
      */
-    public function mobileNumber()
+    public function mobileNumber(): string
     {
         return ltrim(static::numerify($this->generator->parse(
             static::randomElement(static::$mobileFormats),
@@ -235,10 +231,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      * @example A personal number with spaces: '70 1234 5678'
      * @example A personal number with international code prefix: '+307012345678'
      * @example A personal number with international code prefix and spaces: '+30 70 1234 5678'
-     *
-     * @return string
      */
-    public function personalNumber()
+    public function personalNumber(): string
     {
         return ltrim(static::numerify($this->generator->parse(
             static::randomElement(static::$personalFormats),
@@ -252,10 +246,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      * @example A toll-free number with spaces: '800 123 4567'
      * @example A toll-free number with international code prefix: '+308001234567'
      * @example A toll-free number with international code prefix and spaces: '+30 800 123 4567'
-     *
-     * @return string
      */
-    public static function tollFreeNumber()
+    public static function tollFreeNumber(): string
     {
         return ltrim(static::numerify(
             strtr(static::randomElement(static::$tollFreeFormats), [
@@ -283,10 +275,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      * @example A shared-cost number with spaces: '801 123 4567'
      * @example A shared-cost number with international code prefix: '+308011234567'
      * @example A shared-cost number with international code prefix and spaces: '+30 801 123 4567'
-     *
-     * @return string
      */
-    public function sharedCostNumber()
+    public function sharedCostNumber(): string
     {
         return ltrim(static::numerify($this->generator->parse(
             static::randomElement(static::$sharedCostFormats),
@@ -312,10 +302,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      * @example A premium-rate number with spaces: '901 123 4567'
      * @example A premium-rate number with international code prefix: '+309011234567'
      * @example A premium-rate number with international code prefix and spaces: '+30 901 123 4567'
-     *
-     * @return string
      */
-    public function premiumRateNumber()
+    public function premiumRateNumber(): string
     {
         return ltrim(static::numerify($this->generator->parse(
             static::randomElement(static::$premiumRateFormats),

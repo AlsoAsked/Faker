@@ -76,7 +76,7 @@ class Person extends \Faker\Provider\Person
     /**
      * @example '123-45-6789'
      */
-    public static function ssn()
+    public static function ssn(): string
     {
         $area = Miscellaneous::boolean() ? self::numberBetween(1, 665) : self::numberBetween(667, 899);
         $group = self::numberBetween(1, 99);

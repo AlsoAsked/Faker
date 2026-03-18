@@ -52,7 +52,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'الحلول المتقدمة'
      */
-    public function catchPhrase()
+    public function catchPhrase(): string
     {
         $result = [];
 

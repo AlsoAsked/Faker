@@ -70,7 +70,7 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 111
      */
-    public static function postcode1()
+    public static function postcode1(): int
     {
         return self::numberBetween(100, 999);
     }
@@ -78,7 +78,7 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 2222
      */
-    public static function postcode2()
+    public static function postcode2(): int
     {
         return self::numberBetween(1000, 9999);
     }
@@ -86,7 +86,7 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 1112222
      */
-    public static function postcode()
+    public static function postcode(): string
     {
         $postcode1 = static::postcode1();
         $postcode2 = static::postcode2();
@@ -105,7 +105,7 @@ class Address extends \Faker\Provider\Address
     /**
      * @example '北区'
      */
-    public static function ward()
+    public static function ward(): string
     {
         $ward = static::randomElement(static::$ward);
         $suffix = static::randomElement(static::$wardSuffix);
@@ -115,20 +115,18 @@ class Address extends \Faker\Provider\Address
 
     /**
      * 丁、番地、号
-     *
-     * @return int
      */
-    public static function areaNumber()
+    public static function areaNumber(): int
     {
         return self::numberBetween(1, 10);
     }
 
-    public static function buildingNumber()
+    public static function buildingNumber(): string
     {
         return (string) self::numberBetween(101, 110);
     }
 
-    public function secondaryAddress()
+    public function secondaryAddress(): ?string
     {
         $format = static::randomElement(static::$secondaryAddressFormats);
 

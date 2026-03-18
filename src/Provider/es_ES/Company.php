@@ -55,7 +55,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'Robust full-range hub'
      */
-    public function catchPhrase()
+    public function catchPhrase(): string
     {
         $result = [];
 
@@ -69,7 +69,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'integrate extensible convergence'
      */
-    public function bs()
+    public function bs(): string
     {
         $result = [];
 

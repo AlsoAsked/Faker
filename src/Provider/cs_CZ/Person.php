@@ -432,7 +432,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string czech birth number
      */
-    public function birthNumber($gender = null, $minAge = 0, $maxAge = 100, $slashProbability = 50)
+    public function birthNumber($gender = null, $minAge = 0, $maxAge = 100, $slashProbability = 50): string
     {
         if ($gender === null) {
             $gender = $this->generator->boolean() ? static::GENDER_MALE : static::GENDER_FEMALE;
@@ -471,7 +471,7 @@ class Person extends \Faker\Provider\Person
 
         // add slash
         if ($this->generator->boolean($slashProbability)) {
-            $birthNumber = substr($birthNumber, 0, 6) . '/' . substr($birthNumber, 6);
+            return substr($birthNumber, 0, 6) . '/' . substr($birthNumber, 6);
         }
 
         return $birthNumber;

@@ -124,12 +124,10 @@ class Person extends \Faker\Provider\Person
      * Generates a random Austrian Social Security number.
      *
      * @see https://de.wikipedia.org/wiki/Sozialversicherungsnummer#.C3.96sterreich
-     *
-     * @return string
      */
-    public static function ssn(\DateTime $birthdate = null)
+    public static function ssn(\DateTime $birthdate = null): string
     {
-        $birthdate = $birthdate ?? DateTime::dateTimeThisCentury();
+        $birthdate ??= DateTime::dateTimeThisCentury();
 
         $birthDateString = $birthdate->format('dmy');
 
@@ -144,7 +142,7 @@ class Person extends \Faker\Provider\Person
                     + (int) $birthDateString[1] * 8
                     + (int) $birthDateString[2] * 4
                     + (int) $birthDateString[3] * 2
-                    + (int) $birthDateString[4] * 1
+                    + (int) $birthDateString[4]
                     + (int) $birthDateString[5] * 6
             ) % 11;
         } while ($verificationNumber == 10);

@@ -149,7 +149,7 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public function bank()
+    public function bank(): ?string
     {
         $formats = static::randomElement(static::$bankFormats);
 
@@ -222,10 +222,8 @@ class Payment extends \Faker\Provider\Payment
      * Return a Malaysian Bank SWIFT Code
      *
      * @example 'MBBEMYKLXXX'
-     *
-     * @return string
      */
-    public static function swiftCode()
+    public static function swiftCode(): string
     {
         return static::toUpper(static::lexify(static::randomElement(static::$swiftCodes)));
     }

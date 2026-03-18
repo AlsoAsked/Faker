@@ -15,7 +15,7 @@ class Factory
      *
      * @return Generator
      */
-    public static function create($locale = self::DEFAULT_LOCALE)
+    public static function create($locale = self::DEFAULT_LOCALE): \Faker\Generator
     {
         $generator = new Generator();
 
@@ -55,10 +55,8 @@ class Factory
     /**
      * @param string $provider
      * @param string $locale
-     *
-     * @return string|null
      */
-    protected static function findProviderClassname($provider, $locale = '')
+    protected static function findProviderClassname($provider, $locale = ''): ?string
     {
         $providerClass = 'Faker\\' . ($locale ? sprintf('Provider\%s\%s', $locale, $provider) : sprintf('Provider\%s', $provider));
 

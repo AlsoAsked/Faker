@@ -318,10 +318,8 @@ class Person extends \Faker\Provider\Person
 
     /**
      * @see https://nl.wikipedia.org/wiki/Burgerservicenummer#11-proef
-     *
-     * @return string
      */
-    public function idNumber()
+    public function idNumber(): string
     {
         $nr = [];
         $nr[] = 0;

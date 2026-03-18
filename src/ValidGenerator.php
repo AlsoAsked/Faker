@@ -24,9 +24,7 @@ class ValidGenerator
     public function __construct($generator, $validator = null, $maxRetries = 10000)
     {
         if (null === $validator) {
-            $validator = static function () {
-                return true;
-            };
+            $validator = (static fn() => true);
         } elseif (!is_callable($validator)) {
             throw new \InvalidArgumentException('valid() only accepts callables as first argument');
         }
@@ -35,7 +33,7 @@ class ValidGenerator
         $this->maxRetries = $maxRetries;
     }
 
-    public function ext(string $id)
+    public function ext(string $id): self
     {
         return new self($this->generator->ext($id), $this->validator, $this->maxRetries);
     }
@@ -43,11 +41,10 @@ class ValidGenerator
     /**
      * Catch and proxy all generator calls but return only valid values
      *
-     * @param string $attribute
      *
      * @deprecated Use a method instead.
      */
-    public function __get($attribute)
+    public function __get(string $attribute)
     {
         trigger_deprecation('fakerphp/faker', '1.14', 'Accessing property "%s" is deprecated, use "%s()" instead.', $attribute, $attribute);
 
@@ -57,10 +54,9 @@ class ValidGenerator
     /**
      * Catch and proxy all generator calls with arguments but return only valid values
      *
-     * @param string $name
      * @param array  $arguments
      */
-    public function __call($name, $arguments)
+    public function __call(string $name, array $arguments)
     {
         $i = 0;
 

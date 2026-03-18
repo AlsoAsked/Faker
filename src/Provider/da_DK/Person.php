@@ -183,10 +183,8 @@ class Person extends \Faker\Provider\Person
      *
      * @see http://cpr.dk/cpr/site.aspx?p=16
      * @see http://en.wikipedia.org/wiki/Personal_identification_number_%28Denmark%29
-     *
-     * @return string
      */
-    public static function cpr()
+    public static function cpr(): string
     {
         $birthdate = DateTime::dateTimeThisCentury();
 

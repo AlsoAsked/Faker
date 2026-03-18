@@ -56,7 +56,7 @@ class Internet extends Base
      *
      * @return string
      */
-    final public function safeEmail()
+    final public function safeEmail(): ?string
     {
         return preg_replace('/\s/u', '', $this->userName() . '@' . static::safeEmailDomain());
     }
@@ -66,7 +66,7 @@ class Internet extends Base
      *
      * @return string
      */
-    public function freeEmail()
+    public function freeEmail(): ?string
     {
         return preg_replace('/\s/u', '', $this->userName() . '@' . static::freeEmailDomain());
     }
@@ -76,7 +76,7 @@ class Internet extends Base
      *
      * @return string
      */
-    public function companyEmail()
+    public function companyEmail(): ?string
     {
         return preg_replace('/\s/u', '', $this->userName() . '@' . $this->domainName());
     }
@@ -109,10 +109,8 @@ class Internet extends Base
 
     /**
      * @example 'jdoe'
-     *
-     * @return string
      */
-    public function userName()
+    public function userName(): string
     {
         $format = static::randomElement(static::$userNameFormats);
         $username = static::bothify($this->generator->parse($format));
@@ -126,9 +124,8 @@ class Internet extends Base
 
         // clean possible trailing dots from first/last names
         $username = str_replace('..', '.', $username);
-        $username = rtrim($username, '.');
 
-        return $username;
+        return rtrim($username, '.');
     }
 
     /**
@@ -145,20 +142,16 @@ class Internet extends Base
 
     /**
      * @example 'tiramisu.com'
-     *
-     * @return string
      */
-    public function domainName()
+    public function domainName(): string
     {
         return $this->domainWord() . '.' . $this->tld();
     }
 
     /**
      * @example 'faber'
-     *
-     * @return string
      */
-    public function domainWord()
+    public function domainWord(): string
     {
         $lastName = $this->generator->format('lastName');
 
@@ -199,10 +192,8 @@ class Internet extends Base
 
     /**
      * @example 'aut-repellat-commodi-vel-itaque-nihil-id-saepe-nostrum'
-     *
-     * @return string
      */
-    public function slug($nbWords = 6, $variableNbWords = true)
+    public function slug($nbWords = 6, $variableNbWords = true): string
     {
         if ($nbWords <= 0) {
             return '';
@@ -218,20 +209,16 @@ class Internet extends Base
 
     /**
      * @example '237.149.115.38'
-     *
-     * @return string
      */
-    public function ipv4()
+    public function ipv4(): string
     {
         return long2ip(Miscellaneous::boolean() ? self::numberBetween(-2147483648, -2) : self::numberBetween(16777216, 2147483647));
     }
 
     /**
      * @example '35cd:186d:3e23:2986:ef9f:5b41:42a4:e6f1'
-     *
-     * @return string
      */
-    public function ipv6()
+    public function ipv6(): string
     {
         $res = [];
 
@@ -244,10 +231,8 @@ class Internet extends Base
 
     /**
      * @example '10.1.1.17'
-     *
-     * @return string
      */
-    public static function localIpv4()
+    public static function localIpv4(): string
     {
         $ipBlock = self::randomElement(static::$localIpBlocks);
 
@@ -256,10 +241,8 @@ class Internet extends Base
 
     /**
      * @example '32:F1:39:2F:D6:18'
-     *
-     * @return string
      */
-    public static function macAddress()
+    public static function macAddress(): string
     {
         $mac = [];
 

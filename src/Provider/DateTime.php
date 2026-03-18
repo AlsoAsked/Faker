@@ -6,7 +6,7 @@ class DateTime extends Base
 {
     protected static $century = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
 
-    protected static $defaultTimezone = null;
+    protected static $defaultTimezone;
 
     /**
      * @param \DateTime|float|int|string $max
@@ -104,11 +104,10 @@ class DateTime extends Base
      * @param string               $format
      * @param \DateTime|int|string $max    maximum timestamp used as random end limit, default to "now"
      *
-     * @return string
      *
      * @example '2008-11-27'
      */
-    public static function date($format = 'Y-m-d', $max = 'now')
+    public static function date($format = 'Y-m-d', $max = 'now'): string
     {
         return static::dateTime($max)->format($format);
     }
@@ -119,11 +118,10 @@ class DateTime extends Base
      * @param string               $format
      * @param \DateTime|int|string $max    maximum timestamp used as random end limit, default to "now"
      *
-     * @return string
      *
      * @example '15:02:34'
      */
-    public static function time($format = 'H:i:s', $max = 'now')
+    public static function time($format = 'H:i:s', $max = 'now'): string
     {
         return static::dateTime($max)->format($format);
     }
@@ -250,11 +248,10 @@ class DateTime extends Base
      *
      * @param \DateTime|int|string $max maximum timestamp used as random end limit, default to "now"
      *
-     * @return string
      *
      * @example 'am'
      */
-    public static function amPm($max = 'now')
+    public static function amPm($max = 'now'): string
     {
         return static::dateTime($max)->format('a');
     }
@@ -262,11 +259,10 @@ class DateTime extends Base
     /**
      * @param \DateTime|int|string $max maximum timestamp used as random end limit, default to "now"
      *
-     * @return string
      *
      * @example '22'
      */
-    public static function dayOfMonth($max = 'now')
+    public static function dayOfMonth($max = 'now'): string
     {
         return static::dateTime($max)->format('d');
     }
@@ -274,11 +270,10 @@ class DateTime extends Base
     /**
      * @param \DateTime|int|string $max maximum timestamp used as random end limit, default to "now"
      *
-     * @return string
      *
      * @example 'Tuesday'
      */
-    public static function dayOfWeek($max = 'now')
+    public static function dayOfWeek($max = 'now'): string
     {
         return static::dateTime($max)->format('l');
     }
@@ -286,11 +281,10 @@ class DateTime extends Base
     /**
      * @param \DateTime|int|string $max maximum timestamp used as random end limit, default to "now"
      *
-     * @return string
      *
      * @example '7'
      */
-    public static function month($max = 'now')
+    public static function month($max = 'now'): string
     {
         return static::dateTime($max)->format('m');
     }
@@ -298,11 +292,10 @@ class DateTime extends Base
     /**
      * @param \DateTime|int|string $max maximum timestamp used as random end limit, default to "now"
      *
-     * @return string
      *
      * @example 'September'
      */
-    public static function monthName($max = 'now')
+    public static function monthName($max = 'now'): string
     {
         return static::dateTime($max)->format('F');
     }
@@ -310,11 +303,10 @@ class DateTime extends Base
     /**
      * @param \DateTime|int|string $max maximum timestamp used as random end limit, default to "now"
      *
-     * @return string
      *
      * @example '1987'
      */
-    public static function year($max = 'now')
+    public static function year($max = 'now'): string
     {
         return static::dateTime($max)->format('Y');
     }
@@ -349,10 +341,8 @@ class DateTime extends Base
      * Internal method to set the time zone on a DateTime.
      *
      * @param string|null $timezone
-     *
-     * @return \DateTime
      */
-    private static function setTimezone(\DateTime $dt, $timezone)
+    private static function setTimezone(\DateTime $dt, $timezone): \DateTime
     {
         return $dt->setTimezone(new \DateTimeZone(static::resolveTimezone($timezone)));
     }
@@ -362,7 +352,7 @@ class DateTime extends Base
      *
      * @param string $timezone
      */
-    public static function setDefaultTimezone($timezone = null)
+    public static function setDefaultTimezone($timezone = null): void
     {
         static::$defaultTimezone = $timezone;
     }
@@ -384,6 +374,6 @@ class DateTime extends Base
      */
     private static function resolveTimezone($timezone)
     {
-        return (null === $timezone) ? ((null === static::$defaultTimezone) ? date_default_timezone_get() : static::$defaultTimezone) : $timezone;
+        return $timezone ?? static::$defaultTimezone ?? date_default_timezone_get();
     }
 }

@@ -41,7 +41,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'Robust full-range hub'
      */
-    public function catchPhrase()
+    public function catchPhrase(): string
     {
         $result = [];
 
@@ -55,7 +55,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'integrate extensible convergence'
      */
-    public function bs()
+    public function bs(): string
     {
         $result = [];
 
@@ -70,10 +70,8 @@ class Company extends \Faker\Provider\Company
      * Italian VAT number (partita IVA)
      *
      * @see https://it.wikipedia.org/wiki/Partita_IVA
-     *
-     * @return string
      */
-    public static function vat()
+    public static function vat(): string
     {
         $code = sprintf('%s%03d', static::numerify('#######'), self::numberBetween(1, 121));
 

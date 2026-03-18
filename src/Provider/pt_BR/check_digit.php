@@ -10,10 +10,8 @@ namespace Faker\Provider\pt_BR;
  * @see http://en.wikipedia.org/wiki/Cadastro_de_Pessoas_F%C3%ADsicas#Validation
  *
  * @param int|string $numbers Numbers on which generate the check digit
- *
- * @return int
  */
-function check_digit($numbers)
+function check_digit($numbers): int
 {
     $numbers = (string) $numbers;
     $length = strlen($numbers);
@@ -32,7 +30,7 @@ function check_digit($numbers)
     $verifier = 11 - ($verifier % 11);
 
     if ($verifier >= 10) {
-        $verifier = 0;
+        return 0;
     }
 
     return $verifier;

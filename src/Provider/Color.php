@@ -41,20 +41,16 @@ class Color extends Base
 
     /**
      * @example '#fa3cc2'
-     *
-     * @return string
      */
-    public static function hexColor()
+    public static function hexColor(): string
     {
         return '#' . str_pad(dechex(self::numberBetween(1, 16777215)), 6, '0', STR_PAD_LEFT);
     }
 
     /**
      * @example '#ff0044'
-     *
-     * @return string
      */
-    public static function safeHexColor()
+    public static function safeHexColor(): string
     {
         $color = str_pad(dechex(self::numberBetween(0, 255)), 3, '0', STR_PAD_LEFT);
 
@@ -63,10 +59,8 @@ class Color extends Base
 
     /**
      * @example 'array(0,255,122)'
-     *
-     * @return array
      */
-    public static function rgbColorAsArray()
+    public static function rgbColorAsArray(): array
     {
         $color = static::hexColor();
 
@@ -79,30 +73,24 @@ class Color extends Base
 
     /**
      * @example '0,255,122'
-     *
-     * @return string
      */
-    public static function rgbColor()
+    public static function rgbColor(): string
     {
         return implode(',', static::rgbColorAsArray());
     }
 
     /**
      * @example 'rgb(0,255,122)'
-     *
-     * @return string
      */
-    public static function rgbCssColor()
+    public static function rgbCssColor(): string
     {
         return 'rgb(' . static::rgbColor() . ')';
     }
 
     /**
      * @example 'rgba(0,255,122,0.8)'
-     *
-     * @return string
      */
-    public static function rgbaCssColor()
+    public static function rgbaCssColor(): string
     {
         return 'rgba(' . static::rgbColor() . ',' . static::randomFloat(1, 0, 1) . ')';
     }
@@ -129,10 +117,8 @@ class Color extends Base
 
     /**
      * @example '340,50,20'
-     *
-     * @return string
      */
-    public static function hslColor()
+    public static function hslColor(): string
     {
         return sprintf(
             '%s,%s,%s',
@@ -144,10 +130,8 @@ class Color extends Base
 
     /**
      * @example array(340, 50, 20)
-     *
-     * @return array
      */
-    public static function hslColorAsArray()
+    public static function hslColorAsArray(): array
     {
         return [
             self::numberBetween(0, 360),

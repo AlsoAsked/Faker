@@ -57,7 +57,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string 9 digit number
      */
-    public static function taxpayerIdentificationNumber()
+    public static function taxpayerIdentificationNumber(): string
     {
         $firstEightDigits = static::numerify(static::randomElement(static::$firstEightDigitsFormat));
         $lastDigit = static::dvCalcMod11($firstEightDigits);
@@ -71,10 +71,8 @@ class Person extends \Faker\Provider\Person
      * @see http://pt.wikipedia.org/wiki/D%C3%ADgito_verificador
      *
      * @param string $number number
-     *
-     * @return int
      */
-    public static function dvCalcMod11($number)
+    public static function dvCalcMod11($number): int
     {
         $base = 9;
         $sum = 0;
@@ -93,12 +91,10 @@ class Person extends \Faker\Provider\Person
         $res = $sum % 11;
 
         if ($res == 0 || $res == 1) {
-            $digit = 0;
-        } else {
-            $digit = 11 - $res;
+            return 0;
         }
 
-        return $digit;
+        return 11 - $res;
     }
 
     /**

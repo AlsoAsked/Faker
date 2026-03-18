@@ -9,7 +9,7 @@ class Iban
      *
      * @return string Checksum (numeric string)
      */
-    public static function checksum(string $iban)
+    public static function checksum(string $iban): string
     {
         // Move first four digits to end and set checksum to '00'
         $checkString = substr($iban, 4) . substr($iban, 0, 2) . '00';
@@ -17,9 +17,7 @@ class Iban
         // Replace all letters with their number equivalents
         $checkString = preg_replace_callback(
             '/[A-Z]/',
-            static function (array $matches): string {
-                return (string) self::alphaToNumber($matches[0]);
-            },
+            static fn(array $matches): string => (string) self::alphaToNumber($matches[0]),
             $checkString,
         );
 
@@ -31,10 +29,8 @@ class Iban
 
     /**
      * Converts letter to number
-     *
-     * @return int
      */
-    public static function alphaToNumber(string $char)
+    public static function alphaToNumber(string $char): int
     {
         return ord($char) - 55;
     }
@@ -43,10 +39,8 @@ class Iban
      * Calculates mod97 on a numeric string
      *
      * @param string $number Numeric string
-     *
-     * @return int
      */
-    public static function mod97(string $number)
+    public static function mod97(string $number): int
     {
         $checksum = (int) $number[0];
 
@@ -59,10 +53,8 @@ class Iban
 
     /**
      * Checks whether an IBAN has a valid checksum
-     *
-     * @return bool
      */
-    public static function isValid(string $iban)
+    public static function isValid(string $iban): bool
     {
         return self::checksum($iban) === substr($iban, 2, 2);
     }

@@ -156,11 +156,10 @@ class Payment extends Base
      * @param bool   $formatted Set to true if the output string should contain one separator every 4 digits
      * @param string $separator Separator string for formatting card number. Defaults to dash (-).
      *
-     * @return string
      *
      * @example '4485480221084675'
      */
-    public static function creditCardNumber($type = null, $formatted = false, $separator = '-')
+    public static function creditCardNumber($type = null, $formatted = false, string $separator = '-'): string
     {
         if (null === $type) {
             $type = static::creditCardType();
@@ -201,21 +200,18 @@ class Payment extends Base
      * @param bool   $valid                True (by default) to get a valid expiration date, false to get a maybe valid date
      * @param string $expirationDateFormat
      *
-     * @return string
      *
      * @example '04/13'
      */
-    public function creditCardExpirationDateString($valid = true, $expirationDateFormat = null)
+    public function creditCardExpirationDateString($valid = true, $expirationDateFormat = null): string
     {
-        return $this->creditCardExpirationDate($valid)->format(null === $expirationDateFormat ? static::$expirationDateFormat : $expirationDateFormat);
+        return $this->creditCardExpirationDate($valid)->format($expirationDateFormat ?? static::$expirationDateFormat);
     }
 
     /**
      * @param bool $valid True (by default) to get a valid expiration date, false to get a maybe valid date
-     *
-     * @return array
      */
-    public function creditCardDetails($valid = true)
+    public function creditCardDetails($valid = true): array
     {
         $type = static::creditCardType();
 
@@ -235,10 +231,8 @@ class Payment extends Base
      * @param string $countryCode ISO 3166-1 alpha-2 country code
      * @param string $prefix      for generating bank account number of a specific bank
      * @param int    $length      total length without country code and 2 check digits
-     *
-     * @return string
      */
-    public static function iban($countryCode = null, $prefix = '', $length = null)
+    public static function iban($countryCode = null, $prefix = '', $length = null): string
     {
         $countryCode = null === $countryCode ? self::randomKey(self::$ibanFormats) : strtoupper($countryCode);
 

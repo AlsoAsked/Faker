@@ -85,7 +85,7 @@ class Internet extends \Faker\Provider\Internet
     /**
      * @example 'ali.rezaei'
      */
-    public function userName()
+    public function userName(): string
     {
         $format = static::randomElement(static::$userNameFormats);
 
@@ -95,7 +95,7 @@ class Internet extends \Faker\Provider\Internet
     /**
      * @example 'ahmad.ir'
      */
-    public function domainName()
+    public function domainName(): string
     {
         return static::randomElement(static::$lastNameAscii) . '.' . $this->tld();
     }

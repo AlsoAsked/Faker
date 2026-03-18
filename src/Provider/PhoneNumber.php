@@ -260,11 +260,10 @@ class PhoneNumber extends Base
      *
      * @return int $imei
      */
-    public function imei()
+    public function imei(): string
     {
         $imei = (string) static::numerify('##############');
-        $imei .= Luhn::computeCheckDigit($imei);
 
-        return $imei;
+        return $imei . Luhn::computeCheckDigit($imei);
     }
 }

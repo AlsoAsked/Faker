@@ -297,13 +297,13 @@ class Address extends \Faker\Provider\Address
         '{{streetPrefix}} {{streetName}}, {{buildingNumber}}',
     ];
 
-    public static function citySuffix()
+    public static function citySuffix(): string
     {
         // We don't use city suffix
         return '';
     }
 
-    public static function streetSuffix()
+    public static function streetSuffix(): string
     {
         // We don't use street suffix
         return '';
@@ -314,7 +314,7 @@ class Address extends \Faker\Provider\Address
         return static::randomElement(static::$street);
     }
 
-    public static function postcode()
+    public static function postcode(): string
     {
         return static::toUpper(static::bothify(static::randomElement(static::$postcode)));
     }
@@ -347,7 +347,7 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public function cityAndRegion()
+    public function cityAndRegion(): ?string
     {
         $regionAndCityNumber = self::numberBetween(0, count(static::$region) - 1);
         $region = static::$region[$regionAndCityNumber];

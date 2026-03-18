@@ -233,41 +233,34 @@ class Miscellaneous extends Base
      *
      * @param int $chanceOfGettingTrue Between 0 (always get false) and 100 (always get true)
      *
-     * @return bool
      *
      * @example true
      */
-    public static function boolean($chanceOfGettingTrue = 50)
+    public static function boolean($chanceOfGettingTrue = 50): bool
     {
         return self::numberBetween(1, 100) <= $chanceOfGettingTrue;
     }
 
     /**
      * @example 'cfcd208495d565ef66e7dff9f98764da'
-     *
-     * @return string
      */
-    public static function md5()
+    public static function md5(): string
     {
         return md5(self::numberBetween());
     }
 
     /**
      * @example 'b5d86317c2a144cd04d0d7c03b2b02666fafadf2'
-     *
-     * @return string
      */
-    public static function sha1()
+    public static function sha1(): string
     {
         return sha1(self::numberBetween());
     }
 
     /**
      * @example '85086017559ccc40638fcde2fecaf295e0de7ca51b7517b6aebeaaf75b4d4654'
-     *
-     * @return string
      */
-    public static function sha256()
+    public static function sha256(): string
     {
         return hash('sha256', self::numberBetween());
     }

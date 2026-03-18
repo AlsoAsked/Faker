@@ -55,10 +55,8 @@ class Person extends \Faker\Provider\Person
 
     /**
      * Generate prepared last name for further processing.
-     *
-     * @return string
      */
-    public function lastName()
+    public function lastName(): string
     {
         $name = static::firstNameMale();
 
@@ -75,20 +73,16 @@ class Person extends \Faker\Provider\Person
 
     /**
      * Randomly return an Icelandic last name for a woman.
-     *
-     * @return string
      */
-    public function lastNameMale()
+    public function lastNameMale(): string
     {
         return $this->lastName() . 'son';
     }
 
     /**
      * Randomly return an Icelandic last name for a man.
-     *
-     * @return string
      */
-    public function lastNameFemale()
+    public function lastNameFemale(): string
     {
         return $this->lastName() . 'dóttir';
     }
@@ -97,10 +91,8 @@ class Person extends \Faker\Provider\Person
      * Return a random Icelandic Kennitala (Social Security number).
      *
      * @see http://en.wikipedia.org/wiki/Kennitala
-     *
-     * @return string
      */
-    public static function ssn()
+    public static function ssn(): string
     {
         // random birth date
         $birthdate = DateTime::dateTimeThisCentury();

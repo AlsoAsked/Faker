@@ -12,7 +12,7 @@ class Payment extends \Faker\Provider\Payment
         return self::numerify(str_repeat('#', $length));
     }
 
-    public function bankRoutingNumber()
+    public function bankRoutingNumber(): string
     {
         $district = self::numberBetween(1, 12);
         $type = self::randomElement([0, 0, 0, 0, 20, 20, 60]);
@@ -25,7 +25,7 @@ class Payment extends \Faker\Provider\Payment
         return $result . self::calculateRoutingNumberChecksum($result);
     }
 
-    public static function calculateRoutingNumberChecksum($routing)
+    public static function calculateRoutingNumberChecksum($routing): int
     {
         return (
             7 * ($routing[0] + $routing[3] + $routing[6]) +

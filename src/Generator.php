@@ -558,12 +558,9 @@ class Generator
     protected $providers = [];
     protected $formatters = [];
 
-    private $container;
+    private \Faker\Container\ContainerInterface $container;
 
-    /**
-     * @var UniqueGenerator
-     */
-    private $uniqueGenerator;
+    private ?\Faker\UniqueGenerator $uniqueGenerator = null;
 
     public function __construct(ContainerInterface $container = null)
     {
@@ -591,13 +588,13 @@ class Generator
         $extension = $this->container->get($id);
 
         if ($extension instanceof Extension\GeneratorAwareExtension) {
-            $extension = $extension->withGenerator($this);
+            return $extension->withGenerator($this);
         }
 
         return $extension;
     }
 
-    public function addProvider($provider)
+    public function addProvider($provider): void
     {
         array_unshift($this->providers, $provider);
 
@@ -642,7 +639,7 @@ class Generator
      *
      * @return self
      */
-    public function optional(float $weight = 0.5, $default = null)
+    public function optional(float $weight = 0.5, $default = null): \Faker\ChanceGenerator
     {
         if ($weight > 1) {
             trigger_deprecation('fakerphp/faker', '1.16', 'First argument ($weight) to method "optional()" must be between 0 and 1. You passed %f, we assume you meant %f.', $weight, $weight / 100);
@@ -677,12 +674,12 @@ class Generator
      *
      * @return self A proxy class returning only valid values
      */
-    public function valid(?\Closure $validator = null, int $maxRetries = 10000)
+    public function valid(?\Closure $validator = null, int $maxRetries = 10000): \Faker\ValidGenerator
     {
         return new ValidGenerator($this, $validator, $maxRetries);
     }
 
-    public function seed($seed = null)
+    public function seed($seed = null): void
     {
         if ($seed === null) {
             mt_srand();
@@ -738,11 +735,9 @@ class Generator
      *
      * @return string
      */
-    public function parse($string)
+    public function parse($string): ?string
     {
-        $callback = function ($matches) {
-            return $this->format($matches[1]);
-        };
+        $callback = (fn($matches) => $this->format($matches[1]));
 
         return preg_replace_callback('/{{\s?(\w+|[\w\\\]+->\w+?)\s?}}/u', $callback, $string);
     }
@@ -752,7 +747,7 @@ class Generator
      *
      * @example 'video/avi'
      */
-    public function mimeType()
+    public function mimeType(): string
     {
         return $this->ext(Extension\FileExtension::class)->mimeType();
     }
@@ -762,7 +757,7 @@ class Generator
      *
      * @example avi
      */
-    public function fileExtension()
+    public function fileExtension(): string
     {
         return $this->ext(Extension\FileExtension::class)->extension();
     }
@@ -770,7 +765,7 @@ class Generator
     /**
      * Get a full path to a new real file on the system.
      */
-    public function filePath()
+    public function filePath(): string
     {
         return $this->ext(Extension\FileExtension::class)->filePath();
     }
@@ -941,11 +936,9 @@ class Generator
     }
 
     /**
-     * @param string $attribute
-     *
      * @deprecated Use a method instead.
      */
-    public function __get($attribute)
+    public function __get(string $attribute)
     {
         trigger_deprecation('fakerphp/faker', '1.14', 'Accessing property "%s" is deprecated, use "%s()" instead.', $attribute, $attribute);
 
@@ -953,10 +946,9 @@ class Generator
     }
 
     /**
-     * @param string $method
      * @param array  $attributes
      */
-    public function __call($method, $attributes)
+    public function __call(string $method, array $attributes)
     {
         return $this->format($method, $attributes);
     }

@@ -55,7 +55,7 @@ class Company extends \Faker\Provider\Company
         'Ювелір', 'Юрист',
     ];
 
-    public function companyUrl()
+    public function companyUrl(): ?string
     {
         $format = static::randomElement(static::$urlFormats);
 

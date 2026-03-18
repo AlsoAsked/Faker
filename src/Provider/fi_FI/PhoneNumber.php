@@ -59,10 +59,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
         return static::randomElement(static::$landLineareaCodes);
     }
 
-    /**
-     * @return string
-     */
-    public function e164landLineAreaCode()
+    public function e164landLineAreaCode(): string
     {
         return substr(static::randomElement(static::$landLineareaCodes), 1);
     }
@@ -75,10 +72,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
         return static::randomElement(static::$mobileNetworkAreaCodes);
     }
 
-    /**
-     * @return string
-     */
-    public function e164MobileNetworkAreaCode()
+    public function e164MobileNetworkAreaCode(): string
     {
         return substr(static::randomElement(static::$mobileNetworkAreaCodes), 1);
     }

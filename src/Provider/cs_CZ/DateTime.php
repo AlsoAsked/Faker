@@ -22,7 +22,7 @@ class DateTime extends \Faker\Provider\DateTime
         '{{dayOfMonth}}. {{monthNameGenitive}} {{year}}',
     ];
 
-    public static function monthName($max = 'now')
+    public static function monthName($max = 'now'): string
     {
         return static::$months[parent::month($max) - 1];
     }
@@ -32,7 +32,7 @@ class DateTime extends \Faker\Provider\DateTime
         return static::$monthsGenitive[parent::month($max) - 1];
     }
 
-    public static function dayOfWeek($max = 'now')
+    public static function dayOfWeek($max = 'now'): string
     {
         return static::$days[static::dateTime($max)->format('w')];
     }
@@ -40,11 +40,10 @@ class DateTime extends \Faker\Provider\DateTime
     /**
      * @param \DateTime|int|string $max maximum timestamp used as random end limit, default to "now"
      *
-     * @return string
      *
      * @example '2'
      */
-    public static function dayOfMonth($max = 'now')
+    public static function dayOfMonth($max = 'now'): string
     {
         return static::dateTime($max)->format('j');
     }

@@ -312,7 +312,7 @@ class Address extends \Faker\Provider\Address
         return static::randomElement(static::$street);
     }
 
-    public static function buildingNumber()
+    public static function buildingNumber(): string
     {
         return (string) self::numberBetween(1, 999);
     }

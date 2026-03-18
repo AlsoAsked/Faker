@@ -221,7 +221,7 @@ class Company extends \Faker\Provider\Company
         return static::randomElement(static::$companyEnSuffix);
     }
 
-    public function companyEn()
+    public function companyEn(): ?string
     {
         $format = static::randomElement(static::$companyEnFormats);
 
@@ -243,7 +243,7 @@ class Company extends \Faker\Provider\Company
         return static::randomElement(static::$catchPhrase);
     }
 
-    public function bs()
+    public function bs(): string
     {
         $result = '';
 
@@ -258,10 +258,8 @@ class Company extends \Faker\Provider\Company
      * return standard VAT / Tax ID / Uniform Serial Number
      *
      * @example 28263822
-     *
-     * @return int
      */
-    public function VAT()
+    public function VAT(): int
     {
         return static::randomNumber(8, true);
     }

@@ -30,7 +30,7 @@ class HtmlLorem extends Base
     public const INPUT_TAG = 'input';
     public const LABEL_TAG = 'label';
 
-    private $idGenerator;
+    private ?\Faker\UniqueGenerator $idGenerator = null;
 
     public function __construct(Generator $generator)
     {
@@ -70,7 +70,7 @@ class HtmlLorem extends Base
         return $document->saveHTML();
     }
 
-    private function addRandomSubTree(\DOMElement $root, $maxDepth, $maxWidth)
+    private function addRandomSubTree(\DOMElement $root, $maxDepth, $maxWidth): \DOMElement
     {
         --$maxDepth;
 
@@ -195,7 +195,7 @@ class HtmlLorem extends Base
 
     private function addRandomH(\DOMElement $element, $maxLength = 10): void
     {
-        $h = static::H_TAG . (string) self::numberBetween(1, 3);
+        $h = static::H_TAG . self::numberBetween(1, 3);
         $text = $element->ownerDocument->createTextNode($this->generator->sentence(self::numberBetween(1, $maxLength)));
         $node = $element->ownerDocument->createElement($h);
         $node->appendChild($text);

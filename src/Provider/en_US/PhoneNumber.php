@@ -102,10 +102,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      * NPA-format area code
      *
      * @see https://en.wikipedia.org/wiki/North_American_Numbering_Plan#Numbering_system
-     *
-     * @return string
      */
-    public static function areaCode()
+    public static function areaCode(): string
     {
         $firstDigit = self::numberBetween(2, 9);
 
@@ -116,10 +114,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      * NXX-format central office exchange code
      *
      * @see https://en.wikipedia.org/wiki/North_American_Numbering_Plan#Numbering_system
-     *
-     * @return string
      */
-    public static function exchangeCode()
+    public static function exchangeCode(): string
     {
         $digits[] = self::numberBetween(2, 9);
         $digits[] = self::randomDigit();

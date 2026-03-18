@@ -17,7 +17,7 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string VAT Number
      */
-    public function vat($spacedNationalPrefix = true)
+    public function vat($spacedNationalPrefix = true): string
     {
         $siren = Company::siren(false);
         $key = (12 + 3 * ($siren % 97)) % 97;

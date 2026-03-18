@@ -13,7 +13,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
 
     protected static $formats = ['###########'];
 
-    public function phoneNumber()
+    public function phoneNumber(): string
     {
         $operator = static::randomElement(static::$operators);
         $format = static::randomElement(static::$formats);

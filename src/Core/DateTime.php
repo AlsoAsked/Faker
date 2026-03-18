@@ -59,7 +59,7 @@ final class DateTime implements DateTimeExtension, GeneratorAwareExtension
             return $timezone;
         }
 
-        return null === $this->defaultTimezone ? date_default_timezone_get() : $this->defaultTimezone;
+        return $this->defaultTimezone ?? date_default_timezone_get();
     }
 
     /**

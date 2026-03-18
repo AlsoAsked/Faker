@@ -39,7 +39,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'Ainoa 3.sukupolven ohjelmisto'
      */
-    public function catchPhrase()
+    public function catchPhrase(): string
     {
         $result = [];
 
@@ -53,7 +53,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'hyödyntää maailmanlaajuisia yhteisöjä'
      */
-    public function bs()
+    public function bs(): string
     {
         $result = [];
 

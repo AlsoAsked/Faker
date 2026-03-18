@@ -136,7 +136,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string on format XXXXXX-XXXXX
      */
-    public function personalIdentityNumber(\DateTime $birthdate = null)
+    public function personalIdentityNumber(\DateTime $birthdate = null): string
     {
         if (!$birthdate) {
             $birthdate = DateTime::dateTimeThisCentury();

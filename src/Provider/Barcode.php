@@ -11,7 +11,7 @@ use Faker\Calculator\Isbn;
  */
 class Barcode extends Base
 {
-    private function ean($length = 13)
+    private function ean(int $length = 13): string
     {
         $code = static::numerify(str_repeat('#', $length - 1));
 
@@ -23,11 +23,10 @@ class Barcode extends Base
      *
      * @deprecated Use \Faker\Calculator\Ean::checksum() instead
      *
-     * @param string $input
      *
      * @return int
      */
-    protected static function eanChecksum($input)
+    protected static function eanChecksum(string $input)
     {
         return Ean::checksum($input);
     }
@@ -41,10 +40,8 @@ class Barcode extends Base
      * @param string $input ISBN without check-digit
      *
      * @throws \LengthException When wrong input length passed
-     *
-     * @return string
      */
-    protected static function isbnChecksum($input)
+    protected static function isbnChecksum(string $input): string
     {
         return Isbn::checksum($input);
     }
@@ -78,11 +75,10 @@ class Barcode extends Base
      *
      * @see http://en.wikipedia.org/wiki/International_Standard_Book_Number
      *
-     * @return string
      *
      * @example '4881416324'
      */
-    public function isbn10()
+    public function isbn10(): string
     {
         $code = static::numerify(str_repeat('#', 9));
 
@@ -94,11 +90,10 @@ class Barcode extends Base
      *
      * @see http://en.wikipedia.org/wiki/International_Standard_Book_Number
      *
-     * @return string
      *
      * @example '9790404436093'
      */
-    public function isbn13()
+    public function isbn13(): string
     {
         $code = '97' . self::numberBetween(8, 9) . static::numerify(str_repeat('#', 9));
 

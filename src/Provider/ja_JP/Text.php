@@ -596,7 +596,10 @@ class Text extends \Faker\Provider\Text
 ジョバンニはもういろいろなことで胸むねがいっぱいで、なんにも言いえずに博士はかせの前をはなれて、早くお母さんに牛乳ぎゅうにゅうを持もって行って、お父さんの帰ることを知らせようと思うと、もういちもくさんに河原かわらを街まちの方へ走りました。
 EOT;
 
-    protected static function explode($text)
+    /**
+     * @return array{string, int<0, max>}[]|non-empty-string[]
+     */
+    protected static function explode($text): array
     {
         $chars = [];
 
@@ -609,12 +612,12 @@ EOT;
         return $chars;
     }
 
-    protected static function strlen($text)
+    protected static function strlen($text): int
     {
         return function_exists('mb_strlen') ? mb_strlen($text, 'UTF-8') : count(static::explode($text));
     }
 
-    protected static function validStart($word)
+    protected static function validStart($word): bool
     {
         return !in_array($word, static::$notBeginPunct, false);
     }

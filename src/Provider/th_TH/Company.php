@@ -19,7 +19,7 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'เชื่อมต่อตลาดที่แข็งแกร่ง'
      */
-    public function slogan()
+    public function slogan(): string
     {
         $result = [];
 

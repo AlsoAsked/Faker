@@ -180,11 +180,9 @@ class Person extends \Faker\Provider\Person
      *   2000-01-01 - 2000-12-31 counts as 21th century
      *   1900-01-01 - 1900-12-31 counts as 20th century
      *
-     * @param int $year
      *
-     * @return int
      */
-    private static function getCenturyByYear($year)
+    private static function getCenturyByYear(int $year): int
     {
         if (($year >= 2100) || ($year < 1800)) {
             throw new \InvalidArgumentException('Unexpected century');
@@ -211,7 +209,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string 12 digits, like 780322300455
      */
-    public static function individualIdentificationNumber(\DateTime $birthDate = null, $gender = self::GENDER_MALE)
+    public static function individualIdentificationNumber(\DateTime $birthDate = null, $gender = self::GENDER_MALE): string
     {
         if (!$birthDate) {
             $birthDate = DateTime::dateTimeBetween();
@@ -227,7 +225,7 @@ class Person extends \Faker\Provider\Person
             $checksum = self::checkSum($iin);
         } while ($checksum === 10);
 
-        return $iin . (string) $checksum;
+        return $iin . $checksum;
     }
 
     /**
@@ -248,11 +246,9 @@ class Person extends \Faker\Provider\Person
 
     /**
      * @param string $iinValue
-     * @param array  $sequence
      *
-     * @return int
      */
-    protected static function getControlDigit($iinValue, $sequence)
+    protected static function getControlDigit($iinValue, array $sequence): int
     {
         $sum = 0;
 

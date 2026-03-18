@@ -76,7 +76,7 @@ class Person extends \Faker\Provider\Person
 
     protected static $titleFemale = ['Sig.ra', 'Dott.', 'Dr.', 'Ing.'];
 
-    private static $suffix = [];
+    private static array $suffix = [];
 
     /**
      * @example 'PhD'
@@ -90,10 +90,8 @@ class Person extends \Faker\Provider\Person
      * TaxCode (CodiceFiscale)
      *
      * @see https://it.wikipedia.org/wiki/Codice_fiscale
-     *
-     * @return string
      */
-    public static function taxId()
+    public static function taxId(): string
     {
         return strtoupper(static::bothify('??????##?##?###?'));
     }

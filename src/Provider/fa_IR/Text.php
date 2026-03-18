@@ -13,10 +13,8 @@ class Text extends \Faker\Provider\Text
      * @param int $indexSize
      *
      * @throws \InvalidArgumentException
-     *
-     * @return string
      */
-    public function realText($maxNbChars = 200, $indexSize = 2)
+    public function realText($maxNbChars = 200, $indexSize = 2): string
     {
         if ($maxNbChars < 10) {
             throw new \InvalidArgumentException('maxNbChars must be at least 10');

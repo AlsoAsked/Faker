@@ -16,10 +16,8 @@ class Ean
      * Computes the checksum of an EAN number.
      *
      * @see https://en.wikipedia.org/wiki/International_Article_Number
-     *
-     * @return int
      */
-    public static function checksum(string $digits)
+    public static function checksum(string $digits): int
     {
         $sequence = (strlen($digits) + 1) === 8 ? [3, 1] : [1, 3];
         $sums = 0;

@@ -11,10 +11,8 @@ class Company extends \Faker\Provider\Company
 
     /**
      * Return a valid company registration number.
-     *
-     * @return string
      */
-    public function companyNumber()
+    public function companyNumber(): string
     {
         return sprintf(
             '%s/%s/%s',

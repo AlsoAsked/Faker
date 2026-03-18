@@ -146,7 +146,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string 11 digit number, like 44051401358
      */
-    public static function pesel($birthdate = null, $sex = null)
+    public static function pesel($birthdate = null, $sex = null): string
     {
         if ($birthdate === null) {
             $birthdate = \Faker\Provider\DateTime::dateTimeThisCentury();
@@ -190,7 +190,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string 3 letters and 6 digits, like ABA300000
      */
-    public static function personalIdentityNumber()
+    public static function personalIdentityNumber(): string
     {
         $range = str_split('ABCDEFGHIJKLMNPRSTUVWXYZ');
         $low = ['A', static::randomElement($range), static::randomElement($range)];
@@ -218,7 +218,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string 10 digit number
      */
-    public static function taxpayerIdentificationNumber()
+    public static function taxpayerIdentificationNumber(): string
     {
         $weights = [6, 5, 7, 2, 3, 4, 5, 6, 7];
         $result = [];

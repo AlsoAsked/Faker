@@ -22,7 +22,7 @@ class Biased extends Base
      *
      * @return int An integer between $min and $max.
      */
-    public function biasedNumberBetween($min = 0, $max = 100, $function = 'sqrt')
+    public function biasedNumberBetween($min = 0, $max = 100, $function = 'sqrt'): int
     {
         do {
             $x = Extension\Helper::randomNumber() / Extension\Helper::largestRandomNumber();
@@ -35,10 +35,8 @@ class Biased extends Base
     /**
      * 'unbiased' creates an unbiased distribution by giving
      * each value the same value of one.
-     *
-     * @return int
      */
-    protected static function unbiased()
+    protected static function unbiased(): int
     {
         return 1;
     }

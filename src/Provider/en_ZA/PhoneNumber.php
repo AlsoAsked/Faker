@@ -33,7 +33,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
     /**
      * @see https://en.wikipedia.org/wiki/Telephone_numbers_in_South_Africa
      */
-    public static function areaCode()
+    public static function areaCode(): string
     {
         $digits[] = self::numberBetween(1, 5);
 
@@ -70,7 +70,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
         return implode('', $digits);
     }
 
-    public static function cellphoneCode()
+    public static function cellphoneCode(): string
     {
         $digits[] = self::numberBetween(6, 8);
 

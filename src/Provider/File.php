@@ -568,12 +568,10 @@ class File extends Base
      * Copy a random file from the source directory to the target directory and returns the filename/fullpath
      *
      * @param string $sourceDirectory The directory to look for random file taking
-     * @param string $targetDirectory
      * @param bool   $fullPath        Whether to have the full path or just the filename
-     *
      * @return string
      */
-    public static function file($sourceDirectory = '/tmp', $targetDirectory = '/tmp', $fullPath = true)
+    public static function file(string $sourceDirectory = '/tmp', string $targetDirectory = '/tmp', $fullPath = true)
     {
         if (!is_dir($sourceDirectory)) {
             throw new \InvalidArgumentException(sprintf('Source directory %s does not exist or is not a directory.', $sourceDirectory));
@@ -588,9 +586,7 @@ class File extends Base
         }
 
         // Drop . and .. and reset array keys
-        $files = array_filter(array_values(array_diff(scandir($sourceDirectory), ['.', '..'])), static function ($file) use ($sourceDirectory) {
-            return is_file($sourceDirectory . DIRECTORY_SEPARATOR . $file) && is_readable($sourceDirectory . DIRECTORY_SEPARATOR . $file);
-        });
+        $files = array_filter(array_values(array_diff(scandir($sourceDirectory), ['.', '..'])), static fn(string $file) => is_file($sourceDirectory . DIRECTORY_SEPARATOR . $file) && is_readable($sourceDirectory . DIRECTORY_SEPARATOR . $file));
 
         if (empty($files)) {
             throw new \InvalidArgumentException(sprintf('Source directory %s is empty.', $sourceDirectory));

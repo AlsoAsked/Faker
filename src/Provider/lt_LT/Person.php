@@ -330,7 +330,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string on format XXXXXXXXXXX
      */
-    public function personalIdentityNumber($gender = 'male', \DateTime $birthdate = null, $randomNumber = '')
+    public function personalIdentityNumber($gender = 'male', \DateTime $birthdate = null, $randomNumber = ''): string
     {
         if (!$birthdate) {
             $birthdate = \Faker\Provider\DateTime::dateTimeThisCentury();
@@ -366,12 +366,10 @@ class Person extends \Faker\Provider\Person
      * @see https://en.wikipedia.org/wiki/National_identification_number#Lithuania
      * @see https://lt.wikipedia.org/wiki/Asmens_kodas
      *
-     * @param string $numbers
      * @param int    $time    [1|2]
      *
-     * @return int
      */
-    private static function calculateSum($numbers, $time = 1)
+    private static function calculateSum(string $numbers, int $time = 1): int
     {
         if ($time == 1) {
             $multipliers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1];
@@ -385,6 +383,6 @@ class Person extends \Faker\Provider\Person
             $sum += ((int) $numbers[$i - 1]) * $multipliers[$i - 1];
         }
 
-        return (int) $sum;
+        return $sum;
     }
 }

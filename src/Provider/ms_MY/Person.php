@@ -650,10 +650,8 @@ class Person extends \Faker\Provider\Person
      * Return a Chinese male first name
      *
      * @example 'Goh Tong'
-     *
-     * @return string
      */
-    public static function firstNameMaleChinese()
+    public static function firstNameMaleChinese(): string
     {
         return static::randomElement(static::$firstNameChinese) . ' ' . static::randomElement(static::$firstNameMaleChinese);
     }
@@ -662,10 +660,8 @@ class Person extends \Faker\Provider\Person
      * Return a Chinese female first name
      *
      * @example 'Mew Choo'
-     *
-     * @return string
      */
-    public static function firstNameFemaleChinese()
+    public static function firstNameFemaleChinese(): string
     {
         return static::randomElement(static::$firstNameChinese) . ' ' . static::randomElement(static::$firstNameFemaleChinese);
     }
@@ -749,7 +745,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public function lastName()
+    public function lastName(): ?string
     {
         $formats = [
             '{{lastNameMalay}}',
@@ -769,10 +765,8 @@ class Person extends \Faker\Provider\Person
      *
      * @param string|null      $gender 'male', 'female' or null for any
      * @param bool|string|null $hyphen true, false, or any separator characters
-     *
-     * @return string
      */
-    public static function myKadNumber($gender = null, $hyphen = false)
+    public static function myKadNumber($gender = null, $hyphen = false): string
     {
         // year of birth
         $yy = self::numberBetween(0, 99);

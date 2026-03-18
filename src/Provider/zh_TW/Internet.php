@@ -12,7 +12,7 @@ class Internet extends \Faker\Provider\Internet
      * @deprecated Use {@link \Faker\Provider\Internet::userName()} instead
      * @see \Faker\Provider\Internet::userName()
      */
-    public function userName()
+    public function userName(): string
     {
         return parent::userName();
     }
@@ -21,7 +21,7 @@ class Internet extends \Faker\Provider\Internet
      * @deprecated Use {@link \Faker\Provider\Internet::domainWord()} instead
      * @see \Faker\Provider\Internet::domainWord()
      */
-    public function domainWord()
+    public function domainWord(): string
     {
         return parent::domainWord();
     }

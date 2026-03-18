@@ -357,7 +357,7 @@ class Address extends \Faker\Provider\Address
         return static::randomElement(static::$street);
     }
 
-    public static function randomChineseNumber()
+    public static function randomChineseNumber(): string
     {
         $digits = [
             '', '一', '二', '三', '四', '五', '六', '七', '八', '九',
@@ -366,27 +366,27 @@ class Address extends \Faker\Provider\Address
         return $digits[static::randomDigitNotNull()];
     }
 
-    public static function randomNumber2()
+    public static function randomNumber2(): int
     {
         return static::randomNumber(2) + 1;
     }
 
-    public static function randomNumber3()
+    public static function randomNumber3(): int
     {
         return static::randomNumber(3) + 1;
     }
 
-    public static function localLatitude()
+    public static function localLatitude(): float
     {
         return static::randomFloat(6, 22, 25);
     }
 
-    public static function localLongitude()
+    public static function localLongitude(): float
     {
         return static::randomFloat(6, 120, 122);
     }
 
-    public function city()
+    public function city(): string
     {
         $county = static::randomElement(array_keys(static::$city));
         $city = static::randomElement(static::$city[$county]);
@@ -394,27 +394,27 @@ class Address extends \Faker\Provider\Address
         return $county . $city;
     }
 
-    public function state()
+    public function state(): string
     {
         return '臺灣省';
     }
 
-    public static function stateAbbr()
+    public static function stateAbbr(): string
     {
         return '臺';
     }
 
-    public static function cityPrefix()
+    public static function cityPrefix(): string
     {
         return '';
     }
 
-    public static function citySuffix()
+    public static function citySuffix(): string
     {
         return '';
     }
 
-    public static function secondaryAddress()
+    public static function secondaryAddress(): string
     {
         return (static::randomNumber(2) + 1) . static::randomElement(static::$secondaryAddressSuffix);
     }

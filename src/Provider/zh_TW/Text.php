@@ -802,7 +802,10 @@ EOT;
 
     protected static $encoding = 'UTF-8';
 
-    protected static function explode($text)
+    /**
+     * @return array{string, int<0, max>}[]|non-falsy-string[]
+     */
+    protected static function explode($text): array
     {
         $chars = [];
 
@@ -815,14 +818,14 @@ EOT;
         return $chars;
     }
 
-    protected static function strlen($text)
+    protected static function strlen($text): int
     {
         return function_exists('mb_strlen')
             ? mb_strlen($text, static::$encoding)
             : count(static::explode($text));
     }
 
-    protected static function validStart($word)
+    protected static function validStart($word): bool
     {
         return !in_array($word, static::$notBeginPunct, false);
     }
@@ -859,10 +862,8 @@ EOT;
      * Convert original string to utf-8 encoding.
      *
      * @param string $text
-     *
-     * @return array
      */
-    protected static function utf8Encoding($text)
+    protected static function utf8Encoding($text): array
     {
         $encoding = [];
 

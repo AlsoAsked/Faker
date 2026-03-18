@@ -72,10 +72,8 @@ class Person extends \Faker\Provider\Person
      * Generates a NIR / Sécurité Sociale number (13 digits + 2 digits for the key)
      *
      * @see https://fr.wikipedia.org/wiki/Num%C3%A9ro_de_s%C3%A9curit%C3%A9_sociale_en_France
-     *
-     * @return string
      */
-    public function nir($gender = null, $formatted = false)
+    public function nir($gender = null, $formatted = false): string
     {
         // Gender
         if ($gender === static::GENDER_MALE) {
@@ -122,7 +120,7 @@ class Person extends \Faker\Provider\Person
 
         // Format is x xx xx xx xxx xxx xx
         if ($formatted) {
-            $nir = substr($nir, 0, 1) . ' ' . substr($nir, 1, 2) . ' ' . substr($nir, 3, 2) . ' ' . substr($nir, 5, 2) . ' ' . substr($nir, 7, 3) . ' ' . substr($nir, 10, 3) . ' ' . substr($nir, 13, 2);
+            return substr($nir, 0, 1) . ' ' . substr($nir, 1, 2) . ' ' . substr($nir, 3, 2) . ' ' . substr($nir, 5, 2) . ' ' . substr($nir, 7, 3) . ' ' . substr($nir, 10, 3) . ' ' . substr($nir, 13, 2);
         }
 
         return $nir;

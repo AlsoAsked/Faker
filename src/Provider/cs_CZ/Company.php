@@ -84,10 +84,7 @@ class Company extends \Faker\Provider\Company
         return static::randomElement(static::$verb);
     }
 
-    /**
-     * @return string
-     */
-    public function catchPhrase()
+    public function catchPhrase(): string
     {
         $format = static::randomElement(static::$catchPhraseFormats);
 
@@ -98,10 +95,8 @@ class Company extends \Faker\Provider\Company
      * Generates valid czech IČO
      *
      * @see http://phpfashion.com/jak-overit-platne-ic-a-rodne-cislo
-     *
-     * @return string
      */
-    public function ico()
+    public function ico(): string
     {
         $ico = static::numerify('#######');
         $split = str_split($ico);

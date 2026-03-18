@@ -4,17 +4,14 @@ namespace Faker;
 
 class Documentor
 {
-    protected $generator;
+    protected \Faker\Generator $generator;
 
     public function __construct(Generator $generator)
     {
         $this->generator = $generator;
     }
 
-    /**
-     * @return array
-     */
-    public function getFormatters()
+    public function getFormatters(): array
     {
         $formatters = [];
         $providers = array_reverse($this->generator->getProviders());
@@ -26,7 +23,7 @@ class Documentor
             $refl = new \ReflectionObject($provider);
 
             foreach ($refl->getMethods(\ReflectionMethod::IS_PUBLIC) as $reflmethod) {
-                if ($reflmethod->getDeclaringClass()->getName() == 'Faker\Provider\Base' && $providerClass != 'Faker\Provider\Base') {
+                if ($reflmethod->getDeclaringClass()->getName() == \Faker\Provider\Base::class && $providerClass != \Faker\Provider\Base::class) {
                     continue;
                 }
                 $methodName = $reflmethod->name;

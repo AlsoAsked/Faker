@@ -12,12 +12,8 @@ namespace Faker\Calculator;
  */
 class Luhn
 {
-    /**
-     * @return int
-     */
-    private static function checksum(string $number)
+    private static function checksum(string $number): int
     {
-        $number = (string) $number;
         $length = strlen($number);
         $sum = 0;
 
@@ -32,10 +28,7 @@ class Luhn
         return $sum % 10;
     }
 
-    /**
-     * @return string
-     */
-    public static function computeCheckDigit(string $partialNumber)
+    public static function computeCheckDigit(string $partialNumber): string
     {
         $checkDigit = self::checksum($partialNumber . '0');
 
@@ -48,20 +41,16 @@ class Luhn
 
     /**
      * Checks whether a number (partial number + check digit) is Luhn compliant
-     *
-     * @return bool
      */
-    public static function isValid(string $number)
+    public static function isValid(string $number): bool
     {
         return self::checksum($number) === 0;
     }
 
     /**
      * Generate a Luhn compliant number.
-     *
-     * @return string
      */
-    public static function generateLuhnNumber(string $partialValue)
+    public static function generateLuhnNumber(string $partialValue): string
     {
         if (!preg_match('/^\d+$/', $partialValue)) {
             throw new \InvalidArgumentException('Argument should be an integer.');

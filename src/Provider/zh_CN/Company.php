@@ -223,7 +223,7 @@ class Company extends \Faker\Provider\Company
         return static::randomElement(static::$companyPrefix);
     }
 
-    public static function companySuffix()
+    public static function companySuffix(): string
     {
         return parent::companySuffix() . '有限公司';
     }

@@ -139,7 +139,7 @@ class Person extends \Faker\Provider\Person
         '詩', '貞', '郁', '鈺', '雅', '雯', '靜', '馨',
     ];
 
-    public static function randomName($pool, $n)
+    public static function randomName($pool, $n): string
     {
         $name = '';
 
@@ -160,7 +160,7 @@ class Person extends \Faker\Provider\Person
         return static::randomName(static::$characterFemale, self::numberBetween(1, 2));
     }
 
-    public static function suffix()
+    public static function suffix(): string
     {
         return '';
     }
@@ -173,7 +173,7 @@ class Person extends \Faker\Provider\Person
      * @return string Length 10 alphanumeric characters, begins with 1 latin character (birthplace),
      *                1 number (gender) and then 8 numbers (the last one is check digit).
      */
-    public function personalIdentityNumber($gender = null)
+    public function personalIdentityNumber($gender = null): string
     {
         $birthPlace = self::randomKey(self::$idBirthplaceCode);
         $birthPlaceCode = self::$idBirthplaceCode[$birthPlace];

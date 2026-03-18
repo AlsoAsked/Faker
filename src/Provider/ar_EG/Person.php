@@ -69,7 +69,7 @@ class Person extends \Faker\Provider\Person
 
     protected static $titleMale = ['السيد', 'الأستاذ', 'الدكتور', 'المهندس'];
     protected static $titleFemale = ['السيدة', 'الآنسة', 'الدكتورة', 'المهندسة'];
-    private static $prefix = ['أ.', 'د.', 'أ.د', 'م.'];
+    private static array $prefix = ['أ.', 'د.', 'أ.د', 'م.'];
 
     /**
      * @example 'أ.'
@@ -83,10 +83,8 @@ class Person extends \Faker\Provider\Person
      * @see https://ar.wikipedia.org/wiki/%D8%A8%D8%B7%D8%A7%D9%82%D8%A9_%D8%A7%D9%84%D8%B1%D9%82%D9%85_%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A_%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9
      *
      * @example 27512310101010
-     *
-     * @return string
      */
-    public static function nationalIdNumber($gender = null)
+    public static function nationalIdNumber($gender = null): string
     {
         $randomBirthDateTimestamp = Extension\Helper::randomNumberBetween(strtotime('1950-Jan-10'), strtotime('2005-Dec-25'));
 

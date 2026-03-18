@@ -40,7 +40,7 @@ class UniqueGenerator
         $this->uniques = &$uniques;
     }
 
-    public function ext(string $id)
+    public function ext(string $id): self
     {
         return new self($this->generator->ext($id), $this->maxRetries, $this->uniques);
     }
@@ -48,11 +48,10 @@ class UniqueGenerator
     /**
      * Catch and proxy all generator calls but return only unique values
      *
-     * @param string $attribute
      *
      * @deprecated Use a method instead.
      */
-    public function __get($attribute)
+    public function __get(string $attribute)
     {
         trigger_deprecation('fakerphp/faker', '1.14', 'Accessing property "%s" is deprecated, use "%s()" instead.', $attribute, $attribute);
 
@@ -62,10 +61,9 @@ class UniqueGenerator
     /**
      * Catch and proxy all generator calls with arguments but return only unique values
      *
-     * @param string $name
      * @param array  $arguments
      */
-    public function __call($name, $arguments)
+    public function __call(string $name, array $arguments)
     {
         if (!isset($this->uniques[$name])) {
             $this->uniques[$name] = [];

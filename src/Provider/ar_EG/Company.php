@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\ar_EG;
 
 use Faker\Calculator\Luhn;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\sv_SE;
 
 use Faker\Calculator\Luhn;
@@ -158,9 +160,9 @@ class Person extends \Faker\Provider\Person
         };
 
         if ($gender && $gender === static::GENDER_FEMALE) {
-            return $zeroCheck(static fn() => static::numerify('##') . static::randomElement([0, 2, 4, 6, 8]));
+            return $zeroCheck(static fn () => static::numerify('##') . static::randomElement([0, 2, 4, 6, 8]));
         }
 
-        return  $zeroCheck(static fn() => (string) static::numerify('###'));
+        return  $zeroCheck(static fn () => (string) static::numerify('###'));
     }
 }

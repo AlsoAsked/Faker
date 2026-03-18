@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\ru_RU;
 
 class Text extends \Faker\Provider\Text

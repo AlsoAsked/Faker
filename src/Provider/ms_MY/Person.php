@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\ms_MY;
 
 use Faker\Provider\DateTime;

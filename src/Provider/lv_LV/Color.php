@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\lv_LV;
 
 class Color extends \Faker\Provider\Color

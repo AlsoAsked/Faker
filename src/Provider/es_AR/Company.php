@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\es_AR;
 
 class Company extends \Faker\Provider\Company

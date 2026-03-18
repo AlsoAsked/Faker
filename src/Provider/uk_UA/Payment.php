@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\uk_UA;
 
 class Payment extends \Faker\Provider\Payment

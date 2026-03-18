@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\pt_BR;
 
 require_once 'check_digit.php';

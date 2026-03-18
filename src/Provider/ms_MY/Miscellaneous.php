@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\ms_MY;
 
 class Miscellaneous extends \Faker\Provider\Miscellaneous

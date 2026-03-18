@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\th_TH;
 
 class PhoneNumber extends \Faker\Provider\PhoneNumber

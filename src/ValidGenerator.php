@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker;
 
 use Faker\Extension\Extension;
@@ -24,7 +26,7 @@ class ValidGenerator
     public function __construct($generator, $validator = null, $maxRetries = 10000)
     {
         if (null === $validator) {
-            $validator = (static fn() => true);
+            $validator = (static fn () => true);
         } elseif (!is_callable($validator)) {
             throw new \InvalidArgumentException('valid() only accepts callables as first argument');
         }

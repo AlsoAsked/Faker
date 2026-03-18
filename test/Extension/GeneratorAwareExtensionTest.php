@@ -18,7 +18,7 @@ final class GeneratorAwareExtensionTest extends TestCase
     {
         $generator = new Generator();
 
-        $extension = new class() implements Extension {
+        $extension = new class () implements Extension {
             use GeneratorAwareExtensionTrait;
 
             public function generator(): Generator

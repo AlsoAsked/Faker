@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Calculator;
 
 class Iban
@@ -17,7 +19,7 @@ class Iban
         // Replace all letters with their number equivalents
         $checkString = preg_replace_callback(
             '/[A-Z]/',
-            static fn(array $matches): string => (string) self::alphaToNumber($matches[0]),
+            static fn (array $matches): string => (string) self::alphaToNumber($matches[0]),
             $checkString,
         );
 

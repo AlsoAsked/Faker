@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\it_CH;
 
 class Address extends \Faker\Provider\it_IT\Address

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\es_ES;
 
 class Internet extends \Faker\Provider\Internet

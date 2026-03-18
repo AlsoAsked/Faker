@@ -258,7 +258,7 @@ final class GeneratorTest extends TestCase
         $generator = new Generator();
 
         $generator->addProvider(new Provider\Base($generator));
-        $generator->addProvider(new class(...$words) {
+        $generator->addProvider(new class (...$words) {
             private $words;
 
             public function __construct(string ...$words)
@@ -296,7 +296,7 @@ final class GeneratorTest extends TestCase
         $generator = new Generator();
 
         $generator->addProvider(new Provider\Base($generator));
-        $generator->addProvider(new class(...$words) {
+        $generator->addProvider(new class (...$words) {
             private $words;
 
             public function __construct(string ...$words)

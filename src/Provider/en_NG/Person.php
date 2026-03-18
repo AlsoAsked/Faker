@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker\Provider\en_NG;
 
 class Person extends \Faker\Provider\Person

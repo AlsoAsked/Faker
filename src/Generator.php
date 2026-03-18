@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Faker;
 
 use Faker\Container\ContainerInterface;
@@ -737,7 +739,7 @@ class Generator
      */
     public function parse($string): ?string
     {
-        $callback = (fn($matches) => $this->format($matches[1]));
+        $callback = (fn ($matches) => $this->format($matches[1]));
 
         return preg_replace_callback('/{{\s?(\w+|[\w\\\]+->\w+?)\s?}}/u', $callback, $string);
     }

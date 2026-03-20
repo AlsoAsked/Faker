@@ -16,13 +16,13 @@ class Company extends \Faker\Provider\Company
         'সিমেন্ট', 'সার', 'ঢেউটিন',
     ];
 
-    public static function companyType()
+    public function companyType()
     {
-        return static::randomElement(static::$types);
+        return $this->randomElement(static::$types);
     }
 
-    public static function companyName()
+    public function companyName()
     {
-        return static::randomElement(static::$names);
+        return $this->randomElement(static::$names);
     }
 }

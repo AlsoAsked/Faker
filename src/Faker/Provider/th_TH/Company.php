@@ -24,7 +24,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$slogans as &$slogan) {
-            $result[] = static::randomElement($slogan);
+            $result[] = $this->randomElement($slogan);
         }
 
         return implode('', $result);

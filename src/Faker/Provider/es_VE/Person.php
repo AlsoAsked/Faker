@@ -148,9 +148,9 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 'Hijo'
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 
     /**
@@ -165,7 +165,7 @@ class Person extends \Faker\Provider\Person
      */
     public function nationalId($separator = '')
     {
-        $id = static::randomElement(static::$nationalityId);
+        $id = $this->randomElement(static::$nationalityId);
 
         if ($id == 'V') {
             return $id . $separator . $this->numberBetween(10000, 100000000);

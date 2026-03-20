@@ -139,7 +139,7 @@ final class GeneratorTest extends TestCase
         $faker = new Generator($builder->build());
 
         $output = $faker->format('bloodType');
-        self::assertTrue(in_array($output, ['A', 'AB', 'B', '0'], true));
+        self::assertTrue(in_array($output, ['A', 'AB', 'B', 'O'], true));
     }
 
     public function testFormatterCallsExtension(): void
@@ -149,7 +149,7 @@ final class GeneratorTest extends TestCase
         $faker = new Generator($builder->build());
 
         $output = $faker->format('Faker\Core\Blood->bloodType');
-        self::assertTrue(in_array($output, ['A', 'AB', 'B', '0'], true));
+        self::assertTrue(in_array($output, ['A', 'AB', 'B', 'O'], true));
     }
 
     public function testParseReturnsSameStringWhenItContainsNoCurlyBraces(): void
@@ -187,18 +187,40 @@ final class GeneratorTest extends TestCase
     public function testSeed(): void
     {
         $this->faker->seed(0);
-        $mtRandWithSeedZero = mt_rand();
+        $randWithSeedZero = $this->faker->numberBetween(0, PHP_INT_MAX);
         $this->faker->seed(0);
-        self::assertEquals($mtRandWithSeedZero, mt_rand(), 'seed(0) should be deterministic.');
+        self::assertEquals($randWithSeedZero, $this->faker->numberBetween(0, PHP_INT_MAX), 'seed(0) should be deterministic.');
 
         $this->faker->seed();
-        $mtRandWithoutSeed = mt_rand();
-        self::assertNotEquals($mtRandWithSeedZero, $mtRandWithoutSeed, 'seed() should be different than seed(0)');
-        $this->faker->seed();
-        self::assertNotEquals($mtRandWithoutSeed, mt_rand(), 'seed() should not be deterministic.');
+        $randWithoutSeed = $this->faker->numberBetween(0, PHP_INT_MAX);
+        self::assertNotEquals($randWithSeedZero, $randWithoutSeed, 'seed() should be different than seed(0)');
 
         $this->faker->seed('10');
         self::assertTrue(true, 'seeding with a non int value doesn\'t throw an exception');
+    }
+
+    public function testSeedWithRandomizer(): void
+    {
+        $this->faker->seed(42);
+        $first = $this->faker->getRandomizer()->getInt(0, 1000);
+
+        $this->faker->seed(42);
+        $second = $this->faker->getRandomizer()->getInt(0, 1000);
+
+        self::assertSame($first, $second, 'seed(42) should produce deterministic Randomizer output.');
+    }
+
+    public function testGetRandomizer(): void
+    {
+        self::assertInstanceOf(\Random\Randomizer::class, $this->faker->getRandomizer());
+    }
+
+    public function testCustomRandomizer(): void
+    {
+        $randomizer = new \Random\Randomizer(new \Random\Engine\Mt19937(99));
+        $generator = new Generator(randomizer: $randomizer);
+
+        self::assertSame($randomizer, $generator->getRandomizer());
     }
 
     public function testUniqueReturnsUniqueGenerator(): void

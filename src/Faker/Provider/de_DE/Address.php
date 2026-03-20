@@ -98,29 +98,29 @@ class Address extends \Faker\Provider\Address
 
     public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 
     public function streetSuffixShort()
     {
-        return static::randomElement(static::$streetSuffixShort);
+        return $this->randomElement(static::$streetSuffixShort);
     }
 
     public function streetSuffixLong()
     {
-        return static::randomElement(static::$streetSuffixLong);
+        return $this->randomElement(static::$streetSuffixLong);
     }
 
     /**
      * @example 'Berlin'
      */
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 
-    public static function buildingNumber()
+    public function buildingNumber()
     {
-        return static::regexify(self::numerify(static::randomElement(static::$buildingNumber)));
+        return $this->regexify($this->numerify($this->randomElement(static::$buildingNumber)));
     }
 }

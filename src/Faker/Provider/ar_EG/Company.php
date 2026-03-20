@@ -46,7 +46,7 @@ class Company extends \Faker\Provider\Company
      */
     public function companyPrefix()
     {
-        return static::randomElement(self::$companyPrefix);
+        return $this->randomElement(self::$companyPrefix);
     }
 
     /**
@@ -57,7 +57,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$catchPhraseWords as &$word) {
-            $result[] = static::randomElement($word);
+            $result[] = $this->randomElement($word);
         }
 
         return implode(' ', $result);
@@ -66,9 +66,9 @@ class Company extends \Faker\Provider\Company
     /**
      * example 010101010
      */
-    public static function companyTaxIdNumber()
+    public function companyTaxIdNumber()
     {
-        $partialValue = static::numerify(str_repeat('#', 9));
+        $partialValue = $this->numerify(str_repeat('#', 9));
 
         return Luhn::generateLuhnNumber($partialValue);
     }
@@ -76,9 +76,9 @@ class Company extends \Faker\Provider\Company
     /**
      * example 010101
      */
-    public static function companyTradeRegisterNumber()
+    public function companyTradeRegisterNumber()
     {
-        $partialValue = static::numerify(str_repeat('#', 6));
+        $partialValue = $this->numerify(str_repeat('#', 6));
 
         return Luhn::generateLuhnNumber($partialValue);
     }

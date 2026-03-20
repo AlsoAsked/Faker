@@ -2,6 +2,8 @@
 
 namespace Faker;
 
+use Random\Randomizer;
+
 class Factory
 {
     public const DEFAULT_LOCALE = 'en_US';
@@ -15,9 +17,9 @@ class Factory
      *
      * @return Generator
      */
-    public static function create($locale = self::DEFAULT_LOCALE)
+    public static function create($locale = self::DEFAULT_LOCALE, ?Randomizer $randomizer = null)
     {
-        $generator = new Generator();
+        $generator = new Generator(randomizer: $randomizer);
 
         foreach (static::$defaultProviders as $provider) {
             $providerClassName = self::getProviderClassname($provider, $locale);

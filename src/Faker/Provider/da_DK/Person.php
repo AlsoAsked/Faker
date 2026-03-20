@@ -173,9 +173,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function middleName()
+    public function middleName()
     {
-        return static::randomElement(static::$middleName);
+        return $this->randomElement(static::$middleName);
     }
 
     /**
@@ -186,10 +186,10 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function cpr()
+    public function cpr()
     {
-        $birthdate = DateTime::dateTimeThisCentury();
+        $birthdate = $this->generator->dateTimeThisCentury();
 
-        return sprintf('%s-%s', $birthdate->format('dmy'), static::numerify('%###'));
+        return sprintf('%s-%s', $birthdate->format('dmy'), $this->numerify('%###'));
     }
 }

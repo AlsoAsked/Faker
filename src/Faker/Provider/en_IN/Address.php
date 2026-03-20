@@ -127,7 +127,7 @@ class Address extends \Faker\Provider\Address
 
     public function societySuffix()
     {
-        return static::randomElement(static::$societySuffix);
+        return $this->randomElement(static::$societySuffix);
     }
 
     /**
@@ -135,7 +135,7 @@ class Address extends \Faker\Provider\Address
      */
     public function societyName()
     {
-        return $this->generator->parse(static::randomElement(static::$societyNameFormat));
+        return $this->generator->parse($this->randomElement(static::$societyNameFormat));
     }
 
     /**
@@ -143,7 +143,7 @@ class Address extends \Faker\Provider\Address
      */
     public function city()
     {
-        return static::randomElement(static::$city);
+        return $this->randomElement(static::$city);
     }
 
     /**
@@ -151,7 +151,7 @@ class Address extends \Faker\Provider\Address
      */
     public function locality()
     {
-        return $this->generator->parse(static::randomElement(static::$localityFormats));
+        return $this->generator->parse($this->randomElement(static::$localityFormats));
     }
 
     /**
@@ -159,7 +159,7 @@ class Address extends \Faker\Provider\Address
      */
     public function localityName()
     {
-        return $this->generator->parse(static::randomElement(static::$localityName));
+        return $this->generator->parse($this->randomElement(static::$localityName));
     }
 
     /**
@@ -167,22 +167,22 @@ class Address extends \Faker\Provider\Address
      */
     public function areaSuffix()
     {
-        return static::randomElement(static::$areaSuffix);
+        return $this->randomElement(static::$areaSuffix);
     }
 
     /**
      * @example 'Delhi'
      */
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 
     /**
      * @example 'DL'
      */
-    public static function stateAbbr()
+    public function stateAbbr()
     {
-        return static::randomElement(static::$stateAbbr);
+        return $this->randomElement(static::$stateAbbr);
     }
 }

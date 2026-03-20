@@ -19,7 +19,7 @@ final class PersonTest extends TestCase
     public function testIndividualIdentificationNumberIsValid(): void
     {
         // 21st century.
-        $birthDate = DateTime::dateTimeBetween('2000-01-01', '2099-12-31');
+        $birthDate = $this->faker->dateTimeBetween('2000-01-01', '2099-12-31');
         $individualIdentificationNumber = $this->faker->individualIdentificationNumber($birthDate, Person::GENDER_MALE);
         self::assertSame(Person::MALE_CENTURY_21ST, (int) $individualIdentificationNumber[6]);
         self::assertSame(Person::checkSum($individualIdentificationNumber), (int) $individualIdentificationNumber[11]);
@@ -27,7 +27,7 @@ final class PersonTest extends TestCase
         self::assertSame(Person::FEMALE_CENTURY_21ST, (int) $individualIdentificationNumber[6]);
         self::assertSame(Person::checkSum($individualIdentificationNumber), (int) $individualIdentificationNumber[11]);
         // 20th century.
-        $birthDate = DateTime::dateTimeBetween('1900-01-01', '1999-12-31');
+        $birthDate = $this->faker->dateTimeBetween('1900-01-01', '1999-12-31');
         $individualIdentificationNumber = $this->faker->individualIdentificationNumber($birthDate, Person::GENDER_MALE);
         self::assertSame(Person::checkSum($individualIdentificationNumber), (int) $individualIdentificationNumber[11]);
         self::assertSame(Person::MALE_CENTURY_20TH, (int) $individualIdentificationNumber[6]);
@@ -35,7 +35,7 @@ final class PersonTest extends TestCase
         self::assertSame(Person::checkSum($individualIdentificationNumber), (int) $individualIdentificationNumber[11]);
         self::assertSame(Person::FEMALE_CENTURY_20TH, (int) $individualIdentificationNumber[6]);
         // 19th century.
-        $birthDate = DateTime::dateTimeBetween('1800-01-01', '1899-12-31');
+        $birthDate = $this->faker->dateTimeBetween('1800-01-01', '1899-12-31');
         $individualIdentificationNumber = $this->faker->individualIdentificationNumber($birthDate, Person::GENDER_MALE);
         self::assertSame(Person::checkSum($individualIdentificationNumber), (int) $individualIdentificationNumber[11]);
         self::assertSame(Person::MALE_CENTURY_19TH, (int) $individualIdentificationNumber[6]);
@@ -45,12 +45,13 @@ final class PersonTest extends TestCase
         // 22th century
         self::expectException(\InvalidArgumentException::class);
         self::expectExceptionMessage('Unexpected century');
-        $birthDate = DateTime::dateTimeBetween('2100-01-01', '2199-12-31');
+        $birthDate = $this->faker->dateTimeBetween('2100-01-01', '2199-12-31');
         $this->faker->individualIdentificationNumber($birthDate);
     }
 
     protected function getProviders(): iterable
     {
+        yield new DateTime($this->faker);
         yield new Person($this->faker);
     }
 }

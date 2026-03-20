@@ -545,9 +545,9 @@ class File extends Base
      *
      * @example 'video/avi'
      */
-    public static function mimeType()
+    public function mimeType()
     {
-        return static::randomElement(array_keys(static::$mimeTypes));
+        return $this->randomElement(array_keys(static::$mimeTypes));
     }
 
     /**
@@ -557,11 +557,11 @@ class File extends Base
      *
      * @return string
      */
-    public static function fileExtension()
+    public function fileExtension()
     {
-        $random_extension = static::randomElement(array_values(static::$mimeTypes));
+        $random_extension = $this->randomElement(array_values(static::$mimeTypes));
 
-        return is_array($random_extension) ? static::randomElement($random_extension) : $random_extension;
+        return is_array($random_extension) ? $this->randomElement($random_extension) : $random_extension;
     }
 
     /**
@@ -573,7 +573,7 @@ class File extends Base
      *
      * @return string
      */
-    public static function file($sourceDirectory = '/tmp', $targetDirectory = '/tmp', $fullPath = true)
+    public function file($sourceDirectory = '/tmp', $targetDirectory = '/tmp', $fullPath = true)
     {
         if (!is_dir($sourceDirectory)) {
             throw new \InvalidArgumentException(sprintf('Source directory %s does not exist or is not a directory.', $sourceDirectory));
@@ -588,7 +588,7 @@ class File extends Base
         }
 
         // Drop . and .. and reset array keys
-        $files = array_filter(array_values(array_diff(scandir($sourceDirectory), ['.', '..'])), static function ($file) use ($sourceDirectory) {
+        $files = array_filter(array_values(array_diff(scandir($sourceDirectory), ['.', '..'])), function ($file) use ($sourceDirectory) {
             return is_file($sourceDirectory . DIRECTORY_SEPARATOR . $file) && is_readable($sourceDirectory . DIRECTORY_SEPARATOR . $file);
         });
 
@@ -596,9 +596,9 @@ class File extends Base
             throw new \InvalidArgumentException(sprintf('Source directory %s is empty.', $sourceDirectory));
         }
 
-        $sourceFullPath = $sourceDirectory . DIRECTORY_SEPARATOR . static::randomElement($files);
+        $sourceFullPath = $sourceDirectory . DIRECTORY_SEPARATOR . $this->randomElement($files);
 
-        $destinationFile = Uuid::uuid() . '.' . pathinfo($sourceFullPath, PATHINFO_EXTENSION);
+        $destinationFile = $this->generator->uuid() . '.' . pathinfo($sourceFullPath, PATHINFO_EXTENSION);
         $destinationFullPath = $targetDirectory . DIRECTORY_SEPARATOR . $destinationFile;
 
         if (false === copy($sourceFullPath, $destinationFullPath)) {

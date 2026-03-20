@@ -59,14 +59,14 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
 
     public function tollFreeAreaCode()
     {
-        return self::randomElement(static::$tollFreeAreaCodes);
+        return $this->randomElement(static::$tollFreeAreaCodes);
     }
 
     public function tollFreePhoneNumber()
     {
-        $format = self::randomElement(static::$tollFreeFormats);
+        $format = $this->randomElement(static::$tollFreeFormats);
 
-        return self::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 
     protected static $mobileCodes = [
@@ -89,11 +89,11 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function areaCode()
+    public function areaCode()
     {
-        $firstDigit = self::numberBetween(2, 9);
+        $firstDigit = $this->numberBetween(2, 9);
 
-        return $firstDigit . self::regexify(self::$areaCodeRegexes[$firstDigit]);
+        return $firstDigit . $this->regexify(self::$areaCodeRegexes[$firstDigit]);
     }
 
     /**
@@ -103,9 +103,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function mobileCode()
+    public function mobileCode()
     {
-        return static::randomElement(static::$mobileCodes);
+        return $this->randomElement(static::$mobileCodes);
     }
 
     /**
@@ -120,8 +120,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function mobileNumber()
     {
-        return ltrim(static::numerify($this->generator->parse(
-            static::randomElement(static::$mobileFormats),
+        return ltrim($this->numerify($this->generator->parse(
+            $this->randomElement(static::$mobileFormats),
         )));
     }
 }

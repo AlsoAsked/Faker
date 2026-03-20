@@ -34,11 +34,11 @@ class Text extends \Faker\Provider\Text
         $result = [];
         $resultLength = 0;
         // take a random starting point
-        $next = static::randomKey($words);
+        $next = $this->randomKey($words);
 
         while ($resultLength < $maxNbChars && isset($words[$next])) {
             // fetch a random word to append
-            $word = static::randomElement($words[$next]);
+            $word = $this->randomElement($words[$next]);
 
             // calculate next index
             $currentWords = explode(' ', $next);

@@ -31,23 +31,23 @@ class Company extends \Faker\Provider\Company
      */
     public function company()
     {
-        $format = static::randomElement(static::$companyNameFormats);
+        $format = $this->randomElement(static::$companyNameFormats);
 
         return $this->generator->parse($format);
     }
 
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefixes);
+        return $this->randomElement(static::$companyPrefixes);
     }
 
-    public static function companyNameElement()
+    public function companyNameElement()
     {
-        return static::randomElement(static::$companyElements);
+        return $this->randomElement(static::$companyElements);
     }
 
-    public static function companyNameSuffix()
+    public function companyNameSuffix()
     {
-        return static::randomElement(static::$companyNameSuffixes);
+        return $this->randomElement(static::$companyNameSuffixes);
     }
 }

@@ -61,9 +61,9 @@ class Address extends \Faker\Provider\Address
     /**
      * @example '6º Dir.'
      */
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return static::numerify(static::randomElement(static::$secondaryAddressFormats));
+        return $this->numerify($this->randomElement(static::$secondaryAddressFormats));
     }
 
     /**
@@ -115,9 +115,9 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'Avenida' ' Rua'
      */
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
     /**
@@ -125,6 +125,6 @@ class Address extends \Faker\Provider\Address
      */
     public function city()
     {
-        return static::randomElement(static::$cities);
+        return $this->randomElement(static::$cities);
     }
 }

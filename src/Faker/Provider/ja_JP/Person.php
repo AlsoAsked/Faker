@@ -91,11 +91,11 @@ class Person extends \Faker\Provider\Person
     public function kanaName($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            $format = static::randomElement(static::$maleKanaNameFormats);
+            $format = $this->randomElement(static::$maleKanaNameFormats);
         } elseif ($gender === static::GENDER_FEMALE) {
-            $format = static::randomElement(static::$femaleKanaNameFormats);
+            $format = $this->randomElement(static::$femaleKanaNameFormats);
         } else {
-            $format = static::randomElement(array_merge(static::$maleKanaNameFormats, static::$femaleKanaNameFormats));
+            $format = $this->randomElement(array_merge(static::$maleKanaNameFormats, static::$femaleKanaNameFormats));
         }
 
         return $this->generator->parse($format);
@@ -111,37 +111,37 @@ class Person extends \Faker\Provider\Person
     public function firstKanaName($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            return static::firstKanaNameMale();
+            return $this->firstKanaNameMale();
         }
 
         if ($gender === static::GENDER_FEMALE) {
-            return static::firstKanaNameFemale();
+            return $this->firstKanaNameFemale();
         }
 
-        return $this->generator->parse(static::randomElement(static::$firstKanaNameFormat));
+        return $this->generator->parse($this->randomElement(static::$firstKanaNameFormat));
     }
 
     /**
      * @example 'アキラ'
      */
-    public static function firstKanaNameMale()
+    public function firstKanaNameMale()
     {
-        return static::randomElement(static::$firstKanaNameMale);
+        return $this->randomElement(static::$firstKanaNameMale);
     }
 
     /**
      * @example 'アケミ'
      */
-    public static function firstKanaNameFemale()
+    public function firstKanaNameFemale()
     {
-        return static::randomElement(static::$firstKanaNameFemale);
+        return $this->randomElement(static::$firstKanaNameFemale);
     }
 
     /**
      * @example 'アオタ'
      */
-    public static function lastKanaName()
+    public function lastKanaName()
     {
-        return static::randomElement(static::$lastKanaName);
+        return $this->randomElement(static::$lastKanaName);
     }
 }

@@ -144,9 +144,9 @@ class Payment extends Base
      *
      * @example 'MasterCard'
      */
-    public static function creditCardType()
+    public function creditCardType()
     {
-        return static::randomElement(static::$cardVendors);
+        return $this->randomElement(static::$cardVendors);
     }
 
     /**
@@ -160,14 +160,14 @@ class Payment extends Base
      *
      * @example '4485480221084675'
      */
-    public static function creditCardNumber($type = null, $formatted = false, $separator = '-')
+    public function creditCardNumber($type = null, $formatted = false, $separator = '-')
     {
         if (null === $type) {
-            $type = static::creditCardType();
+            $type = $this->creditCardType();
         }
-        $mask = static::randomElement(static::$cardParams[$type]);
+        $mask = $this->randomElement(static::$cardParams[$type]);
 
-        $number = static::numerify($mask);
+        $number = $this->numerify($mask);
         $number .= Luhn::computeCheckDigit($number);
 
         if ($formatted) {
@@ -217,11 +217,11 @@ class Payment extends Base
      */
     public function creditCardDetails($valid = true)
     {
-        $type = static::creditCardType();
+        $type = $this->creditCardType();
 
         return [
             'type' => $type,
-            'number' => static::creditCardNumber($type),
+            'number' => $this->creditCardNumber($type),
             'name' => $this->generator->name(),
             'expirationDate' => $this->creditCardExpirationDateString($valid),
         ];
@@ -238,9 +238,9 @@ class Payment extends Base
      *
      * @return string
      */
-    public static function iban($countryCode = null, $prefix = '', $length = null)
+    public function iban($countryCode = null, $prefix = '', $length = null)
     {
-        $countryCode = null === $countryCode ? self::randomKey(self::$ibanFormats) : strtoupper($countryCode);
+        $countryCode = null === $countryCode ? $this->randomKey(self::$ibanFormats) : strtoupper($countryCode);
 
         $format = !isset(static::$ibanFormats[$countryCode]) ? null : static::$ibanFormats[$countryCode];
 
@@ -275,17 +275,17 @@ class Payment extends Base
             switch ($class) {
                 default:
                 case 'c':
-                    $result .= Miscellaneous::boolean() ? static::randomDigit() : strtoupper(static::randomLetter());
+                    $result .= $this->generator->boolean() ? $this->randomDigit() : strtoupper($this->randomLetter());
 
                     break;
 
                 case 'a':
-                    $result .= strtoupper(static::randomLetter());
+                    $result .= strtoupper($this->randomLetter());
 
                     break;
 
                 case 'n':
-                    $result .= static::randomDigit();
+                    $result .= $this->randomDigit();
 
                     break;
             }
@@ -305,8 +305,8 @@ class Payment extends Base
      *
      * @return string Swift/Bic number
      */
-    public static function swiftBicNumber()
+    public function swiftBicNumber()
     {
-        return self::regexify('^([A-Z]){4}([A-Z]){2}([0-9A-Z]){2}([0-9A-Z]{3})?$');
+        return $this->regexify('^([A-Z]){4}([A-Z]){2}([0-9A-Z]){2}([0-9A-Z]{3})?$');
     }
 }

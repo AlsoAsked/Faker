@@ -6,6 +6,7 @@ use Faker\DefaultGenerator;
 use Faker\Generator;
 use Faker\UniqueGenerator;
 use Faker\ValidGenerator;
+use Random\Randomizer;
 
 class Base
 {
@@ -24,14 +25,19 @@ class Base
         $this->generator = $generator;
     }
 
+    protected function randomizer(): Randomizer
+    {
+        return $this->generator->getRandomizer();
+    }
+
     /**
      * Returns a random number between 0 and 9
      *
      * @return int
      */
-    public static function randomDigit()
+    public function randomDigit()
     {
-        return mt_rand(0, 9);
+        return $this->randomizer()->getInt(0, 9);
     }
 
     /**
@@ -39,9 +45,9 @@ class Base
      *
      * @return int
      */
-    public static function randomDigitNotNull()
+    public function randomDigitNotNull()
     {
-        return mt_rand(1, 9);
+        return $this->randomizer()->getInt(1, 9);
     }
 
     /**
@@ -51,9 +57,9 @@ class Base
      *
      * @return int
      */
-    public static function randomDigitNot($except)
+    public function randomDigitNot($except)
     {
-        $result = self::numberBetween(0, 8);
+        $result = $this->numberBetween(0, 8);
 
         if ($result >= $except) {
             ++$result;
@@ -65,8 +71,6 @@ class Base
     /**
      * Returns a random integer with 0 to $nbDigits digits.
      *
-     * The maximum value returned is mt_getrandmax()
-     *
      * @param int  $nbDigits Defaults to a random number between 1 and 9
      * @param bool $strict   Whether the returned number should have exactly $nbDigits
      *
@@ -74,26 +78,22 @@ class Base
      *
      * @return int
      */
-    public static function randomNumber($nbDigits = null, $strict = false)
+    public function randomNumber($nbDigits = null, $strict = false)
     {
         if (!is_bool($strict)) {
             throw new \InvalidArgumentException('randomNumber() generates numbers of fixed width. To generate numbers between two boundaries, use numberBetween() instead.');
         }
 
         if (null === $nbDigits) {
-            $nbDigits = static::randomDigitNotNull();
+            $nbDigits = $this->randomDigitNotNull();
         }
         $max = 10 ** $nbDigits - 1;
 
-        if ($max > mt_getrandmax()) {
-            throw new \InvalidArgumentException('randomNumber() can only generate numbers up to mt_getrandmax()');
-        }
-
         if ($strict) {
-            return mt_rand(10 ** ($nbDigits - 1), $max);
+            return $this->randomizer()->getInt(10 ** ($nbDigits - 1), $max);
         }
 
-        return mt_rand(0, $max);
+        return $this->randomizer()->getInt(0, $max);
     }
 
     /**
@@ -107,14 +107,14 @@ class Base
      *
      * @return float
      */
-    public static function randomFloat($nbMaxDecimals = null, $min = 0, $max = null)
+    public function randomFloat($nbMaxDecimals = null, $min = 0, $max = null)
     {
         if (null === $nbMaxDecimals) {
-            $nbMaxDecimals = static::randomDigit();
+            $nbMaxDecimals = $this->randomDigit();
         }
 
         if (null === $max) {
-            $max = static::randomNumber();
+            $max = $this->randomNumber();
 
             if ($min > $max) {
                 $max = $min;
@@ -127,7 +127,7 @@ class Base
             $max = $tmp;
         }
 
-        return round($min + mt_rand() / mt_getrandmax() * ($max - $min), $nbMaxDecimals);
+        return round($min + $this->randomizer()->getInt(0, PHP_INT_MAX) / PHP_INT_MAX * ($max - $min), $nbMaxDecimals);
     }
 
     /**
@@ -140,12 +140,12 @@ class Base
      *
      * @return int
      */
-    public static function numberBetween($int1 = 0, $int2 = 2147483647)
+    public function numberBetween($int1 = 0, $int2 = 2147483647)
     {
         $min = $int1 < $int2 ? $int1 : $int2;
         $max = $int1 < $int2 ? $int2 : $int1;
 
-        return mt_rand($min, $max);
+        return $this->randomizer()->getInt($min, $max);
     }
 
     /**
@@ -161,9 +161,9 @@ class Base
      *
      * @return string
      */
-    public static function randomLetter()
+    public function randomLetter()
     {
-        return chr(mt_rand(97, 122));
+        return chr($this->randomizer()->getInt(97, 122));
     }
 
     /**
@@ -171,9 +171,9 @@ class Base
      *
      * @return string
      */
-    public static function randomAscii()
+    public function randomAscii()
     {
-        return chr(mt_rand(33, 126));
+        return chr($this->randomizer()->getInt(33, 126));
     }
 
     /**
@@ -190,7 +190,7 @@ class Base
      *
      * @return array New array with $count elements from $array
      */
-    public static function randomElements($array = ['a', 'b', 'c'], $count = 1, $allowDuplicates = false)
+    public function randomElements($array = ['a', 'b', 'c'], $count = 1, $allowDuplicates = false)
     {
         $elements = $array;
 
@@ -222,7 +222,7 @@ class Base
         }
 
         if (null === $count) {
-            $count = mt_rand(1, $numberOfElements);
+            $count = $this->randomizer()->getInt(1, $numberOfElements);
         }
 
         $randomElements = [];
@@ -233,7 +233,7 @@ class Base
         $numberOfRandomElements = 0;
 
         while ($numberOfRandomElements < $count) {
-            $index = mt_rand(0, $maxIndex);
+            $index = $this->randomizer()->getInt(0, $maxIndex);
 
             if (!$allowDuplicates) {
                 if (isset($elementHasBeenSelectedAlready[$index])) {
@@ -260,7 +260,7 @@ class Base
      *
      * @throws \InvalidArgumentException
      */
-    public static function randomElement($array = ['a', 'b', 'c'])
+    public function randomElement($array = ['a', 'b', 'c'])
     {
         $elements = $array;
 
@@ -285,7 +285,7 @@ class Base
             ));
         }
 
-        $randomElements = static::randomElements($elements, 1);
+        $randomElements = $this->randomElements($elements, 1);
 
         return $randomElements[0];
     }
@@ -297,14 +297,14 @@ class Base
      *
      * @return int|string|null
      */
-    public static function randomKey($array = [])
+    public function randomKey($array = [])
     {
         if (!$array) {
             return null;
         }
         $keys = array_keys($array);
 
-        return $keys[mt_rand(0, count($keys) - 1)];
+        return $keys[$this->randomizer()->getInt(0, count($keys) - 1)];
     }
 
     /**
@@ -322,14 +322,14 @@ class Base
      *
      * @return array|string The shuffled set
      */
-    public static function shuffle($arg = '')
+    public function shuffle($arg = '')
     {
         if (is_array($arg)) {
-            return static::shuffleArray($arg);
+            return $this->shuffleArray($arg);
         }
 
         if (is_string($arg)) {
-            return static::shuffleString($arg);
+            return $this->shuffleString($arg);
         }
 
         throw new \InvalidArgumentException('shuffle() only supports strings or arrays');
@@ -351,7 +351,7 @@ class Base
      *
      * @return array The shuffled set
      */
-    public static function shuffleArray($array = [])
+    public function shuffleArray($array = [])
     {
         $shuffledArray = [];
         $i = 0;
@@ -361,7 +361,7 @@ class Base
             if ($i == 0) {
                 $j = 0;
             } else {
-                $j = mt_rand(0, $i);
+                $j = $this->randomizer()->getInt(0, $i);
             }
 
             if ($j == $i) {
@@ -394,7 +394,7 @@ class Base
      *
      * @return string The shuffled set
      */
-    public static function shuffleString($string = '', $encoding = 'UTF-8')
+    public function shuffleString($string = '', $encoding = 'UTF-8')
     {
         if (function_exists('mb_strlen')) {
             // UTF8-safe str_split()
@@ -408,10 +408,10 @@ class Base
             $array = str_split($string, 1);
         }
 
-        return implode('', static::shuffleArray($array));
+        return implode('', $this->shuffleArray($array));
     }
 
-    private static function replaceWildcard($string, $wildcard, $callback)
+    private function replaceWildcard($string, $wildcard, $callback)
     {
         if (($pos = strpos($string, $wildcard)) === false) {
             return $string;
@@ -434,7 +434,7 @@ class Base
      *
      * @return string
      */
-    public static function numerify($string = '###')
+    public function numerify($string = '###')
     {
         // instead of using randomDigit() several times, which is slow,
         // count the number of hashes and generate once a large number
@@ -449,13 +449,13 @@ class Base
         }
 
         if ($nbReplacements = count($toReplace)) {
-            $maxAtOnce = strlen((string) mt_getrandmax()) - 1;
+            $maxAtOnce = strlen((string) PHP_INT_MAX) - 1;
             $numbers = '';
             $i = 0;
 
             while ($i < $nbReplacements) {
                 $size = min($nbReplacements - $i, $maxAtOnce);
-                $numbers .= str_pad(static::randomNumber($size), $size, '0', STR_PAD_LEFT);
+                $numbers .= str_pad($this->randomNumber($size), $size, '0', STR_PAD_LEFT);
                 $i += $size;
             }
 
@@ -463,7 +463,7 @@ class Base
                 $string[$toReplace[$i]] = $numbers[$i];
             }
         }
-        $string = self::replaceWildcard($string, '%', [static::class, 'randomDigitNotNull']);
+        $string = $this->replaceWildcard($string, '%', [$this, 'randomDigitNotNull']);
 
         return $string;
     }
@@ -475,9 +475,9 @@ class Base
      *
      * @return string
      */
-    public static function lexify($string = '????')
+    public function lexify($string = '????')
     {
-        return self::replaceWildcard($string, '?', [static::class,  'randomLetter']);
+        return $this->replaceWildcard($string, '?', [$this, 'randomLetter']);
     }
 
     /**
@@ -488,13 +488,13 @@ class Base
      *
      * @return string
      */
-    public static function bothify($string = '## ??')
+    public function bothify($string = '## ??')
     {
-        $string = self::replaceWildcard($string, '*', static function () {
-            return mt_rand(0, 1) === 1 ? '#' : '?';
+        $string = $this->replaceWildcard($string, '*', function () {
+            return $this->randomizer()->getInt(0, 1) === 1 ? '#' : '?';
         });
 
-        return static::lexify(static::numerify($string));
+        return $this->lexify($this->numerify($string));
     }
 
     /**
@@ -506,9 +506,9 @@ class Base
      *
      * @return string
      */
-    public static function asciify($string = '****')
+    public function asciify($string = '****')
     {
-        return preg_replace_callback('/\*/u', [static::class, 'randomAscii'], $string);
+        return preg_replace_callback('/\*/u', [$this, 'randomAscii'], $string);
     }
 
     /**
@@ -538,7 +538,7 @@ class Base
      *
      * @return string
      */
-    public static function regexify($regex = '')
+    public function regexify($regex = '')
     {
         // ditch the anchors
         $regex = preg_replace('/^\/?\^?/', '', $regex);
@@ -547,45 +547,45 @@ class Base
         $regex = preg_replace('/\{(\d+)\}/', '{\1,\1}', $regex);
         // Single-letter quantifiers (?, *, +) become bracket quantifiers ({0,1}, {0,rand}, {1, rand})
         $regex = preg_replace('/(?<!\\\)\?/', '{0,1}', $regex);
-        $regex = preg_replace('/(?<!\\\)\*/', '{0,' . static::randomDigitNotNull() . '}', $regex);
-        $regex = preg_replace('/(?<!\\\)\+/', '{1,' . static::randomDigitNotNull() . '}', $regex);
+        $regex = preg_replace('/(?<!\\\)\*/', '{0,' . $this->randomDigitNotNull() . '}', $regex);
+        $regex = preg_replace('/(?<!\\\)\+/', '{1,' . $this->randomDigitNotNull() . '}', $regex);
         // [12]{1,2} becomes [12] or [12][12]
-        $regex = preg_replace_callback('/(\[[^\]]+\])\{(\d+),(\d+)\}/', static function ($matches) {
-            return str_repeat($matches[1], Base::randomElement(range($matches[2], $matches[3])));
+        $regex = preg_replace_callback('/(\[[^\]]+\])\{(\d+),(\d+)\}/', function ($matches) {
+            return str_repeat($matches[1], $this->randomElement(range($matches[2], $matches[3])));
         }, $regex);
         // (12|34){1,2} becomes (12|34) or (12|34)(12|34)
-        $regex = preg_replace_callback('/(\([^\)]+\))\{(\d+),(\d+)\}/', static function ($matches) {
-            return str_repeat($matches[1], Base::randomElement(range($matches[2], $matches[3])));
+        $regex = preg_replace_callback('/(\([^\)]+\))\{(\d+),(\d+)\}/', function ($matches) {
+            return str_repeat($matches[1], $this->randomElement(range($matches[2], $matches[3])));
         }, $regex);
         // A{1,2} becomes A or AA or \d{3} becomes \d\d\d
-        $regex = preg_replace_callback('/(\\\?.)\{(\d+),(\d+)\}/', static function ($matches) {
-            return str_repeat($matches[1], Base::randomElement(range($matches[2], $matches[3])));
+        $regex = preg_replace_callback('/(\\\?.)\{(\d+),(\d+)\}/', function ($matches) {
+            return str_repeat($matches[1], $this->randomElement(range($matches[2], $matches[3])));
         }, $regex);
         // (this|that) becomes 'this' or 'that'
-        $regex = preg_replace_callback('/\((.*?)\)/', static function ($matches) {
-            return Base::randomElement(explode('|', str_replace(['(', ')'], '', $matches[1])));
+        $regex = preg_replace_callback('/\((.*?)\)/', function ($matches) {
+            return $this->randomElement(explode('|', str_replace(['(', ')'], '', $matches[1])));
         }, $regex);
         // All A-F inside of [] become ABCDEF
-        $regex = preg_replace_callback('/\[([^\]]+)\]/', static function ($matches) {
-            return '[' . preg_replace_callback('/(\w|\d)\-(\w|\d)/', static function ($range) {
+        $regex = preg_replace_callback('/\[([^\]]+)\]/', function ($matches) {
+            return '[' . preg_replace_callback('/(\w|\d)\-(\w|\d)/', function ($range) {
                 return implode('', range($range[1], $range[2]));
             }, $matches[1]) . ']';
         }, $regex);
         // All [ABC] become B (or A or C)
-        $regex = preg_replace_callback('/\[([^\]]+)\]/', static function ($matches) {
+        $regex = preg_replace_callback('/\[([^\]]+)\]/', function ($matches) {
             // remove backslashes (that are not followed by another backslash) because they are escape characters
             $match = preg_replace('/\\\(?!\\\)/', '', $matches[1]);
-            $randomElement = Base::randomElement(str_split($match));
+            $randomElement = $this->randomElement(str_split($match));
 
             //[.] should not be a random character, but a literal .
             return str_replace('.', '\.', $randomElement);
         }, $regex);
         // replace \d with number and \w with letter and . with ascii
-        $regex = preg_replace_callback('/\\\w/', [static::class, 'randomLetter'], $regex);
-        $regex = preg_replace_callback('/\\\d/', [static::class, 'randomDigit'], $regex);
+        $regex = preg_replace_callback('/\\\w/', [$this, 'randomLetter'], $regex);
+        $regex = preg_replace_callback('/\\\d/', [$this, 'randomDigit'], $regex);
         //replace . with ascii except backslash
-        $regex = preg_replace_callback('/(?<!\\\)\./', static function () {
-            $chr = static::asciify('*');
+        $regex = preg_replace_callback('/(?<!\\\)\./', function () {
+            $chr = $this->asciify('*');
 
             if ($chr === '\\') {
                 $chr .= '\\';
@@ -642,12 +642,12 @@ class Base
     {
         // old system based on 0.1 <= $weight <= 0.9
         // TODO: remove in v2
-        if ($weight > 0 && $weight < 1 && mt_rand() / mt_getrandmax() <= $weight) {
+        if ($weight > 0 && $weight < 1 && $this->randomizer()->getInt(0, PHP_INT_MAX) / PHP_INT_MAX <= $weight) {
             return $this->generator;
         }
 
         // new system with percentage
-        if (is_int($weight) && mt_rand(1, 100) <= $weight) {
+        if (is_int($weight) && $this->randomizer()->getInt(1, 100) <= $weight) {
             return $this->generator;
         }
 

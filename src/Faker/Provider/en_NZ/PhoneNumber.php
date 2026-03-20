@@ -65,9 +65,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function mobileNumber()
+    public function mobileNumber()
     {
-        return static::numerify(static::randomElement(static::$mobileFormats));
+        return $this->numerify($this->randomElement(static::$mobileFormats));
     }
 
     /**
@@ -75,9 +75,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function tollFreeNumber()
+    public function tollFreeNumber()
     {
-        return static::numerify(static::randomElement(static::$tollFreeFormats));
+        return $this->numerify($this->randomElement(static::$tollFreeFormats));
     }
 
     /**
@@ -85,9 +85,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function areaCode()
+    public function areaCode()
     {
-        return static::numerify(static::randomElement(static::$areaCodes));
+        return $this->numerify($this->randomElement(static::$areaCodes));
     }
 
     /**
@@ -95,8 +95,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function beginningNumber()
+    public function beginningNumber()
     {
-        return static::numerify(static::randomElement(static::$beginningNumbers));
+        return $this->numerify($this->randomElement(static::$beginningNumbers));
     }
 }

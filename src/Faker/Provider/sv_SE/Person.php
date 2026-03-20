@@ -128,7 +128,7 @@ class Person extends \Faker\Provider\Person
     public function personalIdentityNumber(?\DateTime $birthdate = null, $gender = null)
     {
         if (!$birthdate) {
-            $birthdate = \Faker\Provider\DateTime::dateTimeThisCentury();
+            $birthdate = $this->generator->dateTimeThisCentury();
         }
         $datePart = $birthdate->format('ymd');
         $randomDigits = $this->getBirthNumber($gender);
@@ -146,10 +146,10 @@ class Person extends \Faker\Provider\Person
     protected function getBirthNumber($gender = null)
     {
         if ($gender && $gender === static::GENDER_MALE) {
-            return (string) static::numerify('##') . static::randomElement([1, 3, 5, 7, 9]);
+            return (string) $this->numerify('##') . $this->randomElement([1, 3, 5, 7, 9]);
         }
 
-        $zeroCheck = static function ($callback) {
+        $zeroCheck = function ($callback) {
             do {
                 $randomDigits = $callback();
             } while ($randomDigits === '000');
@@ -158,13 +158,13 @@ class Person extends \Faker\Provider\Person
         };
 
         if ($gender && $gender === static::GENDER_FEMALE) {
-            return $zeroCheck(static function () {
-                return (string) static::numerify('##') . static::randomElement([0, 2, 4, 6, 8]);
+            return $zeroCheck(function () {
+                return (string) $this->numerify('##') . $this->randomElement([0, 2, 4, 6, 8]);
             });
         }
 
-        return  $zeroCheck(static function () {
-            return (string) static::numerify('###');
+        return  $zeroCheck(function () {
+            return (string) $this->numerify('###');
         });
     }
 }

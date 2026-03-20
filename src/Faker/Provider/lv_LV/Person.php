@@ -121,12 +121,12 @@ class Person extends \Faker\Provider\Person
 
     public function driverLicence()
     {
-        return static::bothify('??######');
+        return $this->bothify('??######');
     }
 
     public function passportNumber()
     {
-        return static::bothify('??#######');
+        return $this->bothify('??#######');
     }
 
     /**
@@ -139,7 +139,7 @@ class Person extends \Faker\Provider\Person
     public function personalIdentityNumber(?\DateTime $birthdate = null)
     {
         if (!$birthdate) {
-            $birthdate = DateTime::dateTimeThisCentury();
+            $birthdate = $this->generator->dateTimeThisCentury();
         }
 
         $year = $birthdate->format('Y');
@@ -153,7 +153,7 @@ class Person extends \Faker\Provider\Person
         }
 
         $datePart = $birthdate->format('dmy');
-        $serialNumber = static::numerify('###');
+        $serialNumber = $this->numerify('###');
 
         $partialNumberSplit = str_split($datePart . $century . $serialNumber);
 

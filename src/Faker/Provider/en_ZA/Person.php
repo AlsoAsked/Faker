@@ -149,21 +149,21 @@ class Person extends \Faker\Provider\Person
 
         switch (strtolower($gender ?: '')) {
             case static::GENDER_FEMALE:
-                $genderDigit = self::numberBetween(0, 4);
+                $genderDigit = $this->numberBetween(0, 4);
 
                 break;
 
             case static::GENDER_MALE:
-                $genderDigit = self::numberBetween(5, 9);
+                $genderDigit = $this->numberBetween(5, 9);
 
                 break;
 
             default:
-                $genderDigit = self::numberBetween(0, 9);
+                $genderDigit = $this->numberBetween(0, 9);
         }
-        $sequenceDigits = str_pad(self::randomNumber(3), 3, 0, STR_PAD_BOTH);
+        $sequenceDigits = str_pad($this->randomNumber(3), 3, 0, STR_PAD_BOTH);
         $citizenDigit = ($citizen === true) ? '0' : '1';
-        $raceDigit = self::numberBetween(8, 9);
+        $raceDigit = $this->numberBetween(8, 9);
 
         $partialIdNumber = $birthDateString . $genderDigit . $sequenceDigits . $citizenDigit . $raceDigit;
 
@@ -177,6 +177,6 @@ class Person extends \Faker\Provider\Person
      */
     public function licenceCode()
     {
-        return static::randomElement(static::$licenceCodes);
+        return $this->randomElement(static::$licenceCodes);
     }
 }

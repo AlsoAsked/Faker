@@ -67,9 +67,9 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'Αθήνας'
      */
-    public static function doy()
+    public function doy()
     {
-        return static::randomElement(static::$doy);
+        return $this->randomElement(static::$doy);
     }
 
     /**
@@ -77,8 +77,8 @@ class Company extends \Faker\Provider\Company
      *
      * @example 'Δημοσιογράφος'
      */
-    public static function object()
+    public function object()
     {
-        return static::randomElement(static::$object);
+        return $this->randomElement(static::$object);
     }
 }

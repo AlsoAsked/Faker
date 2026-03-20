@@ -11,11 +11,11 @@ class Uuid extends Base
      *
      * @return string
      */
-    public static function uuid()
+    public function uuid()
     {
-        // fix for compatibility with 32bit architecture; each mt_rand call is restricted to 32bit
+        // fix for compatibility with 32bit architecture; each numberBetween call is restricted to 32bit
         // two such calls will cause 64bits of randomness regardless of architecture
-        $seed = self::numberBetween(0, 2147483647) . '#' . self::numberBetween(0, 2147483647);
+        $seed = $this->numberBetween(0, 2147483647) . '#' . $this->numberBetween(0, 2147483647);
 
         // Hash the seed and convert to a byte array
         $val = md5($seed, true);

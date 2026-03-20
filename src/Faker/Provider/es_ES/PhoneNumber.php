@@ -35,13 +35,13 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
         '800 ### ###',
     ];
 
-    public static function mobileNumber()
+    public function mobileNumber()
     {
-        return static::numerify(static::randomElement(static::$mobileFormats));
+        return $this->numerify($this->randomElement(static::$mobileFormats));
     }
 
-    public static function tollFreeNumber()
+    public function tollFreeNumber()
     {
-        return static::numerify(static::randomElement(static::$tollFreeFormats));
+        return $this->numerify($this->randomElement(static::$tollFreeFormats));
     }
 }

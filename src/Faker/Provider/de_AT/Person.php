@@ -115,9 +115,9 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 'PhD'
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 
     /**
@@ -127,14 +127,14 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function ssn(?\DateTime $birthdate = null)
+    public function ssn(?\DateTime $birthdate = null)
     {
-        $birthdate = $birthdate ?? DateTime::dateTimeThisCentury();
+        $birthdate = $birthdate ?? $this->generator->dateTimeThisCentury();
 
         $birthDateString = $birthdate->format('dmy');
 
         do {
-            $consecutiveNumber = (string) self::numberBetween(100, 999);
+            $consecutiveNumber = (string) $this->numberBetween(100, 999);
 
             $verificationNumber = (
                 (int) $consecutiveNumber[0] * 3

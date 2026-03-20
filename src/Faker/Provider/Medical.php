@@ -11,17 +11,17 @@ class Medical extends Base
     /**
      * @example 'AB'
      */
-    public static function bloodType(): string
+    public function bloodType(): string
     {
-        return static::randomElement(static::$bloodTypes);
+        return $this->randomElement(static::$bloodTypes);
     }
 
     /**
      * @example '+'
      */
-    public static function bloodRh(): string
+    public function bloodRh(): string
     {
-        return static::randomElement(static::$bloodRhFactors);
+        return $this->randomElement(static::$bloodRhFactors);
     }
 
     /**

@@ -78,7 +78,7 @@ class HtmlLorem extends Base
             return $root;
         }
 
-        $siblings = self::numberBetween(1, $maxWidth);
+        $siblings = $this->numberBetween(1, $maxWidth);
 
         for ($i = 0; $i < $siblings; ++$i) {
             if ($maxDepth == 1) {
@@ -87,7 +87,7 @@ class HtmlLorem extends Base
                 $sibling = $root->ownerDocument->createElement('div');
                 $root->appendChild($sibling);
                 $this->addRandomAttribute($sibling);
-                $this->addRandomSubTree($sibling, self::numberBetween(0, $maxDepth), $maxWidth);
+                $this->addRandomSubTree($sibling, $this->numberBetween(0, $maxDepth), $maxWidth);
             }
         }
 
@@ -96,7 +96,7 @@ class HtmlLorem extends Base
 
     private function addRandomLeaf(\DOMElement $node): void
     {
-        $rand = self::numberBetween(1, 10);
+        $rand = $this->numberBetween(1, 10);
 
         switch ($rand) {
             case 1:
@@ -148,7 +148,7 @@ class HtmlLorem extends Base
 
     private function addRandomAttribute(\DOMElement $node): void
     {
-        $rand = self::numberBetween(1, 2);
+        $rand = $this->numberBetween(1, 2);
 
         switch ($rand) {
             case 1:
@@ -166,19 +166,19 @@ class HtmlLorem extends Base
     private function addRandomP(\DOMElement $element, $maxLength = 10): void
     {
         $node = $element->ownerDocument->createElement(static::P_TAG);
-        $node->textContent = $this->generator->sentence(self::numberBetween(1, $maxLength));
+        $node->textContent = $this->generator->sentence($this->numberBetween(1, $maxLength));
         $element->appendChild($node);
     }
 
     private function addRandomText(\DOMElement $element, $maxLength = 10): void
     {
-        $text = $element->ownerDocument->createTextNode($this->generator->sentence(self::numberBetween(1, $maxLength)));
+        $text = $element->ownerDocument->createTextNode($this->generator->sentence($this->numberBetween(1, $maxLength)));
         $element->appendChild($text);
     }
 
     private function addRandomA(\DOMElement $element, $maxLength = 10): void
     {
-        $text = $element->ownerDocument->createTextNode($this->generator->sentence(self::numberBetween(1, $maxLength)));
+        $text = $element->ownerDocument->createTextNode($this->generator->sentence($this->numberBetween(1, $maxLength)));
         $node = $element->ownerDocument->createElement(static::A_TAG);
         $node->setAttribute('href', $this->generator->safeEmailDomain());
         $node->appendChild($text);
@@ -187,7 +187,7 @@ class HtmlLorem extends Base
 
     private function addRandomTitle(\DOMElement $element, $maxLength = 10): void
     {
-        $text = $element->ownerDocument->createTextNode($this->generator->sentence(self::numberBetween(1, $maxLength)));
+        $text = $element->ownerDocument->createTextNode($this->generator->sentence($this->numberBetween(1, $maxLength)));
         $node = $element->ownerDocument->createElement(static::TITLE_TAG);
         $node->appendChild($text);
         $element->appendChild($node);
@@ -195,8 +195,8 @@ class HtmlLorem extends Base
 
     private function addRandomH(\DOMElement $element, $maxLength = 10): void
     {
-        $h = static::H_TAG . (string) self::numberBetween(1, 3);
-        $text = $element->ownerDocument->createTextNode($this->generator->sentence(self::numberBetween(1, $maxLength)));
+        $h = static::H_TAG . (string) $this->numberBetween(1, 3);
+        $text = $element->ownerDocument->createTextNode($this->generator->sentence($this->numberBetween(1, $maxLength)));
         $node = $element->ownerDocument->createElement($h);
         $node->appendChild($text);
         $element->appendChild($node);
@@ -204,7 +204,7 @@ class HtmlLorem extends Base
 
     private function addRandomB(\DOMElement $element, $maxLength = 10): void
     {
-        $text = $element->ownerDocument->createTextNode($this->generator->sentence(self::numberBetween(1, $maxLength)));
+        $text = $element->ownerDocument->createTextNode($this->generator->sentence($this->numberBetween(1, $maxLength)));
         $node = $element->ownerDocument->createElement(static::B_TAG);
         $node->appendChild($text);
         $element->appendChild($node);
@@ -212,7 +212,7 @@ class HtmlLorem extends Base
 
     private function addRandomI(\DOMElement $element, $maxLength = 10): void
     {
-        $text = $element->ownerDocument->createTextNode($this->generator->sentence(self::numberBetween(1, $maxLength)));
+        $text = $element->ownerDocument->createTextNode($this->generator->sentence($this->numberBetween(1, $maxLength)));
         $node = $element->ownerDocument->createElement(static::I_TAG);
         $node->appendChild($text);
         $element->appendChild($node);
@@ -220,7 +220,7 @@ class HtmlLorem extends Base
 
     private function addRandomSpan(\DOMElement $element, $maxLength = 10): void
     {
-        $text = $element->ownerDocument->createTextNode($this->generator->sentence(self::numberBetween(1, $maxLength)));
+        $text = $element->ownerDocument->createTextNode($this->generator->sentence($this->numberBetween(1, $maxLength)));
         $node = $element->ownerDocument->createElement(static::SPAN_TAG);
         $node->appendChild($text);
         $element->appendChild($node);
@@ -260,8 +260,8 @@ class HtmlLorem extends Base
 
     private function addRandomTable(\DOMElement $element, $maxRows = 10, $maxCols = 6, $maxTitle = 4, $maxLength = 10): void
     {
-        $rows = self::numberBetween(1, $maxRows);
-        $cols = self::numberBetween(1, $maxCols);
+        $rows = $this->numberBetween(1, $maxRows);
+        $cols = $this->numberBetween(1, $maxCols);
 
         $table = $element->ownerDocument->createElement(static::TABLE_TAG);
         $thead = $element->ownerDocument->createElement(static::THEAD_TAG);
@@ -275,7 +275,7 @@ class HtmlLorem extends Base
 
         for ($i = 0; $i < $cols; ++$i) {
             $th = $element->ownerDocument->createElement(static::TH_TAG);
-            $th->textContent = $this->generator->sentence(self::numberBetween(1, $maxTitle));
+            $th->textContent = $this->generator->sentence($this->numberBetween(1, $maxTitle));
             $tr->appendChild($th);
         }
 
@@ -285,7 +285,7 @@ class HtmlLorem extends Base
 
             for ($j = 0; $j < $cols; ++$j) {
                 $th = $element->ownerDocument->createElement(static::TD_TAG);
-                $th->textContent = $this->generator->sentence(self::numberBetween(1, $maxLength));
+                $th->textContent = $this->generator->sentence($this->numberBetween(1, $maxLength));
                 $tr->appendChild($th);
             }
         }
@@ -294,12 +294,12 @@ class HtmlLorem extends Base
 
     private function addRandomUL(\DOMElement $element, $maxItems = 11, $maxLength = 4): void
     {
-        $num = self::numberBetween(1, $maxItems);
+        $num = $this->numberBetween(1, $maxItems);
         $ul = $element->ownerDocument->createElement(static::UL_TAG);
 
         for ($i = 0; $i < $num; ++$i) {
             $li = $element->ownerDocument->createElement(static::LI_TAG);
-            $li->textContent = $this->generator->sentence(self::numberBetween(1, $maxLength));
+            $li->textContent = $this->generator->sentence($this->numberBetween(1, $maxLength));
             $ul->appendChild($li);
         }
         $element->appendChild($ul);

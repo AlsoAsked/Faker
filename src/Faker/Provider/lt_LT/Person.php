@@ -261,14 +261,14 @@ class Person extends \Faker\Provider\Person
     public function lastName($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            return static::lastNameMale();
+            return $this->lastNameMale();
         }
 
         if ($gender === static::GENDER_FEMALE) {
-            return static::lastNameFemale();
+            return $this->lastNameFemale();
         }
 
-        return $this->generator->parse(static::randomElement(static::$lastNameFormat));
+        return $this->generator->parse($this->randomElement(static::$lastNameFormat));
     }
 
     /**
@@ -280,7 +280,7 @@ class Person extends \Faker\Provider\Person
      */
     public function lastNameMale()
     {
-        return static::randomElement(static::$lastNameMale);
+        return $this->randomElement(static::$lastNameMale);
     }
 
     /**
@@ -292,7 +292,7 @@ class Person extends \Faker\Provider\Person
      */
     public function lastNameFemale()
     {
-        return static::randomElement(static::$lastNameFemale);
+        return $this->randomElement(static::$lastNameFemale);
     }
 
     /**
@@ -333,17 +333,17 @@ class Person extends \Faker\Provider\Person
     public function personalIdentityNumber($gender = 'male', ?\DateTime $birthdate = null, $randomNumber = '')
     {
         if (!$birthdate) {
-            $birthdate = \Faker\Provider\DateTime::dateTimeThisCentury();
+            $birthdate = $this->generator->dateTimeThisCentury();
         }
 
         $genderNumber = ($gender == 'male') ? 1 : 0;
         $firstNumber = (int) floor($birthdate->format('Y') / 100) * 2 - 34 - $genderNumber;
 
         $datePart = $birthdate->format('ymd');
-        $randomDigits = (string) (!$randomNumber || strlen($randomNumber) < 3) ? static::numerify('###') : substr($randomNumber, 0, 3);
+        $randomDigits = (string) (!$randomNumber || strlen($randomNumber) < 3) ? $this->numerify('###') : substr($randomNumber, 0, 3);
         $partOfPerosnalCode = $firstNumber . $datePart . $randomDigits;
 
-        $sum = self::calculateSum($partOfPerosnalCode, 1);
+        $sum = $this->calculateSum($partOfPerosnalCode, 1);
         $liekana = $sum % 11;
 
         if ($liekana !== 10) {
@@ -352,7 +352,7 @@ class Person extends \Faker\Provider\Person
             return $firstNumber . $datePart . $randomDigits . $lastNumber;
         }
 
-        $sum = self::calculateSum($partOfPerosnalCode, 2);
+        $sum = $this->calculateSum($partOfPerosnalCode, 2);
         $liekana = $sum % 11;
 
         $lastNumber = ($liekana !== 10) ? $liekana : 0;
@@ -371,7 +371,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return int
      */
-    private static function calculateSum($numbers, $time = 1)
+    private function calculateSum($numbers, $time = 1)
     {
         if ($time == 1) {
             $multipliers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1];

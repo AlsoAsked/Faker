@@ -288,23 +288,23 @@ class Address extends \Faker\Provider\Address
         '{{streetAddress}}, {{city}} {{state}}',
     ];
 
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 
-    public static function streetNumber()
+    public function streetNumber()
     {
-        return Utils::getBanglaNumber(self::numberBetween(1, 100));
+        return Utils::getBanglaNumber($this->numberBetween(1, 100));
     }
 
-    public static function banglaStreetName()
+    public function banglaStreetName()
     {
-        return static::randomElement(static::$streetNames);
+        return $this->randomElement(static::$streetNames);
     }
 }

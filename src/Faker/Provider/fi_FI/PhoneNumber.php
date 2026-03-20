@@ -56,7 +56,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function landLineAreaCode()
     {
-        return static::randomElement(static::$landLineareaCodes);
+        return $this->randomElement(static::$landLineareaCodes);
     }
 
     /**
@@ -64,7 +64,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function e164landLineAreaCode()
     {
-        return substr(static::randomElement(static::$landLineareaCodes), 1);
+        return substr($this->randomElement(static::$landLineareaCodes), 1);
     }
 
     /**
@@ -72,7 +72,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function mobileNetworkAreaCode()
     {
-        return static::randomElement(static::$mobileNetworkAreaCodes);
+        return $this->randomElement(static::$mobileNetworkAreaCodes);
     }
 
     /**
@@ -80,7 +80,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function e164MobileNetworkAreaCode()
     {
-        return substr(static::randomElement(static::$mobileNetworkAreaCodes), 1);
+        return substr($this->randomElement(static::$mobileNetworkAreaCodes), 1);
     }
 
     /**
@@ -88,7 +88,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function numberFormat()
     {
-        return static::randomElement(static::$numberFormats);
+        return $this->randomElement(static::$numberFormats);
     }
 
     /**
@@ -96,6 +96,6 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function separator()
     {
-        return static::randomElement([' ', '-']);
+        return $this->randomElement([' ', '-']);
     }
 }

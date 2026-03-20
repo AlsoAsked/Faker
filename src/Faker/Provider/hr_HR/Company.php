@@ -18,8 +18,8 @@ class Company extends \Faker\Provider\Company
         'Autoškola', 'Cvjećarnica', 'Informatički obrt', 'Kamenorezački obrt', 'Kladionice', 'Market', 'Mesnica', 'Prijevoznički obrt', 'Suvenirnica', 'Turistička agencija', 'Voćarna',
     ];
 
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefix);
+        return $this->randomElement(static::$companyPrefix);
     }
 }

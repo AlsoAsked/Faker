@@ -99,16 +99,16 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
     public function mobileNumber($countryCodePrefix = true, $formatting = true)
     {
         if ($formatting) {
-            $format = static::randomElement(static::$mobileNumberFormatsWithFormatting);
+            $format = $this->randomElement(static::$mobileNumberFormatsWithFormatting);
         } else {
-            $format = static::randomElement(static::$mobileNumberFormats);
+            $format = $this->randomElement(static::$mobileNumberFormats);
         }
 
         if ($countryCodePrefix) {
-            return static::countryCodePrefix($formatting) . static::numerify($this->generator->parse($format));
+            return $this->countryCodePrefix($formatting) . $this->numerify($this->generator->parse($format));
         }
 
-        return static::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 
     /**
@@ -118,9 +118,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function zeroOneOnePrefix()
+    public function zeroOneOnePrefix()
     {
-        return static::numerify(static::randomElement(static::$zeroOneOnePrefix));
+        return $this->numerify($this->randomElement(static::$zeroOneOnePrefix));
     }
 
     /**
@@ -130,9 +130,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function zeroOneFourPrefix()
+    public function zeroOneFourPrefix()
     {
-        return static::numerify(static::randomElement(static::$zeroOneFourPrefix));
+        return $this->numerify($this->randomElement(static::$zeroOneFourPrefix));
     }
 
     /**
@@ -142,9 +142,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function zeroOneFivePrefix()
+    public function zeroOneFivePrefix()
     {
-        return static::numerify(static::randomElement(static::$zeroOneFivePrefix));
+        return $this->numerify($this->randomElement(static::$zeroOneFivePrefix));
     }
 
     /**
@@ -160,16 +160,16 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
     public function fixedLineNumber($countryCodePrefix = true, $formatting = true)
     {
         if ($formatting) {
-            $format = static::randomElement(static::$fixedLineNumberFormatsWithFormatting);
+            $format = $this->randomElement(static::$fixedLineNumberFormatsWithFormatting);
         } else {
-            $format = static::randomElement(static::$fixedLineNumberFormats);
+            $format = $this->randomElement(static::$fixedLineNumberFormats);
         }
 
         if ($countryCodePrefix) {
-            return static::countryCodePrefix($formatting) . static::numerify($this->generator->parse($format));
+            return $this->countryCodePrefix($formatting) . $this->numerify($this->generator->parse($format));
         }
 
-        return static::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 
     /**
@@ -185,16 +185,16 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
     public function voipNumber($countryCodePrefix = true, $formatting = true)
     {
         if ($formatting) {
-            $format = static::randomElement(static::$voipNumberWithFormatting);
+            $format = $this->randomElement(static::$voipNumberWithFormatting);
         } else {
-            $format = static::randomElement(static::$voipNumber);
+            $format = $this->randomElement(static::$voipNumber);
         }
 
         if ($countryCodePrefix) {
-            return static::countryCodePrefix($formatting) . static::numerify($this->generator->parse($format));
+            return $this->countryCodePrefix($formatting) . $this->numerify($this->generator->parse($format));
         }
 
-        return static::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 
     /**
@@ -206,12 +206,12 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function countryCodePrefix($formatting = true)
+    public function countryCodePrefix($formatting = true)
     {
         if ($formatting) {
-            return static::randomElement(static::$plusSymbol) . static::randomElement(static::$countryCodePrefix);
+            return $this->randomElement(static::$plusSymbol) . $this->randomElement(static::$countryCodePrefix);
         }
 
-        return static::randomElement(static::$countryCodePrefix);
+        return $this->randomElement(static::$countryCodePrefix);
     }
 }

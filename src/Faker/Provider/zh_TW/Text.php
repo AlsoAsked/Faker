@@ -819,7 +819,7 @@ EOT;
     {
         return function_exists('mb_strlen')
             ? mb_strlen($text, static::$encoding)
-            : count(static::explode($text));
+            : count($this->explode($text));
     }
 
     protected static function validStart($word)
@@ -837,7 +837,7 @@ EOT;
             // https://secure.php.net/manual/en/function.mb-substr.php#refsect1-function.mb-substr-changelog
             $last = mb_substr($text, mb_strlen($text, static::$encoding) - 1, 1, static::$encoding);
         } else {
-            $chars = static::utf8Encoding($text);
+            $chars = $this->utf8Encoding($text);
             $last = $chars[count($chars) - 1];
         }
 
@@ -862,7 +862,7 @@ EOT;
      *
      * @return array
      */
-    protected static function utf8Encoding($text)
+    protected function utf8Encoding($text)
     {
         $encoding = [];
 

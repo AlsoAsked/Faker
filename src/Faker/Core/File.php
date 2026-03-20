@@ -9,8 +9,10 @@ use Faker\Extension;
 /**
  * @experimental This class is experimental and does not fall under our BC promise
  */
-final class File implements Extension\FileExtension
+final class File implements Extension\FileExtension, Extension\GeneratorAwareExtension
 {
+    use Extension\GeneratorAwareExtensionTrait;
+
     /**
      * MIME types from the apache.org file. Some types are truncated.
      *
@@ -547,14 +549,16 @@ final class File implements Extension\FileExtension
 
     public function mimeType(): string
     {
-        return array_rand($this->mimeTypes, 1);
+        return $this->generator->getRandomizer()->pickArrayKeys($this->mimeTypes, 1)[0];
     }
 
     public function extension(): string
     {
-        $extension = $this->mimeTypes[array_rand($this->mimeTypes, 1)];
+        $randomizer = $this->generator->getRandomizer();
+        $key = $randomizer->pickArrayKeys($this->mimeTypes, 1)[0];
+        $extension = $this->mimeTypes[$key];
 
-        return is_array($extension) ? $extension[array_rand($extension, 1)] : $extension;
+        return is_array($extension) ? $extension[$randomizer->pickArrayKeys($extension, 1)[0]] : $extension;
     }
 
     public function filePath(): string

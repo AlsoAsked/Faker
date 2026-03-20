@@ -216,31 +216,31 @@ class Company extends \Faker\Provider\Company
         ],
     ];
 
-    public static function companyEnSuffix()
+    public function companyEnSuffix()
     {
-        return static::randomElement(static::$companyEnSuffix);
+        return $this->randomElement(static::$companyEnSuffix);
     }
 
     public function companyEn()
     {
-        $format = static::randomElement(static::$companyEnFormats);
+        $format = $this->randomElement(static::$companyEnFormats);
 
         return $this->generator->parse($format);
     }
 
-    public static function companyModifier()
+    public function companyModifier()
     {
-        return static::randomElement(static::$companyModifier);
+        return $this->randomElement(static::$companyModifier);
     }
 
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefix);
+        return $this->randomElement(static::$companyPrefix);
     }
 
     public function catchPhrase()
     {
-        return static::randomElement(static::$catchPhrase);
+        return $this->randomElement(static::$catchPhrase);
     }
 
     public function bs()
@@ -248,7 +248,7 @@ class Company extends \Faker\Provider\Company
         $result = '';
 
         foreach (static::$bsWords as &$word) {
-            $result .= static::randomElement($word);
+            $result .= $this->randomElement($word);
         }
 
         return $result;
@@ -263,6 +263,6 @@ class Company extends \Faker\Provider\Company
      */
     public function VAT()
     {
-        return static::randomNumber(8, true);
+        return $this->randomNumber(8, true);
     }
 }

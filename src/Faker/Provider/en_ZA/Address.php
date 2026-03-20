@@ -39,32 +39,32 @@ class Address extends \Faker\Provider\en_US\Address
     /**
      * @example 'East'
      */
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
     /**
      * @example 'Appt. 350'
      */
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return static::numerify(static::randomElement(static::$secondaryAddressFormats));
+        return $this->numerify($this->randomElement(static::$secondaryAddressFormats));
     }
 
     /**
      * @example 'Gauteng'
      */
-    public static function province()
+    public function province()
     {
-        return static::randomElement(static::$province);
+        return $this->randomElement(static::$province);
     }
 
     /**
      * @example 'GP'
      */
-    public static function provinceAbbr()
+    public function provinceAbbr()
     {
-        return static::randomElement(static::$provinceAbbr);
+        return $this->randomElement(static::$provinceAbbr);
     }
 }

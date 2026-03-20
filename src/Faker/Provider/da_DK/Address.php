@@ -217,9 +217,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function cityName()
+    public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 
     /**
@@ -227,9 +227,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function streetSuffixWord()
+    public function streetSuffixWord()
     {
-        return static::randomElement(static::$streetSuffixWord);
+        return $this->randomElement(static::$streetSuffixWord);
     }
 
     /**
@@ -237,9 +237,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function buildingNumber()
+    public function buildingNumber()
     {
-        return static::toUpper(static::bothify(static::randomElement(static::$buildingNumber)));
+        return $this->toUpper($this->bothify($this->randomElement(static::$buildingNumber)));
     }
 
     /**
@@ -247,9 +247,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function buildingLevel()
+    public function buildingLevel()
     {
-        return static::numerify(static::randomElement(static::$buildingLevel));
+        return $this->numerify($this->randomElement(static::$buildingLevel));
     }
 
     /**
@@ -257,9 +257,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function buildingSide()
+    public function buildingSide()
     {
-        return static::randomElement(static::$buildingSide);
+        return $this->randomElement(static::$buildingSide);
     }
 
     /**
@@ -267,9 +267,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function kommune()
+    public function kommune()
     {
-        return static::randomElement(static::$kommuneNames);
+        return $this->randomElement(static::$kommuneNames);
     }
 
     /**
@@ -277,8 +277,8 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function region()
+    public function region()
     {
-        return static::randomElement(static::$regionNames);
+        return $this->randomElement(static::$regionNames);
     }
 }

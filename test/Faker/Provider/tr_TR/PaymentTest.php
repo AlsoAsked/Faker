@@ -2,6 +2,7 @@
 
 namespace Faker\Provider\tr_TR;
 
+use Faker\Provider\Miscellaneous;
 use Faker\Test\TestCase;
 
 /**
@@ -18,6 +19,7 @@ final class PaymentTest extends TestCase
 
     protected function getProviders(): iterable
     {
+        yield new Miscellaneous($this->faker);
         yield new Payment($this->faker);
     }
 }

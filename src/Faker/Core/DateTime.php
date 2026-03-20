@@ -201,7 +201,7 @@ final class DateTime implements DateTimeExtension, GeneratorAwareExtension
 
     public function century(): string
     {
-        return Helper::randomElement($this->centuries);
+        return Helper::randomElement($this->centuries, $this->generator->getRandomizer());
     }
 
     public function timezone(?string $countryCode = null): string
@@ -212,6 +212,6 @@ final class DateTime implements DateTimeExtension, GeneratorAwareExtension
             $timezones = \DateTimeZone::listIdentifiers();
         }
 
-        return Helper::randomElement($timezones);
+        return Helper::randomElement($timezones, $this->generator->getRandomizer());
     }
 }

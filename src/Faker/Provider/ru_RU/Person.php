@@ -116,7 +116,7 @@ class Person extends \Faker\Provider\Person
      */
     public function middleNameMale()
     {
-        return static::randomElement(static::$middleNameMale);
+        return $this->randomElement(static::$middleNameMale);
     }
 
     /**
@@ -128,7 +128,7 @@ class Person extends \Faker\Provider\Person
      */
     public function middleNameFemale()
     {
-        return static::randomElement(static::$middleNameFemale);
+        return $this->randomElement(static::$middleNameFemale);
     }
 
     /**
@@ -149,7 +149,7 @@ class Person extends \Faker\Provider\Person
             return $this->middleNameFemale();
         }
 
-        return $this->middleName(static::randomElement([
+        return $this->middleName($this->randomElement([
             static::GENDER_MALE,
             static::GENDER_FEMALE,
         ]));
@@ -173,16 +173,16 @@ class Person extends \Faker\Provider\Person
             return $this->lastNameMale();
         }
 
-        return static::randomElement(static::$lastName) . static::randomElement(static::$lastNameSuffix);
+        return $this->randomElement(static::$lastName) . $this->randomElement(static::$lastNameSuffix);
     }
 
     public function lastNameMale(): string
     {
-        return static::randomElement(static::$lastName);
+        return $this->randomElement(static::$lastName);
     }
 
     public function lastNameFemale(): string
     {
-        return static::randomElement(static::$lastName) . 'а';
+        return $this->randomElement(static::$lastName) . 'а';
     }
 }

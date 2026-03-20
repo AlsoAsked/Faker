@@ -508,21 +508,21 @@ class LicensePlate extends Base
      * @param array|null $voivodeships list of voivodeships license plate should be generated from
      * @param array|null $counties     list of counties license plate should be generated from
      */
-    public static function licensePlate(
+    public function licensePlate(
         bool $special = false,
         ?array $voivodeships = null,
         ?array $counties = null
     ): string {
         $voivodeshipsAvailable = static::$voivodeships + ($special ? static::$specials : []);
-        $voivodeshipSelected = static::selectRandomArea($voivodeshipsAvailable, $voivodeships);
-        $voivodeshipCode = static::randomElement($voivodeshipsAvailable[$voivodeshipSelected]);
+        $voivodeshipSelected = $this->selectRandomArea($voivodeshipsAvailable, $voivodeships);
+        $voivodeshipCode = $this->randomElement($voivodeshipsAvailable[$voivodeshipSelected]);
 
         $countiesAvailable = static::$counties[$voivodeshipSelected];
-        $countySelected = self::selectRandomArea($countiesAvailable, $counties);
+        $countySelected = $this->selectRandomArea($countiesAvailable, $counties);
 
-        $countyCode = static::randomElement(static::$counties[$voivodeshipSelected][$countySelected]);
+        $countyCode = $this->randomElement(static::$counties[$voivodeshipSelected][$countySelected]);
 
-        $suffix = static::regexify(static::randomElement(strlen($countyCode) === 1 ? static::$plateSuffixesGroup1 : static::$plateSuffixesGroup2));
+        $suffix = $this->regexify($this->randomElement(strlen($countyCode) === 1 ? static::$plateSuffixesGroup1 : static::$plateSuffixesGroup2));
 
         return "{$voivodeshipCode}{$countyCode} {$suffix}";
     }
@@ -532,7 +532,7 @@ class LicensePlate extends Base
      *
      * @return string
      */
-    protected static function selectRandomArea(array $available, ?array $requested)
+    protected function selectRandomArea(array $available, ?array $requested)
     {
         $requested = array_intersect(array_keys($available), $requested ?? []);
 
@@ -540,6 +540,6 @@ class LicensePlate extends Base
             $requested = array_keys($available);
         }
 
-        return static::randomElement($requested);
+        return $this->randomElement($requested);
     }
 }

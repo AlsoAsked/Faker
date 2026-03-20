@@ -259,7 +259,7 @@ class Payment extends \Faker\Provider\Payment
      */
     public function commercialBank(): string
     {
-        return static::randomElement(static::$commercialBanks);
+        return $this->randomElement(static::$commercialBanks);
     }
 
     /**
@@ -267,7 +267,7 @@ class Payment extends \Faker\Provider\Payment
      */
     public function developmentBank(): string
     {
-        return static::randomElement(static::$developmentBanks);
+        return $this->randomElement(static::$developmentBanks);
     }
 
     /**
@@ -275,7 +275,7 @@ class Payment extends \Faker\Provider\Payment
      */
     public function financeCompany(): string
     {
-        return static::randomElement(static::$financeCompanies);
+        return $this->randomElement(static::$financeCompanies);
     }
 
     /**
@@ -285,7 +285,7 @@ class Payment extends \Faker\Provider\Payment
     {
         $suffix = ' Laghubitta Bittiya Sanstha';
 
-        return static::randomElement(static::$microFinances) . $suffix;
+        return $this->randomElement(static::$microFinances) . $suffix;
     }
 
     /**
@@ -293,7 +293,7 @@ class Payment extends \Faker\Provider\Payment
      */
     public function digitalWallet(): string
     {
-        return static::randomElement(static::$digitalWallets);
+        return $this->randomElement(static::$digitalWallets);
     }
 
     /**
@@ -301,7 +301,7 @@ class Payment extends \Faker\Provider\Payment
      */
     public function swiftCode(): string
     {
-        return static::randomElement(static::$swiftCodes);
+        return $this->randomElement(static::$swiftCodes);
     }
 
     /**
@@ -309,8 +309,8 @@ class Payment extends \Faker\Provider\Payment
      */
     public function bankAccountNumber(): string
     {
-        $format = self::randomElement(['[A-Z][1-9]{8,19}', '[0]{2}[1-9]{7,18}']);
+        $format = $this->randomElement(['[A-Z][1-9]{8,19}', '[0]{2}[1-9]{7,18}']);
 
-        return static::regexify($format);
+        return $this->regexify($format);
     }
 }

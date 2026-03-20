@@ -440,12 +440,12 @@ class Person extends \Faker\Provider\Person
 
         $startTimestamp = strtotime(sprintf('-%d year', $maxAge));
         $endTimestamp = strtotime(sprintf('-%d year', $minAge));
-        $randTimestamp = self::numberBetween($startTimestamp, $endTimestamp);
+        $randTimestamp = $this->numberBetween($startTimestamp, $endTimestamp);
 
         $year = (int) (date('Y', $randTimestamp));
         $month = (int) (date('n', $randTimestamp));
         $day = (int) (date('j', $randTimestamp));
-        $suffix = self::numberBetween(0, 999);
+        $suffix = $this->numberBetween(0, 999);
 
         // women has +50 to month
         if ($gender == static::GENDER_FEMALE) {
@@ -477,35 +477,35 @@ class Person extends \Faker\Provider\Person
         return $birthNumber;
     }
 
-    public static function birthNumberMale()
+    public function birthNumberMale()
     {
-        return static::birthNumber(static::GENDER_MALE);
+        return $this->birthNumber(static::GENDER_MALE);
     }
 
-    public static function birthNumberFemale()
+    public function birthNumberFemale()
     {
-        return static::birthNumber(static::GENDER_FEMALE);
+        return $this->birthNumber(static::GENDER_FEMALE);
     }
 
     public function title($gender = null)
     {
-        return static::titleMale();
+        return $this->titleMale();
     }
 
     /**
      * replaced by specific unisex Czech title
      */
-    public static function titleMale()
+    public function titleMale()
     {
-        return static::randomElement(static::$title);
+        return $this->randomElement(static::$title);
     }
 
     /**
      * replaced by specific unisex Czech title
      */
-    public static function titleFemale()
+    public function titleFemale()
     {
-        return static::titleMale();
+        return $this->titleMale();
     }
 
     /**
@@ -516,23 +516,23 @@ class Person extends \Faker\Provider\Person
     public function lastName($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            return static::lastNameMale();
+            return $this->lastNameMale();
         }
 
         if ($gender === static::GENDER_FEMALE) {
-            return static::lastNameFemale();
+            return $this->lastNameFemale();
         }
 
-        return $this->generator->parse(static::randomElement(static::$lastNameFormat));
+        return $this->generator->parse($this->randomElement(static::$lastNameFormat));
     }
 
-    public static function lastNameMale()
+    public function lastNameMale()
     {
-        return static::randomElement(static::$lastNameMale);
+        return $this->randomElement(static::$lastNameMale);
     }
 
-    public static function lastNameFemale()
+    public function lastNameFemale()
     {
-        return static::randomElement(static::$lastNameFemale);
+        return $this->randomElement(static::$lastNameFemale);
     }
 }

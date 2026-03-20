@@ -32,8 +32,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function mobileNumber()
+    public function mobileNumber()
     {
-        return static::numerify(static::randomElement(static::$mobileFormats));
+        return $this->numerify($this->randomElement(static::$mobileFormats));
     }
 }

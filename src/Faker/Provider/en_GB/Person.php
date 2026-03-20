@@ -102,11 +102,11 @@ class Person extends \Faker\Provider\Person
         $prefixBanList = ['BG', 'GB', 'KN', 'NK', 'NT', 'TN', 'ZZ'];
 
         do {
-            $prefix = implode('', self::randomElements($prefixAllowList, 2, true));
+            $prefix = implode('', $this->randomElements($prefixAllowList, 2, true));
         } while (in_array($prefix, $prefixBanList, false) || $prefix[1] == 'O');
 
-        $digits = static::numerify('######');
-        $suffix = static::randomElement(['A', 'B', 'C', 'D']);
+        $digits = $this->numerify('######');
+        $suffix = $this->randomElement(['A', 'B', 'C', 'D']);
 
         return sprintf('%s%s%s', $prefix, $digits, $suffix);
     }

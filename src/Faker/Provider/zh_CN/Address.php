@@ -110,39 +110,39 @@ class Address extends \Faker\Provider\Address
 
     public function city()
     {
-        return static::randomElement(static::$cites);
+        return $this->randomElement(static::$cites);
     }
 
     public function state()
     {
-        return static::randomElement(static::$states);
+        return $this->randomElement(static::$states);
     }
 
     public function stateAbbr()
     {
-        return static::randomElement(static::$stateAbbr);
+        return $this->randomElement(static::$stateAbbr);
     }
 
-    public static function area()
+    public function area()
     {
-        return static::randomElement(static::$areas);
+        return $this->randomElement(static::$areas);
     }
 
-    public static function country()
+    public function country()
     {
-        return static::randomElement(static::$country);
+        return $this->randomElement(static::$country);
     }
 
     public function address()
     {
-        return $this->city() . static::area();
+        return $this->city() . $this->area();
     }
 
-    public static function postcode()
+    public function postcode()
     {
-        $prefix = str_pad(self::numberBetween(1, 85), 2, 0, STR_PAD_LEFT);
+        $prefix = str_pad($this->numberBetween(1, 85), 2, 0, STR_PAD_LEFT);
         $suffix = '00';
 
-        return $prefix . self::numberBetween(10, 88) . $suffix;
+        return $prefix . $this->numberBetween(10, 88) . $suffix;
     }
 }

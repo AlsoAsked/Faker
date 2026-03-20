@@ -115,8 +115,8 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'Appt. 350'
      */
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return static::numerify(static::randomElement(static::$secondaryAddressFormats));
+        return $this->numerify($this->randomElement(static::$secondaryAddressFormats));
     }
 }

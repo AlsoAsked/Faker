@@ -78,14 +78,14 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
 
     public function tollFreeAreaCode()
     {
-        return self::randomElement(static::$tollFreeAreaCodes);
+        return $this->randomElement(static::$tollFreeAreaCodes);
     }
 
     public function tollFreePhoneNumber()
     {
-        $format = self::randomElement(static::$tollFreeFormats);
+        $format = $this->randomElement(static::$tollFreeFormats);
 
-        return self::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 
     /**
@@ -95,7 +95,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function phoneNumberWithExtension()
     {
-        return static::numerify($this->generator->parse(static::randomElement(static::$formatsWithExtension)));
+        return $this->numerify($this->generator->parse($this->randomElement(static::$formatsWithExtension)));
     }
 
     /**
@@ -105,11 +105,11 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function areaCode()
+    public function areaCode()
     {
-        $firstDigit = self::numberBetween(2, 9);
+        $firstDigit = $this->numberBetween(2, 9);
 
-        return $firstDigit . self::regexify(self::$areaCodeRegexes[$firstDigit]);
+        return $firstDigit . $this->regexify(self::$areaCodeRegexes[$firstDigit]);
     }
 
     /**
@@ -119,15 +119,15 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function exchangeCode()
+    public function exchangeCode()
     {
-        $digits[] = self::numberBetween(2, 9);
-        $digits[] = self::randomDigit();
+        $digits[] = $this->numberBetween(2, 9);
+        $digits[] = $this->randomDigit();
 
         if ($digits[1] === 1) {
-            $digits[] = self::randomDigitNot(1);
+            $digits[] = $this->randomDigitNot(1);
         } else {
-            $digits[] = self::randomDigit();
+            $digits[] = $this->randomDigit();
         }
 
         return implode('', $digits);

@@ -43,8 +43,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
         '96#######',
     ];
 
-    public static function mobileNumber()
+    public function mobileNumber()
     {
-        return static::numerify(static::randomElement(static::$mobileNumberPrefixes));
+        return $this->numerify($this->randomElement(static::$mobileNumberPrefixes));
     }
 }

@@ -118,24 +118,24 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'เมือง'
      */
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
     /**
      * @example 'ถนน'
      */
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
     /**
      * @example 'กรุงเทพมหานคร'
      */
-    public static function province()
+    public function province()
     {
-        return static::randomElement(static::$province);
+        return $this->randomElement(static::$province);
     }
 }

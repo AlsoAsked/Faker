@@ -43,8 +43,8 @@ class Company extends \Faker\Provider\Company
      *
      * @return string
      */
-    public static function vsk()
+    public function vsk()
     {
-        return static::numerify(static::$vskFormat);
+        return $this->numerify(static::$vskFormat);
     }
 }

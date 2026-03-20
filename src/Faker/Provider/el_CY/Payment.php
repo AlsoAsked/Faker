@@ -15,9 +15,9 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function bankAccountNumber($prefix = '', $countryCode = 'CY', $length = null)
+    public function bankAccountNumber($prefix = '', $countryCode = 'CY', $length = null)
     {
-        return static::iban($countryCode, $prefix, $length);
+        return $this->iban($countryCode, $prefix, $length);
     }
 
     /**
@@ -43,8 +43,8 @@ class Payment extends \Faker\Provider\Payment
     /**
      * @example 'Τράπεζα Κύπρου'
      */
-    public static function bank()
+    public function bank()
     {
-        return static::randomElement(static::$banks);
+        return $this->randomElement(static::$banks);
     }
 }

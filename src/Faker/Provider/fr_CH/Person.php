@@ -98,13 +98,13 @@ class Person extends \Faker\Provider\fr_FR\Person
      *
      * @return string
      */
-    public static function avs13()
+    public function avs13()
     {
         $p = [
             756,
-            self::numerify('####'),
-            self::numerify('####'),
-            self::numerify('#'),
+            $this->numerify('####'),
+            $this->numerify('####'),
+            $this->numerify('#'),
         ];
 
         $checksum = \Faker\Calculator\Ean::checksum(implode('', $p));

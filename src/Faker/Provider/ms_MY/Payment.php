@@ -151,7 +151,7 @@ class Payment extends \Faker\Provider\Payment
      */
     public function bank()
     {
-        $formats = static::randomElement(static::$bankFormats);
+        $formats = $this->randomElement(static::$bankFormats);
 
         return $this->generator->parse($formats);
     }
@@ -165,9 +165,9 @@ class Payment extends \Faker\Provider\Payment
      */
     public function bankAccountNumber()
     {
-        $formats = static::randomElement(static::$bankAccountNumberFormats);
+        $formats = $this->randomElement(static::$bankAccountNumberFormats);
 
-        return static::numerify($formats);
+        return $this->numerify($formats);
     }
 
     /**
@@ -177,9 +177,9 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function localBank()
+    public function localBank()
     {
-        return static::randomElement(static::$localBanks);
+        return $this->randomElement(static::$localBanks);
     }
 
     /**
@@ -189,9 +189,9 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function foreignBank()
+    public function foreignBank()
     {
-        return static::randomElement(static::$foreignBanks);
+        return $this->randomElement(static::$foreignBanks);
     }
 
     /**
@@ -201,9 +201,9 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function governmentBank()
+    public function governmentBank()
     {
-        return static::randomElement(static::$governmentBanks);
+        return $this->randomElement(static::$governmentBanks);
     }
 
     /**
@@ -213,9 +213,9 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function insurance()
+    public function insurance()
     {
-        return static::randomElement(static::$insuranceCompanies);
+        return $this->randomElement(static::$insuranceCompanies);
     }
 
     /**
@@ -225,9 +225,9 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function swiftCode()
+    public function swiftCode()
     {
-        return static::toUpper(static::lexify(static::randomElement(static::$swiftCodes)));
+        return $this->toUpper($this->lexify($this->randomElement(static::$swiftCodes)));
     }
 
     /**
@@ -237,8 +237,8 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function currencySymbol()
+    public function currencySymbol()
     {
-        return static::randomElement(static::$currencySymbol);
+        return $this->randomElement(static::$currencySymbol);
     }
 }

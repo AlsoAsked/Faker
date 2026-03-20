@@ -7,18 +7,18 @@ class Payment extends \Faker\Provider\Payment
     public function bankAccountNumber()
     {
         // Length between 5 and 17, biased towards center
-        $length = self::numberBetween(0, 3) + self::numberBetween(0, 3) + self::numberBetween(0, 3) + self::numberBetween(0, 3) + 5;
+        $length = $this->numberBetween(0, 3) + $this->numberBetween(0, 3) + $this->numberBetween(0, 3) + $this->numberBetween(0, 3) + 5;
 
-        return self::numerify(str_repeat('#', $length));
+        return $this->numerify(str_repeat('#', $length));
     }
 
     public function bankRoutingNumber()
     {
-        $district = self::numberBetween(1, 12);
-        $type = self::randomElement([0, 0, 0, 0, 20, 20, 60]);
-        $clearingCenter = self::randomDigitNotNull();
-        $state = self::randomDigit();
-        $institution = self::randomNumber(4, true);
+        $district = $this->numberBetween(1, 12);
+        $type = $this->randomElement([0, 0, 0, 0, 20, 20, 60]);
+        $clearingCenter = $this->randomDigitNotNull();
+        $state = $this->randomDigit();
+        $institution = $this->randomNumber(4, true);
 
         $result = sprintf('%02d%01d%01d%04d', $district + $type, $clearingCenter, $state, $institution);
 

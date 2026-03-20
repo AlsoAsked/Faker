@@ -78,24 +78,24 @@ class Address extends \Faker\Provider\en_US\Address
     /**
      * @example 'Fort Portal'
      */
-    public static function cityName()
+    public function cityName()
     {
-        return static::randomElement(static::$cityName);
+        return $this->randomElement(static::$cityName);
     }
 
     /**
      * @example 'Kampala'
      */
-    public static function district()
+    public function district()
     {
-        return static::randomElement(static::$district);
+        return $this->randomElement(static::$district);
     }
 
     /**
      * @example 'East'
      */
-    public static function region()
+    public function region()
     {
-        return static::randomElement(static::$region);
+        return $this->randomElement(static::$region);
     }
 }

@@ -94,26 +94,26 @@ class Address extends \Faker\Provider\Address
         'Zambija', 'Zapadna Sahara', 'Zimbabve',
     ];
 
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
-    public static function street()
+    public function street()
     {
-        return static::randomElement(static::$street);
+        return $this->randomElement(static::$street);
     }
 
     public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 
-    public static function localCoordinates()
+    public function localCoordinates()
     {
         return [
-            'latitude' => static::latitude(42.43, 42.45),
-            'longitude' => static::longitude(19.16, 19.27),
+            'latitude' => $this->latitude(42.43, 42.45),
+            'longitude' => $this->longitude(19.16, 19.27),
         ];
     }
 }

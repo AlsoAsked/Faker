@@ -85,9 +85,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function rrn($gender = null)
+    public function rrn($gender = null)
     {
-        $middle = self::numberBetween(1, 997);
+        $middle = $this->numberBetween(1, 997);
 
         if ($gender === static::GENDER_MALE) {
             $middle = $middle % 2 === 1 ? $middle : $middle + 1;
@@ -96,7 +96,7 @@ class Person extends \Faker\Provider\Person
         }
         $middle = sprintf('%03d', $middle);
 
-        $date = DateTime::dateTimeThisCentury();
+        $date = $this->generator->dateTimeThisCentury();
         $dob = sprintf('%06d', $date->format('ymd'));
         $help = $date->format('Y') >= 2000 ? 2 : null;
 

@@ -94,13 +94,13 @@ class Address extends \Faker\Provider\Address
         '{{streetAddress}}\n {{postcode}}\n {{cityName}}',
     ];
 
-    public static function cityName()
+    public function cityName()
     {
-        return static::randomElement(static::$city);
+        return $this->randomElement(static::$city);
     }
 
     public function streetName()
     {
-        return static::randomElement(static::$street);
+        return $this->randomElement(static::$street);
     }
 }

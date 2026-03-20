@@ -75,9 +75,9 @@ class Address extends \Faker\Provider\en_US\Address
      *
      * @example B
      */
-    public static function buildingLetter()
+    public function buildingLetter()
     {
-        return static::toUpper(static::randomElement(static::$buildingLetters));
+        return $this->toUpper($this->randomElement(static::$buildingLetters));
     }
 
     /**
@@ -85,9 +85,9 @@ class Address extends \Faker\Provider\en_US\Address
      *
      * @example West
      */
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
     /**
@@ -95,9 +95,9 @@ class Address extends \Faker\Provider\en_US\Address
      *
      * @example Beach
      */
-    public static function streetSuffix()
+    public function streetSuffix()
     {
-        return static::randomElement(static::$streetSuffix);
+        return $this->randomElement(static::$streetSuffix);
     }
 
     /**
@@ -105,8 +105,8 @@ class Address extends \Faker\Provider\en_US\Address
      *
      * @example New South Wales
      */
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 }

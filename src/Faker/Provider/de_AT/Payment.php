@@ -17,11 +17,11 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string VAT Number
      */
-    public static function vat($spacedNationalPrefix = true)
+    public function vat($spacedNationalPrefix = true)
     {
         $prefix = $spacedNationalPrefix ? 'AT U' : 'ATU';
 
-        return sprintf('%s%d', $prefix, self::randomNumber(8, true));
+        return sprintf('%s%d', $prefix, $this->randomNumber(8, true));
     }
 
     /**
@@ -35,8 +35,8 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function bankAccountNumber($prefix = '', $countryCode = 'AT', $length = null)
+    public function bankAccountNumber($prefix = '', $countryCode = 'AT', $length = null)
     {
-        return static::iban($countryCode, $prefix, $length);
+        return $this->iban($countryCode, $prefix, $length);
     }
 }

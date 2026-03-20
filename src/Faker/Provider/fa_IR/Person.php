@@ -144,11 +144,11 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function nationalCode()
+    public function nationalCode()
     {
-        $area = self::createAreaCode();
-        $core = self::createCoreCode();
-        $control = self::createControlCode($area, $core);
+        $area = $this->createAreaCode();
+        $core = $this->createCoreCode();
+        $control = $this->createControlCode($area, $core);
 
         return sprintf('%03d%06d%01d', $area, $core, $control);
     }
@@ -158,12 +158,12 @@ class Person extends \Faker\Provider\Person
      *
      * @return int|string
      */
-    private static function createAreaCode()
+    private function createAreaCode()
     {
         $area = '000';
 
         while ($area == '000') {
-            $area = static::numerify('###');
+            $area = $this->numerify('###');
         }
 
         return $area;
@@ -174,9 +174,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    private static function createCoreCode()
+    private function createCoreCode()
     {
-        return static::numerify('######');
+        return $this->numerify('######');
     }
 
     /**
@@ -189,7 +189,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return int
      */
-    private static function createControlCode($area, $core)
+    private function createControlCode($area, $core)
     {
         $subNationalCodeString = $area . $core;
 

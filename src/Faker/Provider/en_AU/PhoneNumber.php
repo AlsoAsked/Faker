@@ -44,13 +44,13 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
         '2', '3', '7', '8',
     ];
 
-    public static function mobileNumber()
+    public function mobileNumber()
     {
-        return static::numerify(static::randomElement(static::$mobileFormats));
+        return $this->numerify($this->randomElement(static::$mobileFormats));
     }
 
-    public static function areaCode()
+    public function areaCode()
     {
-        return static::numerify(static::randomElement(static::$areacodes));
+        return $this->numerify($this->randomElement(static::$areacodes));
     }
 }

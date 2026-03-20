@@ -101,17 +101,17 @@ class Address extends \Faker\Provider\Address
         'Wit-Rusland', 'Zambia', 'Zuid-Afrika', 'Zuid-Georgia en de Zuidelijke Sandwicheilanden', 'Zimbabwe',
     ];
 
-    public static function postcode()
+    public function postcode()
     {
-        return static::randomElement(static::$postcodes);
+        return $this->randomElement(static::$postcodes);
     }
 
     /**
      * @example 'Gelderland'
      */
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 
     /**
@@ -119,6 +119,6 @@ class Address extends \Faker\Provider\Address
      */
     public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 }

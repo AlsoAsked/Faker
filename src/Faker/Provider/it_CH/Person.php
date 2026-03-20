@@ -95,8 +95,8 @@ class Person extends \Faker\Provider\it_IT\Person
      *
      * @return string
      */
-    public static function avs13()
+    public function avs13()
     {
-        return \Faker\Provider\fr_CH\Person::avs13();
+        return $this->generator->avs13();
     }
 }

@@ -120,6 +120,6 @@ class Person extends \Faker\Provider\Person
      */
     public function middleNameMale()
     {
-        return static::randomElement(static::$middleNameMale);
+        return $this->randomElement(static::$middleNameMale);
     }
 }

@@ -295,7 +295,7 @@ class Person extends \Faker\Provider\Person
     public function personalIdentityNumber(?\DateTime $birthdate = null, $gender = null)
     {
         if (!$birthdate) {
-            $birthdate = \Faker\Provider\DateTime::dateTimeThisCentury();
+            $birthdate = $this->generator->dateTimeThisCentury();
         }
         $datePart = $birthdate->format('dmy');
 
@@ -304,21 +304,21 @@ class Person extends \Faker\Provider\Person
          *
          * @see http://no.wikipedia.org/wiki/F%C3%B8dselsnummer
          */
-        $randomDigits = (string) static::numerify('##');
+        $randomDigits = (string) $this->numerify('##');
 
         switch ($gender) {
             case static::GENDER_MALE:
-                $genderDigit = static::randomElement([1, 3, 5, 7, 9]);
+                $genderDigit = $this->randomElement([1, 3, 5, 7, 9]);
 
                 break;
 
             case static::GENDER_FEMALE:
-                $genderDigit = static::randomElement([0, 2, 4, 6, 8]);
+                $genderDigit = $this->randomElement([0, 2, 4, 6, 8]);
 
                 break;
 
             default:
-                $genderDigit = (string) static::numerify('#');
+                $genderDigit = (string) $this->numerify('#');
         }
 
         $digits = $datePart . $randomDigits . $genderDigit;
@@ -328,7 +328,7 @@ class Person extends \Faker\Provider\Person
          *
          * @see http://no.wikipedia.org/wiki/F%C3%B8dselsnummer
          */
-        $checksum = (string) static::numerify('##');
+        $checksum = (string) $this->numerify('##');
 
         return $digits . $checksum;
     }

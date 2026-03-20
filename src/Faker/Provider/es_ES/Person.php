@@ -117,9 +117,9 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 'Hijo'
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 
     /**
@@ -129,9 +129,9 @@ class Person extends \Faker\Provider\Person
      *
      * @see https://es.wikibooks.org/wiki/Algoritmo_para_obtener_la_letra_del_NIF#Algoritmo
      */
-    public static function dni()
+    public function dni()
     {
-        $number = static::numerify('########');
+        $number = $this->numerify('########');
         $letter = self::$crcMap[$number % 23];
 
         return $number . $letter;
@@ -144,6 +144,6 @@ class Person extends \Faker\Provider\Person
      */
     public function licenceCode()
     {
-        return static::randomElement(static::$licenceCodes);
+        return $this->randomElement(static::$licenceCodes);
     }
 }

@@ -139,28 +139,28 @@ class Person extends \Faker\Provider\Person
         '詩', '貞', '郁', '鈺', '雅', '雯', '靜', '馨',
     ];
 
-    public static function randomName($pool, $n)
+    public function randomName($pool, $n)
     {
         $name = '';
 
         for ($i = 0; $i < $n; ++$i) {
-            $name .= static::randomElement($pool);
+            $name .= $this->randomElement($pool);
         }
 
         return $name;
     }
 
-    public static function firstNameMale()
+    public function firstNameMale()
     {
-        return static::randomName(static::$characterMale, self::numberBetween(1, 2));
+        return $this->randomName(static::$characterMale, $this->numberBetween(1, 2));
     }
 
-    public static function firstNameFemale()
+    public function firstNameFemale()
     {
-        return static::randomName(static::$characterFemale, self::numberBetween(1, 2));
+        return $this->randomName(static::$characterFemale, $this->numberBetween(1, 2));
     }
 
-    public static function suffix()
+    public function suffix()
     {
         return '';
     }
@@ -175,13 +175,13 @@ class Person extends \Faker\Provider\Person
      */
     public function personalIdentityNumber($gender = null)
     {
-        $birthPlace = self::randomKey(self::$idBirthplaceCode);
+        $birthPlace = $this->randomKey(self::$idBirthplaceCode);
         $birthPlaceCode = self::$idBirthplaceCode[$birthPlace];
 
-        $gender = ($gender != null) ? $gender : self::randomElement([self::GENDER_FEMALE, self::GENDER_MALE]);
+        $gender = ($gender != null) ? $gender : $this->randomElement([self::GENDER_FEMALE, self::GENDER_MALE]);
         $genderCode = ($gender === self::GENDER_MALE) ? 1 : 2;
 
-        $randomNumberCode = self::randomNumber(7, true);
+        $randomNumberCode = $this->randomNumber(7, true);
 
         $codes = str_split($birthPlaceCode . $genderCode . $randomNumberCode);
         $total = 0;

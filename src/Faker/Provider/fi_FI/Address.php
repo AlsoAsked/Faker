@@ -62,24 +62,24 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'Pohjois'
      */
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
     /**
      * @example '123'
      */
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return static::numerify(static::randomElement(static::$secondaryAddressFormats));
+        return $this->numerify($this->randomElement(static::$secondaryAddressFormats));
     }
 
     /**
      * @example 'Pohjois-Pohjanmaa'
      */
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 }

@@ -44,6 +44,7 @@ final class PaymentTest extends TestCase
 
     protected function getProviders(): iterable
     {
+        yield new \Faker\Provider\fr_FR\Company($this->faker);
         yield new Payment($this->faker);
     }
 }

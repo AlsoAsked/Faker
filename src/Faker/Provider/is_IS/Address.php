@@ -138,9 +138,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function cityName()
+    public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 
     /**
@@ -148,9 +148,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
     /**
@@ -158,9 +158,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function buildingNumber()
+    public function buildingNumber()
     {
-        return static::toUpper(static::bothify(static::randomElement(static::$buildingNumber)));
+        return $this->toUpper($this->bothify($this->randomElement(static::$buildingNumber)));
     }
 
     /**
@@ -168,8 +168,8 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function region()
+    public function region()
     {
-        return static::randomElement(static::$regionNames);
+        return $this->randomElement(static::$regionNames);
     }
 }

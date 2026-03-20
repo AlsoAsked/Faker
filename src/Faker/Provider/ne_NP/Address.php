@@ -108,24 +108,24 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'Kalaiya'
      */
-    public static function cityName()
+    public function cityName()
     {
-        return static::randomElement(static::$cityName);
+        return $this->randomElement(static::$cityName);
     }
 
     /**
      * @example '5'
      */
-    public static function wardNumber()
+    public function wardNumber()
     {
-        return static::numerify(static::randomElement(static::$wardNumber));
+        return $this->numerify($this->randomElement(static::$wardNumber));
     }
 
     /**
      * @example 'Bara'
      */
-    public static function district()
+    public function district()
     {
-        return static::randomElement(static::$district);
+        return $this->randomElement(static::$district);
     }
 }

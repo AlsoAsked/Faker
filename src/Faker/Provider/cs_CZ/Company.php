@@ -61,7 +61,7 @@ class Company extends \Faker\Provider\Company
      */
     public function catchPhraseNoun()
     {
-        return static::randomElement(static::$noun);
+        return $this->randomElement(static::$noun);
     }
 
     /**
@@ -71,7 +71,7 @@ class Company extends \Faker\Provider\Company
      */
     public function catchPhraseAttribute()
     {
-        return static::randomElement(static::$attribute);
+        return $this->randomElement(static::$attribute);
     }
 
     /**
@@ -81,7 +81,7 @@ class Company extends \Faker\Provider\Company
      */
     public function catchPhraseVerb()
     {
-        return static::randomElement(static::$verb);
+        return $this->randomElement(static::$verb);
     }
 
     /**
@@ -89,7 +89,7 @@ class Company extends \Faker\Provider\Company
      */
     public function catchPhrase()
     {
-        $format = static::randomElement(static::$catchPhraseFormats);
+        $format = $this->randomElement(static::$catchPhraseFormats);
 
         return ucfirst($this->generator->parse($format));
     }
@@ -103,7 +103,7 @@ class Company extends \Faker\Provider\Company
      */
     public function ico()
     {
-        $ico = static::numerify('#######');
+        $ico = $this->numerify('#######');
         $split = str_split($ico);
         $prod = 0;
 

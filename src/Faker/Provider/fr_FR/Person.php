@@ -63,9 +63,9 @@ class Person extends \Faker\Provider\Person
 
     protected static $prefix = ['de', 'de la', 'Le', 'du'];
 
-    public static function prefix()
+    public function prefix()
     {
-        return static::randomElement(static::$prefix);
+        return $this->randomElement(static::$prefix);
     }
 
     /**
@@ -93,7 +93,7 @@ class Person extends \Faker\Provider\Person
             sprintf('%02d', $this->numberBetween(1, 12));
 
         // Department
-        $department = key(Address::department());
+        $department = key($this->generator->department());
         $nir .= $department;
 
         // Town number, depends on department length

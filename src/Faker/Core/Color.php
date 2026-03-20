@@ -6,13 +6,14 @@ namespace Faker\Core;
 
 use Faker\Extension;
 use Faker\Extension\Helper;
+use Faker\Extension\NumberExtension;
 
 /**
  * @experimental This class is experimental and does not fall under our BC promise
  */
-final class Color implements Extension\ColorExtension
+final class Color implements Extension\ColorExtension, Extension\GeneratorAwareExtension
 {
-    private Extension\NumberExtension $numberExtension;
+    use Extension\GeneratorAwareExtensionTrait;
 
     /**
      * @var string[]
@@ -54,9 +55,9 @@ final class Color implements Extension\ColorExtension
         'Turquoise', 'Violet', 'Wheat', 'White', 'WhiteSmoke', 'Yellow', 'YellowGreen',
     ];
 
-    public function __construct(?Extension\NumberExtension $numberExtension = null)
+    private function numberExtension(): NumberExtension
     {
-        $this->numberExtension = $numberExtension ?: new Number();
+        return $this->generator->ext(NumberExtension::class);
     }
 
     /**
@@ -64,7 +65,7 @@ final class Color implements Extension\ColorExtension
      */
     public function hexColor(): string
     {
-        return '#' . str_pad(dechex($this->numberExtension->numberBetween(1, 16777215)), 6, '0', STR_PAD_LEFT);
+        return '#' . str_pad(dechex($this->numberExtension()->numberBetween(1, 16777215)), 6, '0', STR_PAD_LEFT);
     }
 
     /**
@@ -72,7 +73,7 @@ final class Color implements Extension\ColorExtension
      */
     public function safeHexColor(): string
     {
-        $color = str_pad(dechex($this->numberExtension->numberBetween(0, 255)), 3, '0', STR_PAD_LEFT);
+        $color = str_pad(dechex($this->numberExtension()->numberBetween(0, 255)), 3, '0', STR_PAD_LEFT);
 
         return sprintf(
             '#%s%s%s%s%s%s',
@@ -128,7 +129,7 @@ final class Color implements Extension\ColorExtension
         return sprintf(
             'rgba(%s,%s)',
             $this->rgbColor(),
-            $this->numberExtension->randomFloat(1, 0, 1),
+            $this->numberExtension()->randomFloat(1, 0, 1),
         );
     }
 
@@ -137,7 +138,7 @@ final class Color implements Extension\ColorExtension
      */
     public function safeColorName(): string
     {
-        return Helper::randomElement($this->safeColorNames);
+        return Helper::randomElement($this->safeColorNames, $this->generator->getRandomizer());
     }
 
     /**
@@ -145,7 +146,7 @@ final class Color implements Extension\ColorExtension
      */
     public function colorName(): string
     {
-        return Helper::randomElement($this->allColorNames);
+        return Helper::randomElement($this->allColorNames, $this->generator->getRandomizer());
     }
 
     /**
@@ -155,9 +156,9 @@ final class Color implements Extension\ColorExtension
     {
         return sprintf(
             '%s,%s,%s',
-            $this->numberExtension->numberBetween(0, 360),
-            $this->numberExtension->numberBetween(0, 100),
-            $this->numberExtension->numberBetween(0, 100),
+            $this->numberExtension()->numberBetween(0, 360),
+            $this->numberExtension()->numberBetween(0, 100),
+            $this->numberExtension()->numberBetween(0, 100),
         );
     }
 
@@ -169,9 +170,9 @@ final class Color implements Extension\ColorExtension
     public function hslColorAsArray(): array
     {
         return [
-            $this->numberExtension->numberBetween(0, 360),
-            $this->numberExtension->numberBetween(0, 100),
-            $this->numberExtension->numberBetween(0, 100),
+            $this->numberExtension()->numberBetween(0, 360),
+            $this->numberExtension()->numberBetween(0, 100),
+            $this->numberExtension()->numberBetween(0, 100),
         ];
     }
 }

@@ -57,18 +57,18 @@ class Company extends \Faker\Provider\Company
 
     public function companyUrl()
     {
-        $format = static::randomElement(static::$urlFormats);
+        $format = $this->randomElement(static::$urlFormats);
 
         return $this->generator->parse($format);
     }
 
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefix);
+        return $this->randomElement(static::$companyPrefix);
     }
 
-    public static function companyName()
+    public function companyName()
     {
-        return static::randomElement(static::$companyName);
+        return $this->randomElement(static::$companyName);
     }
 }

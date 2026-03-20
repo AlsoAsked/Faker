@@ -89,6 +89,6 @@ class Address extends \Faker\Provider\Address
 
     public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 }

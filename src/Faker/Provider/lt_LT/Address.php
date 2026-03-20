@@ -143,56 +143,56 @@ class Address extends \Faker\Provider\Address
         'Zarasų rajono savivaldybė',
     ];
 
-    public static function buildingNumber()
+    public function buildingNumber()
     {
-        return static::numerify(static::randomElement(static::$buildingNumber));
+        return $this->numerify($this->randomElement(static::$buildingNumber));
     }
 
     public function address()
     {
-        $format = static::randomElement(static::$addressFormats);
+        $format = $this->randomElement(static::$addressFormats);
 
         return $this->generator->parse($format);
     }
 
-    public static function country()
+    public function country()
     {
-        return static::randomElement(static::$country);
+        return $this->randomElement(static::$country);
     }
 
-    public static function postcode()
+    public function postcode()
     {
-        return static::toUpper(static::bothify(static::randomElement(static::$postcode)));
+        return $this->toUpper($this->bothify($this->randomElement(static::$postcode)));
     }
 
-    public static function regionSuffix()
+    public function regionSuffix()
     {
-        return static::randomElement(static::$regionSuffix);
+        return $this->randomElement(static::$regionSuffix);
     }
 
-    public static function region()
+    public function region()
     {
-        return static::randomElement(static::$region);
+        return $this->randomElement(static::$region);
     }
 
-    public static function citySuffix()
+    public function citySuffix()
     {
-        return static::randomElement(static::$citySuffix);
+        return $this->randomElement(static::$citySuffix);
     }
 
     public function city()
     {
-        return static::randomElement(static::$city);
+        return $this->randomElement(static::$city);
     }
 
-    public static function streetSuffix()
+    public function streetSuffix()
     {
-        return static::randomElement(static::$streetSuffix);
+        return $this->randomElement(static::$streetSuffix);
     }
 
-    public static function street()
+    public function street()
     {
-        return static::randomElement(static::$street);
+        return $this->randomElement(static::$street);
     }
 
     /**
@@ -204,6 +204,6 @@ class Address extends \Faker\Provider\Address
      */
     public function municipality()
     {
-        return static::randomElement(static::$municipality);
+        return $this->randomElement(static::$municipality);
     }
 }

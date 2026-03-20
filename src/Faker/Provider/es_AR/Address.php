@@ -37,32 +37,32 @@ class Address extends \Faker\Provider\es_ES\Address
     /**
      * @example 'San'
      */
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
     /**
      * @example '3ºA'
      */
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return static::numerify(static::randomElement(static::$secondaryAddressFormats));
+        return $this->numerify($this->randomElement(static::$secondaryAddressFormats));
     }
 
     /**
      * @example 'Buenos Aires'
      */
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 
     /**
      * @example 'AR-B'
      */
-    public static function stateAbbr()
+    public function stateAbbr()
     {
-        return static::randomElement(static::$stateAbbr);
+        return $this->randomElement(static::$stateAbbr);
     }
 }

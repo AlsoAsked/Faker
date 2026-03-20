@@ -79,9 +79,9 @@ class Person extends \Faker\Provider\Person
     /**
      * Specific Hungarian name format for females after marriage
      */
-    public static function firstNameMaleNe()
+    public function firstNameMaleNe()
     {
-        return static::randomElement(static::$firstNameMaleNe);
+        return $this->randomElement(static::$firstNameMaleNe);
     }
 
     /**
@@ -89,13 +89,13 @@ class Person extends \Faker\Provider\Person
      *
      * @example 'PhD'
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 
-    public static function lastNameFemaleMarried()
+    public function lastNameFemaleMarried()
     {
-        return static::randomElement(static::$lastNameFemaleMarried);
+        return $this->randomElement(static::$lastNameFemaleMarried);
     }
 }

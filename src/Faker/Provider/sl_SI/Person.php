@@ -124,7 +124,7 @@ class Person extends \Faker\Provider\Person
      */
     public function title($gender = null)
     {
-        return static::randomElement(static::$title);
+        return $this->randomElement(static::$title);
     }
 
     /**
@@ -134,16 +134,16 @@ class Person extends \Faker\Provider\Person
      */
     public function lastName($gender = null)
     {
-        return static::randomElement(static::$lastName);
+        return $this->randomElement(static::$lastName);
     }
 
-    public static function lastNameMale()
+    public function lastNameMale()
     {
-        return static::lastName();
+        return $this->lastName();
     }
 
-    public static function lastNameFemale()
+    public function lastNameFemale()
     {
-        return static::lastName();
+        return $this->lastName();
     }
 }

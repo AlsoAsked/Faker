@@ -105,48 +105,48 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'شرق'
      */
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
     /**
      * @example 'عمان'
      */
-    public static function cityName()
+    public function cityName()
     {
-        return static::randomElement(static::$cityName);
+        return $this->randomElement(static::$cityName);
     }
 
     /**
      * @example 'شارع'
      */
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
     /**
      * @example 'شقة رقم. 350'
      */
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return static::numerify(static::randomElement(static::$secondaryAddressFormats));
+        return $this->numerify($this->randomElement(static::$secondaryAddressFormats));
     }
 
     /**
      * @example 'كاليفورنيا'
      */
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 
     /**
      * @example 'CA'
      */
-    public static function stateAbbr()
+    public function stateAbbr()
     {
-        return static::randomElement(static::$stateAbbr);
+        return $this->randomElement(static::$stateAbbr);
     }
 }

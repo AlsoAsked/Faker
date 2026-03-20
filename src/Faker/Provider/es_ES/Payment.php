@@ -17,9 +17,9 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function bankAccountNumber($prefix = '', $countryCode = 'ES', $length = null)
+    public function bankAccountNumber($prefix = '', $countryCode = 'ES', $length = null)
     {
-        return static::iban($countryCode, $prefix, $length);
+        return $this->iban($countryCode, $prefix, $length);
     }
 
     /**
@@ -32,10 +32,10 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string VAT Number
      */
-    public static function vat()
+    public function vat()
     {
-        $letter = static::randomElement(self::$vatMap);
-        $number = static::numerify('########');
+        $letter = $this->randomElement(self::$vatMap);
+        $number = $this->numerify('########');
 
         return $letter . $number;
     }

@@ -95,45 +95,45 @@ class Person extends \Faker\Provider\Person
     public function lastName($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            return static::lastNameMale();
+            return $this->lastNameMale();
         }
 
         if ($gender === static::GENDER_FEMALE) {
-            return static::lastNameFemale();
+            return $this->lastNameFemale();
         }
 
-        return $this->generator->parse(static::randomElement(static::$lastNameFormat));
+        return $this->generator->parse($this->randomElement(static::$lastNameFormat));
     }
 
-    public static function lastNameMale()
+    public function lastNameMale()
     {
-        return static::randomElement(static::$lastNameMale);
+        return $this->randomElement(static::$lastNameMale);
     }
 
-    public static function lastNameFemale()
+    public function lastNameFemale()
     {
-        return static::randomElement(static::$lastNameFemale);
+        return $this->randomElement(static::$lastNameFemale);
     }
 
     public function title($gender = null)
     {
-        return static::randomElement(static::$title);
+        return $this->randomElement(static::$title);
     }
 
     /**
      * replaced by specific unisex Polish title
      */
-    public static function titleMale()
+    public function titleMale()
     {
-        return static::randomElement(static::$title);
+        return $this->randomElement(static::$title);
     }
 
     /**
      * replaced by specific unisex Polish title
      */
-    public static function titleFemale()
+    public function titleFemale()
     {
-        return static::randomElement(static::$title);
+        return $this->randomElement(static::$title);
     }
 
     /**
@@ -146,10 +146,10 @@ class Person extends \Faker\Provider\Person
      *
      * @return string 11 digit number, like 44051401358
      */
-    public static function pesel($birthdate = null, $sex = null)
+    public function pesel($birthdate = null, $sex = null)
     {
         if ($birthdate === null) {
-            $birthdate = \Faker\Provider\DateTime::dateTimeThisCentury();
+            $birthdate = $this->generator->dateTimeThisCentury();
         }
 
         $weights = [1, 3, 7, 9, 1, 3, 7, 9, 1, 3];
@@ -163,7 +163,7 @@ class Person extends \Faker\Provider\Person
         $result = [(int) ($year / 10), $year % 10, (int) ($month / 10), $month % 10, (int) ($day / 10), $day % 10];
 
         for ($i = 6; $i < $length; ++$i) {
-            $result[$i] = static::randomDigit();
+            $result[$i] = $this->randomDigit();
         }
 
         $result[$length - 1] |= 1;
@@ -190,11 +190,11 @@ class Person extends \Faker\Provider\Person
      *
      * @return string 3 letters and 6 digits, like ABA300000
      */
-    public static function personalIdentityNumber()
+    public function personalIdentityNumber()
     {
         $range = str_split('ABCDEFGHIJKLMNPRSTUVWXYZ');
-        $low = ['A', static::randomElement($range), static::randomElement($range)];
-        $high = [static::randomDigit(), static::randomDigit(), static::randomDigit(), static::randomDigit(), static::randomDigit()];
+        $low = ['A', $this->randomElement($range), $this->randomElement($range)];
+        $high = [$this->randomDigit(), $this->randomDigit(), $this->randomDigit(), $this->randomDigit(), $this->randomDigit()];
         $weights = [7, 3, 1, 7, 3, 1, 7, 3];
         $checksum = 0;
 
@@ -218,16 +218,16 @@ class Person extends \Faker\Provider\Person
      *
      * @return string 10 digit number
      */
-    public static function taxpayerIdentificationNumber()
+    public function taxpayerIdentificationNumber()
     {
         $weights = [6, 5, 7, 2, 3, 4, 5, 6, 7];
         $result = [];
 
         do {
             $result = [
-                static::randomDigitNotNull(), static::randomDigitNotNull(), static::randomDigitNotNull(),
-                static::randomDigit(), static::randomDigit(), static::randomDigit(),
-                static::randomDigit(), static::randomDigit(), static::randomDigit(),
+                $this->randomDigitNotNull(), $this->randomDigitNotNull(), $this->randomDigitNotNull(),
+                $this->randomDigit(), $this->randomDigit(), $this->randomDigit(),
+                $this->randomDigit(), $this->randomDigit(), $this->randomDigit(),
             ];
             $checksum = 0;
 

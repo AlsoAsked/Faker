@@ -184,7 +184,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return int
      */
-    private static function getCenturyByYear($year)
+    private function getCenturyByYear($year)
     {
         if (($year >= 2100) || ($year < 1800)) {
             throw new \InvalidArgumentException('Unexpected century');
@@ -211,20 +211,20 @@ class Person extends \Faker\Provider\Person
      *
      * @return string 12 digits, like 780322300455
      */
-    public static function individualIdentificationNumber(?\DateTime $birthDate = null, $gender = self::GENDER_MALE)
+    public function individualIdentificationNumber(?\DateTime $birthDate = null, $gender = self::GENDER_MALE)
     {
         if (!$birthDate) {
-            $birthDate = DateTime::dateTimeBetween();
+            $birthDate = $this->generator->dateTimeBetween();
         }
 
         do {
-            $population = self::numberBetween(1000, 2000);
-            $century = self::getCenturyByYear((int) $birthDate->format('Y'));
+            $population = $this->numberBetween(1000, 2000);
+            $century = $this->getCenturyByYear((int) $birthDate->format('Y'));
 
             $iin = $birthDate->format('ymd');
             $iin .= (string) self::$genderCenturyMap[$gender][$century];
             $iin .= (string) $population;
-            $checksum = self::checkSum($iin);
+            $checksum = $this->checkSum($iin);
         } while ($checksum === 10);
 
         return $iin . (string) $checksum;
@@ -237,10 +237,10 @@ class Person extends \Faker\Provider\Person
      */
     public static function checkSum($iinValue)
     {
-        $controlDigit = self::getControlDigit($iinValue, self::$firstSequenceBitWeights);
+        $controlDigit = static::getControlDigit($iinValue, self::$firstSequenceBitWeights);
 
         if ($controlDigit === 10) {
-            return self::getControlDigit($iinValue, self::$secondSequenceBitWeights);
+            return static::getControlDigit($iinValue, self::$secondSequenceBitWeights);
         }
 
         return $controlDigit;

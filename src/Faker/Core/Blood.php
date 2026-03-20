@@ -9,8 +9,10 @@ use Faker\Extension;
 /**
  * @experimental This class is experimental and does not fall under our BC promise
  */
-final class Blood implements Extension\BloodExtension
+final class Blood implements Extension\BloodExtension, Extension\GeneratorAwareExtension
 {
+    use Extension\GeneratorAwareExtensionTrait;
+
     /**
      * @var string[]
      */
@@ -23,12 +25,12 @@ final class Blood implements Extension\BloodExtension
 
     public function bloodType(): string
     {
-        return Extension\Helper::randomElement($this->bloodTypes);
+        return Extension\Helper::randomElement($this->bloodTypes, $this->generator->getRandomizer());
     }
 
     public function bloodRh(): string
     {
-        return Extension\Helper::randomElement($this->bloodRhFactors);
+        return Extension\Helper::randomElement($this->bloodRhFactors, $this->generator->getRandomizer());
     }
 
     public function bloodGroup(): string

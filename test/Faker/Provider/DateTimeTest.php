@@ -12,6 +12,7 @@ final class DateTimeTest extends TestCase
 {
     protected function setUp(): void
     {
+        parent::setUp();
         $this->defaultTz = 'UTC';
         DateTimeProvider::setDefaultTimezone($this->defaultTz);
     }
@@ -35,7 +36,7 @@ final class DateTimeTest extends TestCase
          * Get a new date/time value and assert that it prefers the default
          * timezone over the system timezone.
          */
-        $date = DateTimeProvider::dateTime();
+        $date = $this->faker->dateTime();
         self::assertNotSame($systemTimezone, $date->getTimezone()->getName());
         self::assertSame($this->defaultTz, $date->getTimezone()->getName());
 
@@ -61,7 +62,7 @@ final class DateTimeTest extends TestCase
          * Get a new date/time value and assert that it uses the system timezone
          * and not the system timezone.
          */
-        $date = DateTimeProvider::dateTime();
+        $date = $this->faker->dateTime();
         self::assertSame($systemTimezone, $date->getTimezone()->getName());
         self::assertNotSame($this->defaultTz, $date->getTimezone()->getName());
 
@@ -73,7 +74,7 @@ final class DateTimeTest extends TestCase
 
     public function testUnixTime(): void
     {
-        $timestamp = DateTimeProvider::unixTime();
+        $timestamp = $this->faker->unixTime();
         self::assertIsInt($timestamp);
         self::assertGreaterThanOrEqual(0, $timestamp);
         self::assertLessThanOrEqual(time(), $timestamp);
@@ -81,7 +82,7 @@ final class DateTimeTest extends TestCase
 
     public function testDateTime(): void
     {
-        $date = DateTimeProvider::dateTime();
+        $date = $this->faker->dateTime();
         self::assertInstanceOf('\DateTime', $date);
         self::assertGreaterThanOrEqual(new \DateTime('@0'), $date);
         self::assertLessThanOrEqual(new \DateTime(), $date);
@@ -90,13 +91,13 @@ final class DateTimeTest extends TestCase
 
     public function testDateTimeWithTimezone(): void
     {
-        $date = DateTimeProvider::dateTime('now', 'America/New_York');
+        $date = $this->faker->dateTime('now', 'America/New_York');
         self::assertEquals($date->getTimezone(), new \DateTimeZone('America/New_York'));
     }
 
     public function testDateTimeAD(): void
     {
-        $date = DateTimeProvider::dateTimeAD();
+        $date = $this->faker->dateTimeAD();
         self::assertInstanceOf('\DateTime', $date);
         self::assertGreaterThanOrEqual(new \DateTime('0000-01-01 00:00:00'), $date);
         self::assertLessThanOrEqual(new \DateTime(), $date);
@@ -105,7 +106,7 @@ final class DateTimeTest extends TestCase
 
     public function testDateTimeThisCentury(): void
     {
-        $date = DateTimeProvider::dateTimeThisCentury();
+        $date = $this->faker->dateTimeThisCentury();
         self::assertInstanceOf('\DateTime', $date);
         self::assertGreaterThanOrEqual(new \DateTime('-100 year'), $date);
         self::assertLessThanOrEqual(new \DateTime(), $date);
@@ -114,7 +115,7 @@ final class DateTimeTest extends TestCase
 
     public function testDateTimeThisDecade(): void
     {
-        $date = DateTimeProvider::dateTimeThisDecade();
+        $date = $this->faker->dateTimeThisDecade();
         self::assertInstanceOf('\DateTime', $date);
         self::assertGreaterThanOrEqual(new \DateTime('-10 year'), $date);
         self::assertLessThanOrEqual(new \DateTime(), $date);
@@ -123,7 +124,7 @@ final class DateTimeTest extends TestCase
 
     public function testDateTimeThisYear(): void
     {
-        $date = DateTimeProvider::dateTimeThisYear();
+        $date = $this->faker->dateTimeThisYear();
         self::assertInstanceOf('\DateTime', $date);
         self::assertGreaterThanOrEqual(new \DateTime('first day of january this year'), $date);
         self::assertLessThanOrEqual(new \DateTime(), $date);
@@ -132,7 +133,7 @@ final class DateTimeTest extends TestCase
 
     public function testDateTimeThisMonth(): void
     {
-        $date = DateTimeProvider::dateTimeThisMonth();
+        $date = $this->faker->dateTimeThisMonth();
         self::assertInstanceOf('\DateTime', $date);
         self::assertGreaterThanOrEqual(new \DateTime('-1 month'), $date);
         self::assertLessThanOrEqual(new \DateTime(), $date);
@@ -141,31 +142,31 @@ final class DateTimeTest extends TestCase
 
     public function testDateTimeThisCenturyWithTimezone(): void
     {
-        $date = DateTimeProvider::dateTimeThisCentury('now', 'America/New_York');
+        $date = $this->faker->dateTimeThisCentury('now', 'America/New_York');
         self::assertEquals($date->getTimezone(), new \DateTimeZone('America/New_York'));
     }
 
     public function testDateTimeThisDecadeWithTimezone(): void
     {
-        $date = DateTimeProvider::dateTimeThisDecade('now', 'America/New_York');
+        $date = $this->faker->dateTimeThisDecade('now', 'America/New_York');
         self::assertEquals($date->getTimezone(), new \DateTimeZone('America/New_York'));
     }
 
     public function testDateTimeThisYearWithTimezone(): void
     {
-        $date = DateTimeProvider::dateTimeThisYear('now', 'America/New_York');
+        $date = $this->faker->dateTimeThisYear('now', 'America/New_York');
         self::assertEquals($date->getTimezone(), new \DateTimeZone('America/New_York'));
     }
 
     public function testDateTimeThisMonthWithTimezone(): void
     {
-        $date = DateTimeProvider::dateTimeThisMonth('now', 'America/New_York');
+        $date = $this->faker->dateTimeThisMonth('now', 'America/New_York');
         self::assertEquals($date->getTimezone(), new \DateTimeZone('America/New_York'));
     }
 
     public function testIso8601(): void
     {
-        $date = DateTimeProvider::iso8601();
+        $date = $this->faker->iso8601();
         self::assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-Z](\d{4})?$/', $date);
         self::assertGreaterThanOrEqual(new \DateTime('@0'), new \DateTime($date));
         self::assertLessThanOrEqual(new \DateTime(), new \DateTime($date));
@@ -173,7 +174,7 @@ final class DateTimeTest extends TestCase
 
     public function testDate(): void
     {
-        $date = DateTimeProvider::date();
+        $date = $this->faker->date();
         self::assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}$/', $date);
         self::assertGreaterThanOrEqual(new \DateTime('@0'), new \DateTime($date));
         self::assertLessThanOrEqual(new \DateTime(), new \DateTime($date));
@@ -181,7 +182,7 @@ final class DateTimeTest extends TestCase
 
     public function testTime(): void
     {
-        $date = DateTimeProvider::time();
+        $date = $this->faker->time();
         self::assertMatchesRegularExpression('/^\d{2}:\d{2}:\d{2}$/', $date);
     }
 
@@ -190,7 +191,7 @@ final class DateTimeTest extends TestCase
      */
     public function testDateTimeBetween($start, $end): void
     {
-        $date = DateTimeProvider::dateTimeBetween($start, $end);
+        $date = $this->faker->dateTimeBetween($start, $end);
         self::assertInstanceOf('\DateTime', $date);
         self::assertGreaterThanOrEqual(new \DateTime($start), $date);
         self::assertLessThanOrEqual(new \DateTime($end ?: 'now'), $date);
@@ -212,7 +213,7 @@ final class DateTimeTest extends TestCase
      */
     public function testDateTimeInInterval($start, $interval, $isInFuture): void
     {
-        $date = DateTimeProvider::dateTimeInInterval($start, $interval);
+        $date = $this->faker->dateTimeInInterval($start, $interval);
         self::assertInstanceOf('\DateTime', $date);
 
         $_interval = \DateInterval::createFromDateString($interval);
@@ -240,56 +241,59 @@ final class DateTimeTest extends TestCase
     {
         $max = '2118-03-01 12:00:00';
 
-        mt_srand(1);
-        $unixTime = DateTimeProvider::unixTime($max);
-        $datetimeAD = DateTimeProvider::dateTimeAD($max);
-        $dateTime1 = DateTimeProvider::dateTime($max);
-        $dateTimeBetween = DateTimeProvider::dateTimeBetween('2014-03-01 06:00:00', $max);
-        $date = DateTimeProvider::date('Y-m-d', $max);
-        $time = DateTimeProvider::time('H:i:s', $max);
-        $iso8601 = DateTimeProvider::iso8601($max);
-        $dateTimeThisCentury = DateTimeProvider::dateTimeThisCentury($max);
-        $dateTimeThisDecade = DateTimeProvider::dateTimeThisDecade($max);
-        $dateTimeThisMonth = DateTimeProvider::dateTimeThisMonth($max);
-        $amPm = DateTimeProvider::amPm($max);
-        $dayOfMonth = DateTimeProvider::dayOfMonth($max);
-        $dayOfWeek = DateTimeProvider::dayOfWeek($max);
-        $month = DateTimeProvider::month($max);
-        $monthName = DateTimeProvider::monthName($max);
-        $year = DateTimeProvider::year($max);
-        $dateTimeThisYear = DateTimeProvider::dateTimeThisYear($max);
-        mt_srand();
+        $this->faker->seed(1);
+        $unixTime = $this->faker->unixTime($max);
+        $datetimeAD = $this->faker->dateTimeAD($max);
+        $dateTime1 = $this->faker->dateTime($max);
+        $dateTimeBetween = $this->faker->dateTimeBetween('2014-03-01 06:00:00', $max);
+        $date = $this->faker->date('Y-m-d', $max);
+        $time = $this->faker->time('H:i:s', $max);
+        $iso8601 = $this->faker->iso8601($max);
+        $dateTimeThisCentury = $this->faker->dateTimeThisCentury($max);
+        $dateTimeThisDecade = $this->faker->dateTimeThisDecade($max);
+        $dateTimeThisMonth = $this->faker->dateTimeThisMonth($max);
+        $amPm = $this->faker->amPm($max);
+        $dayOfMonth = $this->faker->dayOfMonth($max);
+        $dayOfWeek = $this->faker->dayOfWeek($max);
+        $month = $this->faker->month($max);
+        $monthName = $this->faker->monthName($max);
+        $year = $this->faker->year($max);
+        $dateTimeThisYear = $this->faker->dateTimeThisYear($max);
 
         //regenerate Random Date with same seed and same maximum end timestamp
-        mt_srand(1);
-        self::assertEquals($unixTime, DateTimeProvider::unixTime($max));
-        self::assertEquals($datetimeAD, DateTimeProvider::dateTimeAD($max));
-        self::assertEquals($dateTime1, DateTimeProvider::dateTime($max));
-        self::assertEquals($dateTimeBetween, DateTimeProvider::dateTimeBetween('2014-03-01 06:00:00', $max));
-        self::assertEquals($date, DateTimeProvider::date('Y-m-d', $max));
-        self::assertEquals($time, DateTimeProvider::time('H:i:s', $max));
-        self::assertEquals($iso8601, DateTimeProvider::iso8601($max));
-        self::assertEquals($dateTimeThisCentury, DateTimeProvider::dateTimeThisCentury($max));
-        self::assertEquals($dateTimeThisDecade, DateTimeProvider::dateTimeThisDecade($max));
-        self::assertEquals($dateTimeThisMonth, DateTimeProvider::dateTimeThisMonth($max));
-        self::assertEquals($amPm, DateTimeProvider::amPm($max));
-        self::assertEquals($dayOfMonth, DateTimeProvider::dayOfMonth($max));
-        self::assertEquals($dayOfWeek, DateTimeProvider::dayOfWeek($max));
-        self::assertEquals($month, DateTimeProvider::month($max));
-        self::assertEquals($monthName, DateTimeProvider::monthName($max));
-        self::assertEquals($year, DateTimeProvider::year($max));
-        self::assertEquals($dateTimeThisYear, DateTimeProvider::dateTimeThisYear($max));
-        mt_srand();
+        $this->faker->seed(1);
+        self::assertEquals($unixTime, $this->faker->unixTime($max));
+        self::assertEquals($datetimeAD, $this->faker->dateTimeAD($max));
+        self::assertEquals($dateTime1, $this->faker->dateTime($max));
+        self::assertEquals($dateTimeBetween, $this->faker->dateTimeBetween('2014-03-01 06:00:00', $max));
+        self::assertEquals($date, $this->faker->date('Y-m-d', $max));
+        self::assertEquals($time, $this->faker->time('H:i:s', $max));
+        self::assertEquals($iso8601, $this->faker->iso8601($max));
+        self::assertEquals($dateTimeThisCentury, $this->faker->dateTimeThisCentury($max));
+        self::assertEquals($dateTimeThisDecade, $this->faker->dateTimeThisDecade($max));
+        self::assertEquals($dateTimeThisMonth, $this->faker->dateTimeThisMonth($max));
+        self::assertEquals($amPm, $this->faker->amPm($max));
+        self::assertEquals($dayOfMonth, $this->faker->dayOfMonth($max));
+        self::assertEquals($dayOfWeek, $this->faker->dayOfWeek($max));
+        self::assertEquals($month, $this->faker->month($max));
+        self::assertEquals($monthName, $this->faker->monthName($max));
+        self::assertEquals($year, $this->faker->year($max));
+        self::assertEquals($dateTimeThisYear, $this->faker->dateTimeThisYear($max));
     }
 
     public function testTimezone(): void
     {
-        $timezone = DateTimeProvider::timezone();
-        $countryTimezone = DateTimeProvider::timezone('US');
+        $timezone = $this->faker->timezone();
+        $countryTimezone = $this->faker->timezone('US');
 
         self::assertIsString($timezone);
         self::assertContains($timezone, \DateTimeZone::listIdentifiers());
         self::assertIsString($countryTimezone);
         self::assertContains($countryTimezone, \DateTimeZone::listIdentifiers(\DateTimeZone::PER_COUNTRY, 'US'));
+    }
+
+    protected function getProviders(): iterable
+    {
+        yield new DateTimeProvider($this->faker);
     }
 }

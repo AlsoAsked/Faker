@@ -56,14 +56,14 @@ class Internet extends \Faker\Provider\Internet
         'younhee', 'younsun', 'yujin', 'yujung', 'yunkyoung', 'yunmi', 'yunseo', 'yunyoung', 'yuri',
     ];
 
-    public static function lastNameAscii()
+    public function lastNameAscii()
     {
-        return static::randomElement(static::$lastNameAscii);
+        return $this->randomElement(static::$lastNameAscii);
     }
 
-    public static function firstNameAscii()
+    public function firstNameAscii()
     {
-        return static::randomElement(static::$firstNameAscii);
+        return $this->randomElement(static::$firstNameAscii);
     }
 
     /**
@@ -71,9 +71,9 @@ class Internet extends \Faker\Provider\Internet
      */
     public function userName()
     {
-        $format = static::randomElement(static::$userNameFormats);
+        $format = $this->randomElement(static::$userNameFormats);
 
-        return static::bothify($this->generator->parse($format));
+        return $this->bothify($this->generator->parse($format));
     }
 
     /**
@@ -81,6 +81,6 @@ class Internet extends \Faker\Provider\Internet
      */
     public function domainName()
     {
-        return static::randomElement(static::$lastNameAscii) . '.' . $this->tld();
+        return $this->randomElement(static::$lastNameAscii) . '.' . $this->tld();
     }
 }

@@ -83,9 +83,9 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 'Hijo'
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 
     /**
@@ -98,8 +98,8 @@ class Person extends \Faker\Provider\Person
      *
      * @see http://www2.sunat.gob.pe/pdt/pdtModulos/independientes/p695/TipoDoc.htm
      */
-    public static function dni()
+    public function dni()
     {
-        return static::numerify('########');
+        return $this->numerify('########');
     }
 }

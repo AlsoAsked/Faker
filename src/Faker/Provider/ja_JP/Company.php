@@ -10,8 +10,8 @@ class Company extends \Faker\Provider\Company
 
     protected static $companyPrefix = ['株式会社', '有限会社'];
 
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefix);
+        return $this->randomElement(static::$companyPrefix);
     }
 }

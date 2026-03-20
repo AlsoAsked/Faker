@@ -23,8 +23,8 @@ class Biased extends Base
     public function biasedNumberBetween($min = 0, $max = 100, $function = 'sqrt')
     {
         do {
-            $x = mt_rand() / mt_getrandmax();
-            $y = mt_rand() / (mt_getrandmax() + 1);
+            $x = $this->randomizer()->getInt(0, PHP_INT_MAX) / PHP_INT_MAX;
+            $y = $this->randomizer()->getInt(0, PHP_INT_MAX) / (PHP_INT_MAX + 1);
         } while (call_user_func($function, $x) < $y);
 
         return (int) floor($x * ($max - $min + 1) + $min);
@@ -36,7 +36,7 @@ class Biased extends Base
      *
      * @return int
      */
-    protected static function unbiased()
+    protected function unbiased()
     {
         return 1;
     }
@@ -47,7 +47,7 @@ class Biased extends Base
      *
      * @return int
      */
-    protected static function linearLow($x)
+    protected function linearLow($x)
     {
         return 1 - $x;
     }
@@ -58,7 +58,7 @@ class Biased extends Base
      *
      * @return int
      */
-    protected static function linearHigh($x)
+    protected function linearHigh($x)
     {
         return $x;
     }

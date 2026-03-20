@@ -69,8 +69,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
         '0990#######', // MCI
     ];
 
-    public static function mobileNumber()
+    public function mobileNumber()
     {
-        return static::numerify(static::randomElement(static::$mobileNumberPrefixes));
+        return $this->numerify($this->randomElement(static::$mobileNumberPrefixes));
     }
 }

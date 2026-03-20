@@ -164,23 +164,23 @@ class Person extends \Faker\Provider\Person
     public function middleName($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            return static::middleNameMale();
+            return $this->middleNameMale();
         }
 
         if ($gender === static::GENDER_FEMALE) {
-            return static::middleNameFemale();
+            return $this->middleNameFemale();
         }
 
-        return $this->generator->parse(static::randomElement(static::$middleNameFormat));
+        return $this->generator->parse($this->randomElement(static::$middleNameFormat));
     }
 
-    public static function middleNameMale()
+    public function middleNameMale()
     {
-        return static::randomElement(static::$middleNameMale);
+        return $this->randomElement(static::$middleNameMale);
     }
 
-    public static function middleNameFemale()
+    public function middleNameFemale()
     {
-        return static::randomElement(static::$middleNameFemale);
+        return $this->randomElement(static::$middleNameFemale);
     }
 }

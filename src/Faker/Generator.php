@@ -3,6 +3,8 @@
 namespace Faker;
 
 use Faker\Container\ContainerInterface;
+use Random\Engine\Mt19937;
+use Random\Randomizer;
 
 /**
  * @property string $citySuffix
@@ -560,14 +562,17 @@ class Generator
 
     private $container;
 
+    private Randomizer $randomizer;
+
     /**
      * @var UniqueGenerator
      */
     private $uniqueGenerator;
 
-    public function __construct(?ContainerInterface $container = null)
+    public function __construct(?ContainerInterface $container = null, ?Randomizer $randomizer = null)
     {
         $this->container = $container ?: Container\ContainerBuilder::withDefaultExtensions()->build();
+        $this->randomizer = $randomizer ?? new Randomizer(new Mt19937());
     }
 
     /**
@@ -649,7 +654,7 @@ class Generator
             $weight = $weight / 100;
         }
 
-        return new ChanceGenerator($this, $weight, $default);
+        return new ChanceGenerator($this, $weight, $default, $this->randomizer);
     }
 
     /**
@@ -685,22 +690,15 @@ class Generator
     public function seed($seed = null)
     {
         if ($seed === null) {
-            mt_srand();
+            $this->randomizer = new Randomizer(new Mt19937());
         } else {
-            mt_srand((int) $seed, self::mode());
+            $this->randomizer = new Randomizer(new Mt19937((int) $seed));
         }
     }
 
-    /**
-     * @see https://www.php.net/manual/en/migration83.deprecated.php#migration83.deprecated.random
-     */
-    private static function mode(): int
+    public function getRandomizer(): Randomizer
     {
-        if (PHP_VERSION_ID < 80300) {
-            return MT_RAND_PHP;
-        }
-
-        return MT_RAND_MT19937;
+        return $this->randomizer;
     }
 
     public function format($format, $arguments = [])
@@ -918,8 +916,6 @@ class Generator
     /**
      * Returns a random integer with 0 to $nbDigits digits.
      *
-     * The maximum value returned is mt_getrandmax()
-     *
      * @param int|null $nbDigits Defaults to a random number between 1 and 9
      * @param bool     $strict   Whether the returned number should have exactly $nbDigits
      *
@@ -977,11 +973,6 @@ class Generator
     public function __call($method, $attributes)
     {
         return $this->format($method, $attributes);
-    }
-
-    public function __destruct()
-    {
-        $this->seed();
     }
 
     public function __wakeup()

@@ -37,13 +37,13 @@ class Company extends \Faker\Provider\Company
         'A.D.', 'A.D PODGORICA',
     ];
 
-    public static function companyType()
+    public function companyType()
     {
-        return static::randomElement(static::$types);
+        return $this->randomElement(static::$types);
     }
 
-    public static function companyName()
+    public function companyName()
     {
-        return static::randomElement(static::$names);
+        return $this->randomElement(static::$names);
     }
 }

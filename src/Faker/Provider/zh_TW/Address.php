@@ -354,42 +354,42 @@ class Address extends \Faker\Provider\Address
 
     public function street()
     {
-        return static::randomElement(static::$street);
+        return $this->randomElement(static::$street);
     }
 
-    public static function randomChineseNumber()
+    public function randomChineseNumber()
     {
         $digits = [
             '', '一', '二', '三', '四', '五', '六', '七', '八', '九',
         ];
 
-        return $digits[static::randomDigitNotNull()];
+        return $digits[$this->randomDigitNotNull()];
     }
 
-    public static function randomNumber2()
+    public function randomNumber2()
     {
-        return static::randomNumber(2) + 1;
+        return $this->randomNumber(2) + 1;
     }
 
-    public static function randomNumber3()
+    public function randomNumber3()
     {
-        return static::randomNumber(3) + 1;
+        return $this->randomNumber(3) + 1;
     }
 
-    public static function localLatitude()
+    public function localLatitude()
     {
-        return static::randomFloat(6, 22, 25);
+        return $this->randomFloat(6, 22, 25);
     }
 
-    public static function localLongitude()
+    public function localLongitude()
     {
-        return static::randomFloat(6, 120, 122);
+        return $this->randomFloat(6, 120, 122);
     }
 
     public function city()
     {
-        $county = static::randomElement(array_keys(static::$city));
-        $city = static::randomElement(static::$city[$county]);
+        $county = $this->randomElement(array_keys(static::$city));
+        $city = $this->randomElement(static::$city[$county]);
 
         return $county . $city;
     }
@@ -399,23 +399,23 @@ class Address extends \Faker\Provider\Address
         return '臺灣省';
     }
 
-    public static function stateAbbr()
+    public function stateAbbr()
     {
         return '臺';
     }
 
-    public static function cityPrefix()
+    public function cityPrefix()
     {
         return '';
     }
 
-    public static function citySuffix()
+    public function citySuffix()
     {
         return '';
     }
 
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return (static::randomNumber(2) + 1) . static::randomElement(static::$secondaryAddressSuffix);
+        return ($this->randomNumber(2) + 1) . $this->randomElement(static::$secondaryAddressSuffix);
     }
 }

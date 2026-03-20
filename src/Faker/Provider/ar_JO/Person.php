@@ -101,8 +101,8 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 'أ.'
      */
-    public static function prefix()
+    public function prefix()
     {
-        return static::randomElement(static::$prefix);
+        return $this->randomElement(static::$prefix);
     }
 }

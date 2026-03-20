@@ -67,7 +67,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$catchPhraseWords as &$word) {
-            $result[] = static::randomElement($word);
+            $result[] = $this->randomElement($word);
         }
 
         return implode(' ', $result);
@@ -78,24 +78,24 @@ class Company extends \Faker\Provider\Company
      */
     public function company()
     {
-        $format = static::randomElement(static::$companyNameFormats);
+        $format = $this->randomElement(static::$companyNameFormats);
 
         return $this->generator->parse($format);
     }
 
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefixes);
+        return $this->randomElement(static::$companyPrefixes);
     }
 
-    public static function companyNameElement()
+    public function companyNameElement()
     {
-        return static::randomElement(static::$companyElements);
+        return $this->randomElement(static::$companyElements);
     }
 
-    public static function companyNameSuffix()
+    public function companyNameSuffix()
     {
-        return static::randomElement(static::$companyNameSuffixes);
+        return $this->randomElement(static::$companyNameSuffixes);
     }
 
     /**
@@ -108,9 +108,9 @@ class Company extends \Faker\Provider\Company
      * @deprecated use {@link \Faker\Provider\ru_RU\Company::inn10()} instead
      * @see \Faker\Provider\ru_RU\Company::inn10()
      */
-    public static function inn($area_code = '')
+    public function inn($area_code = '')
     {
-        return self::inn10($area_code);
+        return $this->inn10($area_code);
     }
 
     /**
@@ -120,24 +120,24 @@ class Company extends \Faker\Provider\Company
      *
      * @return string
      */
-    public static function inn10($area_code = '')
+    public function inn10($area_code = '')
     {
         if ($area_code === '' || (int) $area_code === 0) {
             //Simple generation code for areas in Russian without check for valid
-            $area_code = self::numberBetween(1, 91);
+            $area_code = $this->numberBetween(1, 91);
         } else {
             $area_code = (int) $area_code;
         }
         $area_code = str_pad($area_code, 2, '0', STR_PAD_LEFT);
-        $inn_base = $area_code . static::numerify('#######');
+        $inn_base = $area_code . $this->numerify('#######');
 
-        return $inn_base . self::inn10Checksum($inn_base);
+        return $inn_base . $this->inn10Checksum($inn_base);
     }
 
-    public static function kpp($inn = '')
+    public function kpp($inn = '')
     {
         if ($inn === '' || strlen($inn) < 4) {
-            $inn = self::inn10();
+            $inn = $this->inn10();
         }
 
         return substr($inn, 0, 4) . '01001';
@@ -152,7 +152,7 @@ class Company extends \Faker\Provider\Company
      *
      * @return string Checksum (one digit)
      */
-    public static function inn10Checksum($inn)
+    public function inn10Checksum($inn)
     {
         $multipliers = [2, 4, 10, 3, 5, 9, 4, 6, 8];
         $sum = 0;
@@ -171,8 +171,8 @@ class Company extends \Faker\Provider\Company
      *
      * @return bool
      */
-    public static function inn10IsValid($inn)
+    public function inn10IsValid($inn)
     {
-        return strlen($inn) === 10 && self::inn10Checksum($inn) === $inn[9];
+        return strlen($inn) === 10 && $this->inn10Checksum($inn) === $inn[9];
     }
 }

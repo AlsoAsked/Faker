@@ -49,9 +49,9 @@ class Lorem extends Base
      *
      * @return string
      */
-    public static function word()
+    public function word()
     {
-        return static::randomElement(static::$wordList);
+        return $this->randomElement(static::$wordList);
     }
 
     /**
@@ -64,12 +64,12 @@ class Lorem extends Base
      *
      * @return array|string
      */
-    public static function words($nb = 3, $asText = false)
+    public function words($nb = 3, $asText = false)
     {
         $words = [];
 
         for ($i = 0; $i < $nb; ++$i) {
-            $words[] = static::word();
+            $words[] = $this->word();
         }
 
         return $asText ? implode(' ', $words) : $words;
@@ -86,17 +86,17 @@ class Lorem extends Base
      *
      * @return string
      */
-    public static function sentence($nbWords = 6, $variableNbWords = true)
+    public function sentence($nbWords = 6, $variableNbWords = true)
     {
         if ($nbWords <= 0) {
             return '';
         }
 
         if ($variableNbWords) {
-            $nbWords = self::randomizeNbElements($nbWords);
+            $nbWords = $this->randomizeNbElements($nbWords);
         }
 
-        $words = static::words($nbWords);
+        $words = $this->words($nbWords);
         $words[0] = ucwords($words[0]);
 
         return implode(' ', $words) . '.';
@@ -112,12 +112,12 @@ class Lorem extends Base
      *
      * @return array|string
      */
-    public static function sentences($nb = 3, $asText = false)
+    public function sentences($nb = 3, $asText = false)
     {
         $sentences = [];
 
         for ($i = 0; $i < $nb; ++$i) {
-            $sentences[] = static::sentence();
+            $sentences[] = $this->sentence();
         }
 
         return $asText ? implode(' ', $sentences) : $sentences;
@@ -134,17 +134,17 @@ class Lorem extends Base
      *
      * @return string
      */
-    public static function paragraph($nbSentences = 3, $variableNbSentences = true)
+    public function paragraph($nbSentences = 3, $variableNbSentences = true)
     {
         if ($nbSentences <= 0) {
             return '';
         }
 
         if ($variableNbSentences) {
-            $nbSentences = self::randomizeNbElements($nbSentences);
+            $nbSentences = $this->randomizeNbElements($nbSentences);
         }
 
-        return implode(' ', static::sentences($nbSentences));
+        return implode(' ', $this->sentences($nbSentences));
     }
 
     /**
@@ -157,12 +157,12 @@ class Lorem extends Base
      *
      * @return array|string
      */
-    public static function paragraphs($nb = 3, $asText = false)
+    public function paragraphs($nb = 3, $asText = false)
     {
         $paragraphs = [];
 
         for ($i = 0; $i < $nb; ++$i) {
-            $paragraphs[] = static::paragraph();
+            $paragraphs[] = $this->paragraph();
         }
 
         return $asText ? implode("\n\n", $paragraphs) : $paragraphs;
@@ -178,7 +178,7 @@ class Lorem extends Base
      *
      * @return string
      */
-    public static function text($maxNbChars = 200)
+    public function text($maxNbChars = 200)
     {
         if ($maxNbChars < 5) {
             throw new \InvalidArgumentException('text() can only generate text of at least 5 characters');
@@ -201,7 +201,7 @@ class Lorem extends Base
 
             // until $maxNbChars is reached
             while ($size < $maxNbChars) {
-                $word = ($size ? ' ' : '') . static::$type();
+                $word = ($size ? ' ' : '') . $this->$type();
                 $text[] = $word;
 
                 $size += strlen($word);
@@ -221,8 +221,8 @@ class Lorem extends Base
         return implode('', $text);
     }
 
-    protected static function randomizeNbElements($nbElements)
+    protected function randomizeNbElements($nbElements)
     {
-        return (int) ($nbElements * self::numberBetween(60, 140) / 100) + 1;
+        return (int) ($nbElements * $this->numberBetween(60, 140) / 100) + 1;
     }
 }

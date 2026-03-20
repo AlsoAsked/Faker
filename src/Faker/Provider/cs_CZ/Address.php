@@ -119,7 +119,7 @@ class Address extends \Faker\Provider\Address
      */
     public function city()
     {
-        return static::randomElement(static::$city);
+        return $this->randomElement(static::$city);
     }
 
     /**
@@ -129,9 +129,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function region()
+    public function region()
     {
-        return static::randomElement(static::$regions);
+        return $this->randomElement(static::$regions);
     }
 
     /**
@@ -144,6 +144,6 @@ class Address extends \Faker\Provider\Address
      */
     public function streetName()
     {
-        return static::randomElement(static::$street);
+        return $this->randomElement(static::$street);
     }
 }

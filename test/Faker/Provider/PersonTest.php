@@ -30,12 +30,12 @@ final class PersonTest extends TestCase
 
     public function testFirstNameMale(): void
     {
-        self::assertContains(Person::firstNameMale(), ['John']);
+        self::assertContains($this->faker->firstNameMale(), ['John']);
     }
 
     public function testFirstNameFemale(): void
     {
-        self::assertContains(Person::firstNameFemale(), ['Jane']);
+        self::assertContains($this->faker->firstNameFemale(), ['Jane']);
     }
 
     /**
@@ -58,12 +58,12 @@ final class PersonTest extends TestCase
 
     public function testTitleMale(): void
     {
-        self::assertContains(Person::titleMale(), ['Mr.', 'Dr.', 'Prof.']);
+        self::assertContains($this->faker->titleMale(), ['Mr.', 'Dr.', 'Prof.']);
     }
 
     public function testTitleFemale(): void
     {
-        self::assertContains(Person::titleFemale(), ['Mrs.', 'Ms.', 'Miss', 'Dr.', 'Prof.']);
+        self::assertContains($this->faker->titleFemale(), ['Mrs.', 'Ms.', 'Miss', 'Dr.', 'Prof.']);
     }
 
     public function testLastNameReturnsDoe(): void

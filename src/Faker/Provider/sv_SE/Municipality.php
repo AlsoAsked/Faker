@@ -22,6 +22,6 @@ class Municipality extends Base
      */
     public function municipality()
     {
-        return static::randomElement(static::$municipalities);
+        return $this->randomElement(static::$municipalities);
     }
 }

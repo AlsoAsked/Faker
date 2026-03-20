@@ -4,12 +4,12 @@ namespace Faker\Provider\tr_TR;
 
 class DateTime extends \Faker\Provider\DateTime
 {
-    public static function amPm($max = 'now')
+    public function amPm($max = 'now')
     {
-        return static::dateTime($max)->format('a') === 'am' ? 'öö' : 'ös';
+        return $this->dateTime($max)->format('a') === 'am' ? 'öö' : 'ös';
     }
 
-    public static function dayOfWeek($max = 'now')
+    public function dayOfWeek($max = 'now')
     {
         $map = [
             'Sunday' => 'Pazar',
@@ -20,12 +20,12 @@ class DateTime extends \Faker\Provider\DateTime
             'Friday' => 'Cuma',
             'Saturday' => 'Cumartesi',
         ];
-        $week = static::dateTime($max)->format('l');
+        $week = $this->dateTime($max)->format('l');
 
         return $map[$week] ?? $week;
     }
 
-    public static function monthName($max = 'now')
+    public function monthName($max = 'now')
     {
         $map = [
             'January' => 'Ocak',
@@ -41,7 +41,7 @@ class DateTime extends \Faker\Provider\DateTime
             'November' => 'Kasım',
             'December' => 'Aralık',
         ];
-        $month = static::dateTime($max)->format('F');
+        $month = $this->dateTime($max)->format('F');
 
         return $map[$month] ?? $month;
     }

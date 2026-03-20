@@ -21,7 +21,7 @@ class Company extends Base
      */
     public function company()
     {
-        $format = static::randomElement(static::$formats);
+        $format = $this->randomElement(static::$formats);
 
         return $this->generator->parse($format);
     }
@@ -31,9 +31,9 @@ class Company extends Base
      *
      * @return string
      */
-    public static function companySuffix()
+    public function companySuffix()
     {
-        return static::randomElement(static::$companySuffix);
+        return $this->randomElement(static::$companySuffix);
     }
 
     /**
@@ -43,7 +43,7 @@ class Company extends Base
      */
     public function jobTitle()
     {
-        $format = static::randomElement(static::$jobTitleFormat);
+        $format = $this->randomElement(static::$jobTitleFormat);
 
         return $this->generator->parse($format);
     }

@@ -34,10 +34,11 @@ final class NumberTest extends TestCase
         }
     }
 
-    public function testRandomNumberThrowsExceptionWhenCalledWithATooHighNumberOfDigits(): void
+    public function testRandomNumberSupportsLargeNumberOfDigits(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->faker->randomNumber(10);
+        $result = $this->faker->randomNumber(10);
+        self::assertIsInt($result);
+        self::assertLessThanOrEqual(10 ** 10 - 1, $result);
     }
 
     public function testRandomNumberHasValidNullableAutogenerate(): void

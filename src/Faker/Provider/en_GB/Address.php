@@ -143,32 +143,32 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'East'
      */
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
     /**
      * @example 'Flat 350'
      */
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return static::bothify(static::randomElement(static::$secondaryAddressFormats));
+        return $this->bothify($this->randomElement(static::$secondaryAddressFormats));
     }
 
     /**
      * @example 'Hampshire'
      */
-    public static function county()
+    public function county()
     {
-        return static::randomElement(static::$county);
+        return $this->randomElement(static::$county);
     }
 
     /**
      * @example 'N6 5AA'
      */
-    public static function postcode()
+    public function postcode()
     {
-        return static::randomElement(static::$postcode);
+        return $this->randomElement(static::$postcode);
     }
 }

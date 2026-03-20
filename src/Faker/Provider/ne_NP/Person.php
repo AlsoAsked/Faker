@@ -106,16 +106,16 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 'Bahadur'
      */
-    public static function middleNameMale()
+    public function middleNameMale()
     {
-        return static::randomElement(static::$middleNameMale);
+        return $this->randomElement(static::$middleNameMale);
     }
 
     /**
      * @example 'Devi'
      */
-    public static function middleNameFemale()
+    public function middleNameFemale()
     {
-        return static::randomElement(static::$middleNameFemale);
+        return $this->randomElement(static::$middleNameFemale);
     }
 }

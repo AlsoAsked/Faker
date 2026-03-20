@@ -194,16 +194,16 @@ class Address extends \Faker\Provider\Address
 
     public function city()
     {
-        return static::randomElement(static::$city);
+        return $this->randomElement(static::$city);
     }
 
     public function streetName()
     {
-        return static::randomElement(static::$street);
+        return $this->randomElement(static::$street);
     }
 
     public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 }

@@ -120,7 +120,7 @@ class Person extends \Faker\Provider\Person
         $genders = [Person::GENDER_MALE, Person::GENDER_FEMALE];
 
         if (empty($gender)) {
-            $gender = static::randomElement($genders);
+            $gender = $this->randomElement($genders);
         } elseif (!in_array($gender, $genders, false)) {
             throw new \InvalidArgumentException("Gender must be '{Person::GENDER_MALE}' or '{Person::GENDER_FEMALE}'");
         }
@@ -128,7 +128,7 @@ class Person extends \Faker\Provider\Person
         $date = $this->getDateOfBirth($dateOfBirth);
 
         if (null === $county) {
-            $countyCode = static::randomElement(array_values(static::$cnpCountyCodes));
+            $countyCode = $this->randomElement(array_values(static::$cnpCountyCodes));
         } elseif (!array_key_exists($county, static::$cnpCountyCodes)) {
             throw new \InvalidArgumentException("Invalid county code '{$county}' received");
         } else {
@@ -138,7 +138,7 @@ class Person extends \Faker\Provider\Person
         $cnp = (string) $this->getGenderDigit($date, $gender, $isResident)
             . $date->format('ymd')
             . $countyCode
-            . static::numerify('##%')
+            . $this->numerify('##%')
         ;
 
         $checksum = $this->getChecksumDigit($cnp);
@@ -154,11 +154,11 @@ class Person extends \Faker\Provider\Person
     protected function getDateOfBirth($dateOfBirth)
     {
         if (empty($dateOfBirth)) {
-            $dateOfBirthParts = [self::numberBetween(1800, 2099)];
+            $dateOfBirthParts = [$this->numberBetween(1800, 2099)];
         } else {
             $dateOfBirthParts = explode('-', $dateOfBirth);
         }
-        $baseDate = \Faker\Provider\DateTime::dateTimeBetween("first day of January {$dateOfBirthParts[0]}", "last day of December {$dateOfBirthParts[0]}");
+        $baseDate = $this->generator->dateTimeBetween("first day of January {$dateOfBirthParts[0]}", "last day of December {$dateOfBirthParts[0]}");
 
         switch (count($dateOfBirthParts)) {
             case 1:
@@ -199,7 +199,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return int
      */
-    protected static function getGenderDigit(\DateTime $dateOfBirth, $gender, $isResident)
+    protected function getGenderDigit(\DateTime $dateOfBirth, $gender, $isResident)
     {
         if (!$isResident) {
             return 9;

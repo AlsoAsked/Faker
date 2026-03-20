@@ -48,7 +48,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
 
     public function phoneNumber()
     {
-        $areaCode = static::randomElement(static::$areaCodes);
+        $areaCode = $this->randomElement(static::$areaCodes);
         $areaCodeLength = strlen($areaCode);
         $digits = 7;
 
@@ -56,6 +56,6 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
             $digits = 8;
         }
 
-        return static::numerify(str_replace('[a]', $areaCode, static::randomElement(static::$formats[$digits])));
+        return $this->numerify(str_replace('[a]', $areaCode, $this->randomElement(static::$formats[$digits])));
     }
 }

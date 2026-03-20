@@ -43,41 +43,41 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'استان'
      */
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
     /**
      * @example 'زنجان'
      */
-    public static function cityName()
+    public function cityName()
     {
-        return static::randomElement(static::$cityName);
+        return $this->randomElement(static::$cityName);
     }
 
     /**
      * @example 'خیابان'
      */
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
     /**
      * @example 'ساختمان'
      */
-    public static function buildingNamePrefix()
+    public function buildingNamePrefix()
     {
-        return static::randomElement(static::$buildingNamePrefix);
+        return $this->randomElement(static::$buildingNamePrefix);
     }
 
     /**
      * @example 'پلاک'
      */
-    public static function buildingNumberPrefix()
+    public function buildingNumberPrefix()
     {
-        return static::randomElement(static::$buildingNumberPrefix);
+        return $this->randomElement(static::$buildingNumberPrefix);
     }
 
     /**
@@ -85,7 +85,7 @@ class Address extends \Faker\Provider\Address
      */
     public function building()
     {
-        $format = static::randomElement(static::$buildingFormat);
+        $format = $this->randomElement(static::$buildingFormat);
 
         return $this->generator->parse($format);
     }
@@ -93,8 +93,8 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'کد پستی'
      */
-    public static function postcodePrefix()
+    public function postcodePrefix()
     {
-        return static::randomElement(static::$postcodePrefix);
+        return $this->randomElement(static::$postcodePrefix);
     }
 }

@@ -114,23 +114,23 @@ class Person extends \Faker\Provider\Person
 
     public function title($gender = null)
     {
-        return static::titleMale();
+        return $this->titleMale();
     }
 
     /**
      * replaced by specific unisex slovakian title
      */
-    public static function titleMale()
+    public function titleMale()
     {
-        return static::randomElement(static::$title);
+        return $this->randomElement(static::$title);
     }
 
     /**
      * replaced by specific unisex slovakian title
      */
-    public static function titleFemale()
+    public function titleFemale()
     {
-        return static::titleMale();
+        return $this->titleMale();
     }
 
     /**
@@ -141,31 +141,31 @@ class Person extends \Faker\Provider\Person
     public function lastName($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            return static::lastNameMale();
+            return $this->lastNameMale();
         }
 
         if ($gender === static::GENDER_FEMALE) {
-            return static::lastNameFemale();
+            return $this->lastNameFemale();
         }
 
-        return $this->generator->parse(static::randomElement(static::$lastNameFormat));
+        return $this->generator->parse($this->randomElement(static::$lastNameFormat));
     }
 
-    public static function lastNameMale()
+    public function lastNameMale()
     {
-        return static::randomElement(static::$lastNameMale);
+        return $this->randomElement(static::$lastNameMale);
     }
 
-    public static function lastNameFemale()
+    public function lastNameFemale()
     {
-        return static::randomElement(static::$lastNameFemale);
+        return $this->randomElement(static::$lastNameFemale);
     }
 
     /**
      * @example 'PhD'
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 }

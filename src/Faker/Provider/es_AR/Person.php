@@ -83,8 +83,8 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 'Hijo'
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 }

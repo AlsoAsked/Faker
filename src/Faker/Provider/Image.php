@@ -43,7 +43,7 @@ class Image extends Base
      *
      * @return string
      */
-    public static function imageUrl(
+    public function imageUrl(
         $width = 640,
         $height = 480,
         $category = null,
@@ -60,7 +60,7 @@ class Image extends Base
         );
 
         // Validate image format
-        $imageFormats = static::getFormats();
+        $imageFormats = $this->getFormats();
 
         if (!in_array(strtolower($format), $imageFormats, true)) {
             throw new \InvalidArgumentException(sprintf(
@@ -83,11 +83,11 @@ class Image extends Base
         }
 
         if ($randomize === true) {
-            $imageParts[] = Lorem::word();
+            $imageParts[] = $this->generator->word();
         }
 
-        $backgroundColor = $gray === true ? 'CCCCCC' : str_replace('#', '', Color::safeHexColor());
-        $textColor = str_replace('#', '', Color::safeHexColor());
+        $backgroundColor = $gray === true ? 'CCCCCC' : str_replace('#', '', $this->generator->safeHexColor());
+        $textColor = str_replace('#', '', $this->generator->safeHexColor());
 
         return sprintf(
             '%s/%s/%s/%s.%s%s',
@@ -109,7 +109,7 @@ class Image extends Base
      *
      * @return bool|string
      */
-    public static function image(
+    public function image(
         $dir = null,
         $width = 640,
         $height = 480,
@@ -140,7 +140,7 @@ class Image extends Base
         $filename = sprintf('%s.%s', $name, $format);
         $filepath = $dir . DIRECTORY_SEPARATOR . $filename;
 
-        $url = static::imageUrl($width, $height, $category, $randomize, $word, $gray, $format);
+        $url = $this->imageUrl($width, $height, $category, $randomize, $word, $gray, $format);
 
         // save file
         if (function_exists('curl_exec')) {
@@ -182,7 +182,7 @@ class Image extends Base
             __CLASS__,
         );
 
-        return array_keys(static::getFormatConstants());
+        return array_keys(self::getFormatConstants());
     }
 
     public static function getFormatConstants(): array

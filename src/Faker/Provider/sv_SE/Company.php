@@ -21,6 +21,6 @@ class Company extends \Faker\Provider\Company
 
     public function jobTitle()
     {
-        return static::randomElement(static::$jobTitles);
+        return $this->randomElement(static::$jobTitles);
     }
 }

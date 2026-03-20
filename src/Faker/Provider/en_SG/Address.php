@@ -95,27 +95,27 @@ class Address extends \Faker\Provider\Address
 
     public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
     public function streetNumber()
     {
-        return static::numerify(static::randomElement(static::$streetNumber));
+        return $this->numerify($this->randomElement(static::$streetNumber));
     }
 
     public function blockNumber()
     {
-        return static::numerify(static::randomElement(static::$blockNumber));
+        return $this->numerify($this->randomElement(static::$blockNumber));
     }
 
     public function floorNumber()
     {
-        return static::randomElement(static::$floorNumber);
+        return $this->randomElement(static::$floorNumber);
     }
 
     public function apartmentNumber()
     {
-        return static::randomElement(static::$apartmentNumber);
+        return $this->randomElement(static::$apartmentNumber);
     }
 
     public function townName()

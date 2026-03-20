@@ -46,7 +46,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$catchPhraseWords as &$word) {
-            $result[] = static::randomElement($word);
+            $result[] = $this->randomElement($word);
         }
 
         return implode(' ', $result);
@@ -60,7 +60,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$bsWords as &$word) {
-            $result[] = static::randomElement($word);
+            $result[] = $this->randomElement($word);
         }
 
         return implode(' ', $result);
@@ -79,10 +79,10 @@ class Company extends \Faker\Provider\Company
      *
      * @see http://www2.sunat.gob.pe/pdt/pdtModulos/independientes/p695/TipoDoc.htm
      */
-    public static function ruc(bool $isNaturalPerson = false): string
+    public function ruc(bool $isNaturalPerson = false): string
     {
         $prefix = $isNaturalPerson ? '10' : '20';
 
-        return $prefix . static::numerify('#########');
+        return $prefix . $this->numerify('#########');
     }
 }

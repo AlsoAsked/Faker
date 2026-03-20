@@ -234,9 +234,9 @@ class Miscellaneous extends Base
      *
      * @example true
      */
-    public static function boolean($chanceOfGettingTrue = 50)
+    public function boolean($chanceOfGettingTrue = 50)
     {
-        return self::numberBetween(1, 100) <= $chanceOfGettingTrue;
+        return $this->numberBetween(1, 100) <= $chanceOfGettingTrue;
     }
 
     /**
@@ -244,9 +244,9 @@ class Miscellaneous extends Base
      *
      * @return string
      */
-    public static function md5()
+    public function md5()
     {
-        return md5(self::numberBetween());
+        return md5($this->numberBetween());
     }
 
     /**
@@ -254,9 +254,9 @@ class Miscellaneous extends Base
      *
      * @return string
      */
-    public static function sha1()
+    public function sha1()
     {
-        return sha1(self::numberBetween());
+        return sha1($this->numberBetween());
     }
 
     /**
@@ -264,9 +264,9 @@ class Miscellaneous extends Base
      *
      * @return string
      */
-    public static function sha256()
+    public function sha256()
     {
-        return hash('sha256', self::numberBetween());
+        return hash('sha256', $this->numberBetween());
     }
 
     /**
@@ -274,9 +274,9 @@ class Miscellaneous extends Base
      *
      * @return string
      */
-    public static function locale()
+    public function locale()
     {
-        return static::randomElement(static::$localeData);
+        return $this->randomElement(static::$localeData);
     }
 
     /**
@@ -286,9 +286,9 @@ class Miscellaneous extends Base
      *
      * @return string
      */
-    public static function countryCode()
+    public function countryCode()
     {
-        return static::randomElement(static::$countryCode);
+        return $this->randomElement(static::$countryCode);
     }
 
     /**
@@ -298,9 +298,9 @@ class Miscellaneous extends Base
      *
      * @return string
      */
-    public static function countryISOAlpha3()
+    public function countryISOAlpha3()
     {
-        return static::randomElement(static::$countryISOAlpha3);
+        return $this->randomElement(static::$countryISOAlpha3);
     }
 
     /**
@@ -308,9 +308,9 @@ class Miscellaneous extends Base
      *
      * @return string
      */
-    public static function languageCode()
+    public function languageCode()
     {
-        return static::randomElement(static::$languageCode);
+        return $this->randomElement(static::$languageCode);
     }
 
     /**
@@ -320,9 +320,9 @@ class Miscellaneous extends Base
      *
      * @return string
      */
-    public static function currencyCode()
+    public function currencyCode()
     {
-        return static::randomElement(static::$currencyCode);
+        return $this->randomElement(static::$currencyCode);
     }
 
     /**
@@ -332,8 +332,8 @@ class Miscellaneous extends Base
      *
      * @return string
      */
-    public static function emoji()
+    public function emoji()
     {
-        return static::randomElement(static::$emoji);
+        return $this->randomElement(static::$emoji);
     }
 }

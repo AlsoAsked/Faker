@@ -5,6 +5,7 @@ namespace Faker\Test\Provider;
 use Faker\Provider\Company;
 use Faker\Provider\Internet;
 use Faker\Provider\Lorem;
+use Faker\Provider\Miscellaneous;
 use Faker\Provider\Person;
 use Faker\Test\TestCase;
 
@@ -133,6 +134,8 @@ final class InternetTest extends TestCase
         yield new Lorem($this->faker);
 
         yield new Person($this->faker);
+
+        yield new Miscellaneous($this->faker);
 
         yield new Internet($this->faker);
 

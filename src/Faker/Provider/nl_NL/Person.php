@@ -264,16 +264,16 @@ class Person extends \Faker\Provider\Person
      */
     public function lastName()
     {
-        $determinator = self::numberBetween(0, 25);
+        $determinator = $this->numberBetween(0, 25);
 
         if ($determinator === 0) {
-            $lastName = static::randomElement(static::$longLastNames);
+            $lastName = $this->randomElement(static::$longLastNames);
         } elseif ($determinator <= 10) {
-            $lastName = static::randomElement(static::$commonDutchLastNames);
+            $lastName = $this->randomElement(static::$commonDutchLastNames);
         } elseif ($determinator <= 15) {
-            $lastName = static::randomElement(static::$commonForeignLastNames);
+            $lastName = $this->randomElement(static::$commonForeignLastNames);
         } else {
-            $lastName = static::randomElement(static::$dutchLastNames);
+            $lastName = $this->randomElement(static::$dutchLastNames);
         }
 
         return $lastName;
@@ -281,39 +281,39 @@ class Person extends \Faker\Provider\Person
 
     public function title($gender = null)
     {
-        return static::randomElement(static::$title);
+        return $this->randomElement(static::$title);
     }
 
     /**
      * replaced by specific unisex dutch title
      */
-    public static function titleMale()
+    public function titleMale()
     {
-        return static::randomElement(static::$title);
+        return $this->randomElement(static::$title);
     }
 
     /**
      * replaced by specific unisex dutch title
      */
-    public static function titleFemale()
+    public function titleFemale()
     {
-        return static::randomElement(static::$title);
+        return $this->randomElement(static::$title);
     }
 
     /**
      * @example 'BA'
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 
     /**
      * @example 'van der'
      */
-    public static function prefix()
+    public function prefix()
     {
-        return static::randomElement(static::$prefix);
+        return $this->randomElement(static::$prefix);
     }
 
     /**
@@ -327,9 +327,9 @@ class Person extends \Faker\Provider\Person
         $nr[] = 0;
 
         while (count($nr) < 8) {
-            $nr[] = static::randomDigit();
+            $nr[] = $this->randomDigit();
         }
-        $nr[] = self::numberBetween(0, 6);
+        $nr[] = $this->numberBetween(0, 6);
 
         if ($nr[7] == 0 && $nr[8] == 0) {
             $nr[7] = 0;

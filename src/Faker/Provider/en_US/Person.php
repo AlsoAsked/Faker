@@ -114,19 +114,19 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 'PhD'
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 
     /**
      * @example '123-45-6789'
      */
-    public static function ssn()
+    public function ssn()
     {
-        $area = Miscellaneous::boolean() ? self::numberBetween(1, 665) : self::numberBetween(667, 899);
-        $group = self::numberBetween(1, 99);
-        $serial = self::numberBetween(1, 9999);
+        $area = $this->generator->boolean() ? $this->numberBetween(1, 665) : $this->numberBetween(667, 899);
+        $group = $this->numberBetween(1, 99);
+        $serial = $this->numberBetween(1, 9999);
 
         return sprintf('%03d-%02d-%04d', $area, $group, $serial);
     }

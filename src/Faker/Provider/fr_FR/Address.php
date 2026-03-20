@@ -84,17 +84,17 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'Appt. 350'
      */
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return static::numerify(static::randomElement(static::$secondaryAddressFormats));
+        return $this->numerify($this->randomElement(static::$secondaryAddressFormats));
     }
 
     /**
      * @example 'rue'
      */
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
     /**
@@ -104,9 +104,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function region()
+    public function region()
     {
-        return static::randomElement(static::$regions);
+        return $this->randomElement(static::$regions);
     }
 
     /**
@@ -116,9 +116,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return array
      */
-    public static function department()
+    public function department()
     {
-        return static::randomElement(static::$departments);
+        return $this->randomElement(static::$departments);
     }
 
     /**
@@ -128,9 +128,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function departmentName()
+    public function departmentName()
     {
-        $randomDepartmentName = array_values(static::department());
+        $randomDepartmentName = array_values($this->department());
 
         return $randomDepartmentName[0];
     }
@@ -142,9 +142,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function departmentNumber()
+    public function departmentNumber()
     {
-        $randomDepartmentNumber = array_keys(static::department());
+        $randomDepartmentNumber = array_keys($this->department());
 
         return $randomDepartmentNumber[0];
     }

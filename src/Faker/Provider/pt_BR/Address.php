@@ -99,56 +99,56 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'Avenida'
      */
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
     /**
      * @example 'São'
      */
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
     /**
      * @example '6º Andar'
      */
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return static::numerify(static::randomElement(static::$secondaryAddressFormats));
+        return $this->numerify($this->randomElement(static::$secondaryAddressFormats));
     }
 
     /**
      * @example 'Brasília'
      */
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 
     /**
      * @example 'DF'
      */
-    public static function stateAbbr()
+    public function stateAbbr()
     {
-        return static::randomElement(static::$stateAbbr);
+        return $this->randomElement(static::$stateAbbr);
     }
 
     /**
      * @example 'Nordeste'
      */
-    public static function region()
+    public function region()
     {
-        return static::randomElement(static::$region);
+        return $this->randomElement(static::$region);
     }
 
     /**
      * @example 'NE'
      */
-    public static function regionAbbr()
+    public function regionAbbr()
     {
-        return static::randomElement(static::$regionAbbr);
+        return $this->randomElement(static::$regionAbbr);
     }
 }

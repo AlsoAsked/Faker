@@ -100,7 +100,7 @@ class Person extends \Faker\Provider\Person
         $checksumCharacters = '0123456789ABCDEFHJKLMNPRSTUVWXY';
 
         if (!$birthdate) {
-            $birthdate = \Faker\Provider\DateTime::dateTimeThisCentury();
+            $birthdate = $this->generator->dateTimeThisCentury();
         }
         $datePart = $birthdate->format('dmy');
 
@@ -124,25 +124,25 @@ class Person extends \Faker\Provider\Person
                 throw new \InvalidArgumentException('Year must be between 1800 and 2099 inclusive.');
         }
 
-        $randomDigits = self::numberBetween(0, 89);
+        $randomDigits = $this->numberBetween(0, 89);
 
         if ($gender && $gender == static::GENDER_MALE) {
             if ($randomDigits === 0) {
-                $randomDigits .= static::randomElement([3, 5, 7, 9]);
+                $randomDigits .= $this->randomElement([3, 5, 7, 9]);
             } else {
-                $randomDigits .= static::randomElement([1, 3, 5, 7, 9]);
+                $randomDigits .= $this->randomElement([1, 3, 5, 7, 9]);
             }
         } elseif ($gender && $gender == static::GENDER_FEMALE) {
             if ($randomDigits === 0) {
-                $randomDigits .= static::randomElement([2, 4, 6, 8]);
+                $randomDigits .= $this->randomElement([2, 4, 6, 8]);
             } else {
-                $randomDigits .= static::randomElement([0, 2, 4, 6, 8]);
+                $randomDigits .= $this->randomElement([0, 2, 4, 6, 8]);
             }
         } else {
             if ($randomDigits === 0) {
-                $randomDigits .= self::numberBetween(2, 9);
+                $randomDigits .= $this->numberBetween(2, 9);
             } else {
-                $randomDigits .= (string) static::numerify('#');
+                $randomDigits .= (string) $this->numerify('#');
             }
         }
         $randomDigits = str_pad($randomDigits, 3, '0', STR_PAD_LEFT);

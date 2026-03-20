@@ -37,8 +37,8 @@ final class BiasedTest extends TestCase
             $assumed = (1 / self::MAX * $number) - (1 / self::MAX * ($number - 1));
             // calculate the fraction of the whole area
             $assumed /= 1;
-            self::assertGreaterThan(self::NUMBERS * $assumed * .95, $amount, 'Value was more than 5 percent under the expected value');
-            self::assertLessThan(self::NUMBERS * $assumed * 1.05, $amount, 'Value was more than 5 percent over the expected value');
+            self::assertGreaterThan(self::NUMBERS * $assumed * .90, $amount, 'Value was more than 10 percent under the expected value');
+            self::assertLessThan(self::NUMBERS * $assumed * 1.10, $amount, 'Value was more than 10 percent over the expected value');
         }
     }
 

@@ -13,7 +13,7 @@ class Barcode extends Base
 {
     private function ean($length = 13)
     {
-        $code = static::numerify(str_repeat('#', $length - 1));
+        $code = $this->numerify(str_repeat('#', $length - 1));
 
         return $code . Ean::checksum($code);
     }
@@ -27,7 +27,7 @@ class Barcode extends Base
      *
      * @return int
      */
-    protected static function eanChecksum($input)
+    protected function eanChecksum($input)
     {
         return Ean::checksum($input);
     }
@@ -44,7 +44,7 @@ class Barcode extends Base
      *
      * @return string
      */
-    protected static function isbnChecksum($input)
+    protected function isbnChecksum($input)
     {
         return Isbn::checksum($input);
     }
@@ -84,7 +84,7 @@ class Barcode extends Base
      */
     public function isbn10()
     {
-        $code = static::numerify(str_repeat('#', 9));
+        $code = $this->numerify(str_repeat('#', 9));
 
         return $code . Isbn::checksum($code);
     }
@@ -100,7 +100,7 @@ class Barcode extends Base
      */
     public function isbn13()
     {
-        $code = '97' . self::numberBetween(8, 9) . static::numerify(str_repeat('#', 9));
+        $code = '97' . $this->numberBetween(8, 9) . $this->numerify(str_repeat('#', 9));
 
         return $code . Ean::checksum($code);
     }

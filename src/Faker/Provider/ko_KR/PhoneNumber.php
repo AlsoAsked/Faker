@@ -26,15 +26,15 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
 
     public function localAreaPhoneNumber()
     {
-        $format = self::randomElement(array_slice(static::$formats, 0, 6));
+        $format = $this->randomElement(array_slice(static::$formats, 0, 6));
 
-        return self::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 
     public function cellPhoneNumber()
     {
-        $format = self::randomElement(array_slice(static::$formats, 6, 1));
+        $format = $this->randomElement(array_slice(static::$formats, 6, 1));
 
-        return self::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 }

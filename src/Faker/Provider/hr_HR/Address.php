@@ -56,13 +56,13 @@ class Address extends \Faker\Provider\Address
         'Tajland', 'Turska', 'Trinidad i Tobago', 'Ukrajina', 'Sjedinjene Američke Države', 'Urugvaj', 'Uzbekistan',
     ];
 
-    public static function street()
+    public function street()
     {
-        return static::randomElement(static::$streets);
+        return $this->randomElement(static::$streets);
     }
 
     public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 }

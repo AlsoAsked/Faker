@@ -94,9 +94,9 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 'PhD'
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 
     /**
@@ -106,8 +106,8 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function taxId()
+    public function taxId()
     {
-        return strtoupper(static::bothify('??????##?##?###?'));
+        return strtoupper($this->bothify('??????##?##?###?'));
     }
 }

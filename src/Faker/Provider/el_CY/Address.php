@@ -48,8 +48,8 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'Όδος'
      */
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 }

@@ -70,27 +70,27 @@ class Company extends \Faker\Provider\Company
      */
     public function company()
     {
-        $determinator = self::numberBetween(0, 2);
+        $determinator = $this->numberBetween(0, 2);
 
         switch ($determinator) {
             case 0:
-                $companyName = static::randomElement(static::$product) . ' ' . static::randomElement(static::$type);
+                $companyName = $this->randomElement(static::$product) . ' ' . $this->randomElement(static::$type);
 
                 break;
 
             case 1:
-                $companyName = static::randomElement(static::$product) . strtolower(static::randomElement(static::$type));
+                $companyName = $this->randomElement(static::$product) . strtolower($this->randomElement(static::$type));
 
                 break;
 
             case 2:
-                $companyName = static::randomElement(static::$store) . ' ' . $this->generator->lastName();
+                $companyName = $this->randomElement(static::$store) . ' ' . $this->generator->lastName();
 
                 break;
         }
 
-        if (Miscellaneous::boolean()) {
-            return $companyName . ' ' . static::randomElement(static::$companySuffix);
+        if ($this->generator->boolean()) {
+            return $companyName . ' ' . $this->randomElement(static::$companySuffix);
         }
 
         return $companyName;
@@ -105,9 +105,9 @@ class Company extends \Faker\Provider\Company
      *
      * @return string VAT Number
      */
-    public static function vat()
+    public function vat()
     {
-        return sprintf('%s%d%s%d', 'NL', self::randomNumber(9, true), 'B', self::randomNumber(2, true));
+        return sprintf('%s%d%s%d', 'NL', $this->randomNumber(9, true), 'B', $this->randomNumber(2, true));
     }
 
     /**
@@ -115,8 +115,8 @@ class Company extends \Faker\Provider\Company
      *
      * @return string
      */
-    public static function btw()
+    public function btw()
     {
-        return self::vat();
+        return $this->vat();
     }
 }

@@ -54,52 +54,52 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
 
     public function tollFreeInternationalNumber()
     {
-        return static::numerify(static::randomElement(static::$tollFreeInternationalNumber));
+        return $this->numerify($this->randomElement(static::$tollFreeInternationalNumber));
     }
 
     public function tollFreeLineNumber()
     {
-        return static::numerify(static::randomElement(static::$tollFreeLineNumber));
+        return $this->numerify($this->randomElement(static::$tollFreeLineNumber));
     }
 
     public function premiumPhoneNumber()
     {
-        return static::numerify(static::randomElement(static::$premiumPhoneNumber));
+        return $this->numerify($this->randomElement(static::$premiumPhoneNumber));
     }
 
     public function mobileNumber()
     {
-        $format = static::randomElement(static::$mobileNumberFormats);
+        $format = $this->randomElement(static::$mobileNumberFormats);
 
-        return static::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 
     public function fixedLineNumber()
     {
-        $format = static::randomElement(static::$fixedLineNumberFormats);
+        $format = $this->randomElement(static::$fixedLineNumberFormats);
 
-        return static::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 
     public function voipNumber()
     {
-        $format = static::randomElement(static::$voipNumber);
+        $format = $this->randomElement(static::$voipNumber);
 
-        return static::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 
     public function internationalCodePrefix()
     {
-        return static::randomElement(static::$internationalCodePrefix);
+        return $this->randomElement(static::$internationalCodePrefix);
     }
 
     public function zeroToEight()
     {
-        return static::randomElement(static::$zeroToEight);
+        return $this->randomElement(static::$zeroToEight);
     }
 
     public function oneToEight()
     {
-        return static::randomElement(static::$oneToEight);
+        return $this->randomElement(static::$oneToEight);
     }
 }

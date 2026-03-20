@@ -81,9 +81,9 @@ class Payment extends \Faker\Provider\Payment
     /**
      * @example 'Euro Bank SA'
      */
-    public static function bank()
+    public function bank()
     {
-        return static::randomElement(static::$banks);
+        return $this->randomElement(static::$banks);
     }
 
     /**
@@ -97,12 +97,12 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function bankAccountNumber($prefix = '', $countryCode = 'PL', $length = null)
+    public function bankAccountNumber($prefix = '', $countryCode = 'PL', $length = null)
     {
-        return static::iban($countryCode, $prefix, $length);
+        return $this->iban($countryCode, $prefix, $length);
     }
 
-    protected static function addBankCodeChecksum($iban, $countryCode = 'PL')
+    protected function addBankCodeChecksum($iban, $countryCode = 'PL')
     {
         if ($countryCode != 'PL' || strlen($iban) <= 8) {
             return $iban;

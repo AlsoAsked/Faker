@@ -545,9 +545,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function firstNameMaleMalay()
+    public function firstNameMaleMalay()
     {
-        return static::randomElement(static::$firstNameMaleMalay);
+        return $this->randomElement(static::$firstNameMaleMalay);
     }
 
     /**
@@ -557,9 +557,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function firstNameFemaleMalay()
+    public function firstNameFemaleMalay()
     {
-        return static::randomElement(static::$firstNameFemaleMalay);
+        return $this->randomElement(static::$firstNameFemaleMalay);
     }
 
     /**
@@ -571,7 +571,7 @@ class Person extends \Faker\Provider\Person
      */
     public function lastNameMalay()
     {
-        return static::randomElement(static::$lastNameMalay);
+        return $this->randomElement(static::$lastNameMalay);
     }
 
     /**
@@ -581,9 +581,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function muhammadName()
+    public function muhammadName()
     {
-        return static::randomElement(static::$muhammadName);
+        return $this->randomElement(static::$muhammadName);
     }
 
     /**
@@ -593,9 +593,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function nurName()
+    public function nurName()
     {
-        return static::randomElement(static::$nurName);
+        return $this->randomElement(static::$nurName);
     }
 
     /**
@@ -605,9 +605,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function haji()
+    public function haji()
     {
-        return static::randomElement(static::$haji);
+        return $this->randomElement(static::$haji);
     }
 
     /**
@@ -617,9 +617,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function hajjah()
+    public function hajjah()
     {
-        return static::randomElement(static::$hajjah);
+        return $this->randomElement(static::$hajjah);
     }
 
     /**
@@ -629,9 +629,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function titleMaleMalay()
+    public function titleMaleMalay()
     {
-        return static::randomElement(static::$titleMaleMalay);
+        return $this->randomElement(static::$titleMaleMalay);
     }
 
     /**
@@ -641,9 +641,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function lastNameChinese()
+    public function lastNameChinese()
     {
-        return static::randomElement(static::$lastNameChinese);
+        return $this->randomElement(static::$lastNameChinese);
     }
 
     /**
@@ -653,9 +653,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function firstNameMaleChinese()
+    public function firstNameMaleChinese()
     {
-        return static::randomElement(static::$firstNameChinese) . ' ' . static::randomElement(static::$firstNameMaleChinese);
+        return $this->randomElement(static::$firstNameChinese) . ' ' . $this->randomElement(static::$firstNameMaleChinese);
     }
 
     /**
@@ -665,9 +665,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function firstNameFemaleChinese()
+    public function firstNameFemaleChinese()
     {
-        return static::randomElement(static::$firstNameChinese) . ' ' . static::randomElement(static::$firstNameFemaleChinese);
+        return $this->randomElement(static::$firstNameChinese) . ' ' . $this->randomElement(static::$firstNameFemaleChinese);
     }
 
     /**
@@ -677,9 +677,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function firstNameMaleChristian()
+    public function firstNameMaleChristian()
     {
-        return static::randomElement(static::$firstNameMaleChristian);
+        return $this->randomElement(static::$firstNameMaleChristian);
     }
 
     /**
@@ -689,9 +689,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function firstNameFemaleChristian()
+    public function firstNameFemaleChristian()
     {
-        return static::randomElement(static::$firstNameFemaleChristian);
+        return $this->randomElement(static::$firstNameFemaleChristian);
     }
 
     /**
@@ -701,9 +701,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function initialIndian()
+    public function initialIndian()
     {
-        return static::randomElement(static::$initialIndian);
+        return $this->randomElement(static::$initialIndian);
     }
 
     /**
@@ -713,9 +713,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function firstNameMaleIndian()
+    public function firstNameMaleIndian()
     {
-        return static::randomElement(static::$firstNameMaleIndian);
+        return $this->randomElement(static::$firstNameMaleIndian);
     }
 
     /**
@@ -725,9 +725,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function firstNameFemaleIndian()
+    public function firstNameFemaleIndian()
     {
-        return static::randomElement(static::$firstNameFemaleIndian);
+        return $this->randomElement(static::$firstNameFemaleIndian);
     }
 
     /**
@@ -737,9 +737,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function lastNameIndian()
+    public function lastNameIndian()
     {
-        return static::randomElement(static::$lastNameIndian);
+        return $this->randomElement(static::$lastNameIndian);
     }
 
     /**
@@ -757,7 +757,7 @@ class Person extends \Faker\Provider\Person
             '{{lastNameIndian}}',
         ];
 
-        return $this->generator->parse(static::randomElement($formats));
+        return $this->generator->parse($this->randomElement($formats));
     }
 
     /**
@@ -772,26 +772,26 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function myKadNumber($gender = null, $hyphen = false)
+    public function myKadNumber($gender = null, $hyphen = false)
     {
         // year of birth
-        $yy = self::numberBetween(0, 99);
+        $yy = $this->numberBetween(0, 99);
 
         // month of birth
-        $mm = DateTime::month();
+        $mm = $this->generator->month();
 
         // day of birth
-        $dd = DateTime::dayOfMonth();
+        $dd = $this->generator->dayOfMonth();
 
         // place of birth (1-59 except 17-20)
-        while (in_array($pb = self::numberBetween(1, 59), [17, 18, 19, 20], false)) {
+        while (in_array($pb = $this->numberBetween(1, 59), [17, 18, 19, 20], false)) {
         }
 
         // random number
-        $nnn = self::numberBetween(0, 999);
+        $nnn = $this->numberBetween(0, 999);
 
         // gender digit. Odd = MALE, Even = FEMALE
-        $g = self::numberBetween(0, 9);
+        $g = $this->numberBetween(0, 9);
 
         //Credit: https://gist.github.com/mauris/3629548
         if ($gender === static::GENDER_MALE) {

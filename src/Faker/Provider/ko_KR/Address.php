@@ -59,15 +59,15 @@ class Address extends \Faker\Provider\Address
      */
     public function metropolitanCity()
     {
-        return static::randomElement(static::$metropolitanCity);
+        return $this->randomElement(static::$metropolitanCity);
     }
 
     /**
      * @example '경기도'
      */
-    public static function province()
+    public function province()
     {
-        return static::randomElement(static::$province);
+        return $this->randomElement(static::$province);
     }
 
     /**
@@ -75,7 +75,7 @@ class Address extends \Faker\Provider\Address
      */
     public function city()
     {
-        return static::randomElement(static::$city);
+        return $this->randomElement(static::$city);
     }
 
     /**
@@ -83,7 +83,7 @@ class Address extends \Faker\Provider\Address
      */
     public function borough()
     {
-        return static::randomElement(static::$borough);
+        return $this->randomElement(static::$borough);
     }
 
     /**
@@ -91,6 +91,6 @@ class Address extends \Faker\Provider\Address
      */
     public function streetName()
     {
-        return static::randomElement(static::$streetName);
+        return $this->randomElement(static::$streetName);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace Faker\Test\Provider;
 
+use Faker\Provider\Base;
 use Faker\Provider\Image;
 use Faker\Test\TestCase;
 
@@ -14,7 +15,7 @@ final class ImageTest extends TestCase
     {
         self::assertMatchesRegularExpression(
             '#^https://placehold.co/640x480/#',
-            Image::imageUrl(),
+            $this->faker->imageUrl(),
         );
     }
 
@@ -22,7 +23,7 @@ final class ImageTest extends TestCase
     {
         self::assertMatchesRegularExpression(
             '#^https://placehold.co/800x400/#',
-            Image::imageUrl(800, 400),
+            $this->faker->imageUrl(800, 400),
         );
     }
 
@@ -30,7 +31,7 @@ final class ImageTest extends TestCase
     {
         self::assertMatchesRegularExpression(
             '#^https://placehold.co/800x400/[\w]{6}/[\w]{6}\.png\?text=nature\+.*#',
-            Image::imageUrl(800, 400, 'nature'),
+            $this->faker->imageUrl(800, 400, 'nature'),
         );
     }
 
@@ -38,13 +39,13 @@ final class ImageTest extends TestCase
     {
         self::assertMatchesRegularExpression(
             '#^https://placehold.co/800x400/[\w]{6}/[\w]{6}\.png\?text=nature\+Faker#',
-            Image::imageUrl(800, 400, 'nature', false, 'Faker'),
+            $this->faker->imageUrl(800, 400, 'nature', false, 'Faker'),
         );
     }
 
     public function testImageUrlReturnsLinkToRegularImageWhenGrayIsFalse(): void
     {
-        $imageUrl = Image::imageUrl(
+        $imageUrl = $this->faker->imageUrl(
             800,
             400,
             'nature',
@@ -61,7 +62,7 @@ final class ImageTest extends TestCase
 
     public function testImageUrlReturnsLinkToRegularImageWhenGrayIsTrue(): void
     {
-        $imageUrl = Image::imageUrl(
+        $imageUrl = $this->faker->imageUrl(
             800,
             400,
             'nature',
@@ -78,7 +79,7 @@ final class ImageTest extends TestCase
 
     public function testImageUrlAddsARandomGetParameterByDefault(): void
     {
-        $url = Image::imageUrl(800, 400);
+        $url = $this->faker->imageUrl(800, 400);
         $splitUrl = preg_split('/\?text=/', $url);
 
         self::assertEquals(count($splitUrl), 2);
@@ -88,7 +89,7 @@ final class ImageTest extends TestCase
     public function testImageUrlThrowsExceptionOnInvalidImageFormat(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        Image::imageUrl(
+        $this->faker->imageUrl(
             800,
             400,
             'nature',
@@ -102,7 +103,7 @@ final class ImageTest extends TestCase
     public function testImageUrlAcceptsDifferentImageFormats(): void
     {
         foreach (Image::getFormats() as $format) {
-            $imageUrl = Image::imageUrl(
+            $imageUrl = $this->faker->imageUrl(
                 800,
                 400,
                 'nature',
@@ -123,7 +124,7 @@ final class ImageTest extends TestCase
     {
         self::checkUrlConnection(Image::BASE_URL);
 
-        $file = Image::image(sys_get_temp_dir());
+        $file = $this->faker->image(sys_get_temp_dir());
         self::assertFileExists($file);
 
         self::checkImageProperties($file, 640, 480, 'png');
@@ -136,7 +137,7 @@ final class ImageTest extends TestCase
         foreach (Image::getFormats() as $format) {
             $width = 800;
             $height = 400;
-            $file = Image::image(
+            $file = $this->faker->image(
                 sys_get_temp_dir(),
                 $width,
                 $height,
@@ -188,5 +189,14 @@ final class ImageTest extends TestCase
         if ($httpCode < 200 || $httpCode > 300) {
             self::markTestSkipped(sprintf('"%s" is offline, skipping test', $url));
         }
+    }
+
+    protected function getProviders(): iterable
+    {
+        yield new Base($this->faker);
+        yield new \Faker\Provider\Lorem($this->faker);
+        yield new \Faker\Provider\Color($this->faker);
+
+        yield new Image($this->faker);
     }
 }

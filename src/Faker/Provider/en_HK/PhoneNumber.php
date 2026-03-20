@@ -14,9 +14,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function mobileNumber()
+    public function mobileNumber()
     {
-        return static::numerify(static::randomElement(static::$mobileFormats));
+        return $this->numerify($this->randomElement(static::$mobileFormats));
     }
 
     /**
@@ -24,9 +24,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function landlineNumber()
+    public function landlineNumber()
     {
-        return static::numerify(static::randomElement(static::$landlineFormats));
+        return $this->numerify($this->randomElement(static::$landlineFormats));
     }
 
     /**
@@ -34,8 +34,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function faxNumber()
+    public function faxNumber()
     {
-        return static::numerify(static::randomElement(static::$faxFormats));
+        return $this->numerify($this->randomElement(static::$faxFormats));
     }
 }

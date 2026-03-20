@@ -22,9 +22,9 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'Grupa'
      */
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefix);
+        return $this->randomElement(static::$companyPrefix);
     }
 
     /**
@@ -34,14 +34,14 @@ class Company extends \Faker\Provider\Company
      *
      * @return string 9 digit number
      */
-    public static function regon()
+    public function regon()
     {
         $weights = [8, 9, 2, 3, 4, 5, 6, 7];
-        $regionNumber = self::numberBetween(0, 49) * 2 + 1;
+        $regionNumber = $this->numberBetween(0, 49) * 2 + 1;
         $result = [(int) ($regionNumber / 10), $regionNumber % 10];
 
         for ($i = 2, $size = count($weights); $i < $size; ++$i) {
-            $result[$i] = static::randomDigit();
+            $result[$i] = $this->randomDigit();
         }
         $checksum = 0;
 
@@ -65,13 +65,13 @@ class Company extends \Faker\Provider\Company
      *
      * @return string 14 digit number
      */
-    public static function regonLocal()
+    public function regonLocal()
     {
         $weights = [2, 4, 8, 5, 0, 9, 7, 3, 6, 1, 2, 4, 8];
-        $result = str_split(static::regon());
+        $result = str_split($this->regon());
 
         for ($i = count($result), $size = count($weights); $i < $size; ++$i) {
-            $result[$i] = static::randomDigit();
+            $result[$i] = $this->randomDigit();
         }
         $checksum = 0;
 

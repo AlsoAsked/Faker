@@ -82,7 +82,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$catchPhraseWords as &$word) {
-            $result[] = static::randomElement($word);
+            $result[] = $this->randomElement($word);
         }
 
         return implode(' ', $result);
@@ -96,7 +96,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$bsWords as &$word) {
-            $result[] = static::randomElement($word);
+            $result[] = $this->randomElement($word);
         }
 
         return implode(' ', $result);
@@ -109,10 +109,10 @@ class Company extends \Faker\Provider\Company
      *
      * @example '12-3456789'
      */
-    public static function ein()
+    public function ein()
     {
-        $prefix = static::randomElement(static::$einPrefixes);
-        $suffix = self::numberBetween(0, 9999999);
+        $prefix = $this->randomElement(static::$einPrefixes);
+        $suffix = $this->numberBetween(0, 9999999);
 
         return sprintf('%02d-%07d', $prefix, $suffix);
     }

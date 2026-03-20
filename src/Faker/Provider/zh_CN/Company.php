@@ -218,18 +218,18 @@ class Company extends \Faker\Provider\Company
         '没有最',
     ];
 
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefix);
+        return $this->randomElement(static::$companyPrefix);
     }
 
-    public static function companySuffix()
+    public function companySuffix()
     {
         return parent::companySuffix() . '有限公司';
     }
 
     public function catchPhrase()
     {
-        return static::randomElement(static::$catchPhrase);
+        return $this->randomElement(static::$catchPhrase);
     }
 }

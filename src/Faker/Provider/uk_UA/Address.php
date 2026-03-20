@@ -297,13 +297,13 @@ class Address extends \Faker\Provider\Address
         '{{streetPrefix}} {{streetName}}, {{buildingNumber}}',
     ];
 
-    public static function citySuffix()
+    public function citySuffix()
     {
         // We don't use city suffix
         return '';
     }
 
-    public static function streetSuffix()
+    public function streetSuffix()
     {
         // We don't use street suffix
         return '';
@@ -311,32 +311,32 @@ class Address extends \Faker\Provider\Address
 
     public function streetName()
     {
-        return static::randomElement(static::$street);
+        return $this->randomElement(static::$street);
     }
 
-    public static function postcode()
+    public function postcode()
     {
-        return static::toUpper(static::bothify(static::randomElement(static::$postcode)));
+        return $this->toUpper($this->bothify($this->randomElement(static::$postcode)));
     }
 
-    public static function regionSuffix()
+    public function regionSuffix()
     {
-        return static::randomElement(static::$regionSuffix);
+        return $this->randomElement(static::$regionSuffix);
     }
 
-    public static function region()
+    public function region()
     {
-        return static::randomElement(static::$region);
+        return $this->randomElement(static::$region);
     }
 
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
     public function city()
     {
-        return static::randomElement(static::$city);
+        return $this->randomElement(static::$city);
     }
 
     /**
@@ -349,7 +349,7 @@ class Address extends \Faker\Provider\Address
      */
     public function cityAndRegion()
     {
-        $regionAndCityNumber = self::numberBetween(0, count(static::$region) - 1);
+        $regionAndCityNumber = $this->numberBetween(0, count(static::$region) - 1);
         $region = static::$region[$regionAndCityNumber];
         $city = static::$city[$regionAndCityNumber];
         $format = "$region {{regionSuffix}}, {{cityPrefix}} $city";
@@ -357,8 +357,8 @@ class Address extends \Faker\Provider\Address
         return $this->generator->parse($format);
     }
 
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 }

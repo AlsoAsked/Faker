@@ -34,17 +34,17 @@ class Address extends \Faker\Provider\en_US\Address
     /**
      * @example 'Ontario'
      */
-    public static function province()
+    public function province()
     {
-        return static::randomElement(static::$province);
+        return $this->randomElement(static::$province);
     }
 
     /**
      * @example 'ON'
      */
-    public static function provinceAbbr()
+    public function provinceAbbr()
     {
-        return static::randomElement(static::$provinceAbbr);
+        return $this->randomElement(static::$provinceAbbr);
     }
 
     /**
@@ -52,21 +52,21 @@ class Address extends \Faker\Provider\en_US\Address
      *
      * @example A1B 2C3
      */
-    public static function randomPostcodeLetter()
+    public function randomPostcodeLetter()
     {
-        return static::randomElement(static::$postcodeLetters);
+        return $this->randomElement(static::$postcodeLetters);
     }
 
     /**
      * @example A1B 2C3
      */
-    public static function postcode()
+    public function postcode()
     {
-        $string = static::randomElement(static::$postcode);
+        $string = $this->randomElement(static::$postcode);
 
-        $string = preg_replace_callback('/\#/u', [static::class,  'randomDigit'], $string);
-        $string = preg_replace_callback('/\?/u', [static::class, 'randomPostcodeLetter'], $string);
+        $string = preg_replace_callback('/\#/u', [$this, 'randomDigit'], $string);
+        $string = preg_replace_callback('/\?/u', [$this, 'randomPostcodeLetter'], $string);
 
-        return static::toUpper($string);
+        return $this->toUpper($string);
     }
 }

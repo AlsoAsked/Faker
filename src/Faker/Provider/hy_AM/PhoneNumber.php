@@ -21,16 +21,16 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
 
     public function phoneNumber()
     {
-        return static::numerify($this->generator->parse(static::randomElement(static::$formats)));
+        return $this->numerify($this->generator->parse($this->randomElement(static::$formats)));
     }
 
     public function code()
     {
-        return static::randomElement(static::$codes);
+        return $this->randomElement(static::$codes);
     }
 
     public function numberFormat()
     {
-        return static::randomElement(static::$numberFormats);
+        return $this->randomElement(static::$numberFormats);
     }
 }

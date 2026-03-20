@@ -29,24 +29,24 @@ class Company extends \Faker\Provider\Company
      */
     public function company()
     {
-        $format = static::randomElement(static::$companyNameFormats);
+        $format = $this->randomElement(static::$companyNameFormats);
 
         return $this->generator->parse($format);
     }
 
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefixes);
+        return $this->randomElement(static::$companyPrefixes);
     }
 
-    public static function companyNameElement()
+    public function companyNameElement()
     {
-        return static::randomElement(static::$companyElements);
+        return $this->randomElement(static::$companyElements);
     }
 
-    public static function companyNameSuffix()
+    public function companyNameSuffix()
     {
-        return static::randomElement(static::$companyNameSuffixes);
+        return $this->randomElement(static::$companyNameSuffixes);
     }
 
     /**
@@ -56,16 +56,16 @@ class Company extends \Faker\Provider\Company
      *
      * @return string 12 digits, like 150140000019
      */
-    public static function businessIdentificationNumber(?\DateTime $registrationDate = null)
+    public function businessIdentificationNumber(?\DateTime $registrationDate = null)
     {
         if (!$registrationDate) {
-            $registrationDate = \Faker\Provider\DateTime::dateTimeThisYear();
+            $registrationDate = $this->generator->dateTimeThisYear();
         }
 
         $dateAsString = $registrationDate->format('ym');
-        $legalEntityType = (string) self::numberBetween(4, 6);
-        $legalEntityAdditionalType = (string) self::numberBetween(0, 3);
-        $randomDigits = (string) static::numerify('######');
+        $legalEntityType = (string) $this->numberBetween(4, 6);
+        $legalEntityAdditionalType = (string) $this->numberBetween(0, 3);
+        $randomDigits = (string) $this->numerify('######');
 
         return $dateAsString . $legalEntityType . $legalEntityAdditionalType . $randomDigits;
     }

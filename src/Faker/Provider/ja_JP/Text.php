@@ -611,7 +611,7 @@ EOT;
 
     protected static function strlen($text)
     {
-        return function_exists('mb_strlen') ? mb_strlen($text, 'UTF-8') : count(static::explode($text));
+        return function_exists('mb_strlen') ? mb_strlen($text, 'UTF-8') : count($this->explode($text));
     }
 
     protected static function validStart($word)
@@ -625,7 +625,7 @@ EOT;
         if (function_exists('mb_substr')) {
             $last = mb_substr($text, 0, mb_strlen($text) - 1, 'UTF-8');
         } else {
-            $chars = static::split($text);
+            $chars = $this->split($text);
             $last = end($chars);
         }
 

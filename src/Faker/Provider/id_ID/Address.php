@@ -277,43 +277,43 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 'Kalimantan Tengah'
      */
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 
     /**
      * @example 'Banten'
      */
-    public static function stateAbbr()
+    public function stateAbbr()
     {
-        return static::randomElement(static::$stateAbbr);
+        return $this->randomElement(static::$stateAbbr);
     }
 
-    public static function streetPrefix()
+    public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
-    public static function cityName()
+    public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 
     public function city()
     {
-        $format = static::randomElement(static::$cityFormats);
+        $format = $this->randomElement(static::$cityFormats);
 
         return $this->generator->parse($format);
     }
 
-    public static function street()
+    public function street()
     {
-        return static::randomElement(static::$street);
+        return $this->randomElement(static::$street);
     }
 
-    public static function buildingNumber()
+    public function buildingNumber()
     {
-        return (string) self::numberBetween(1, 999);
+        return (string) $this->numberBetween(1, 999);
     }
 }

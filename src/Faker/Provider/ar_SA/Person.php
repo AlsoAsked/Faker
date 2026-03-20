@@ -82,18 +82,18 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 'أ.'
      */
-    public static function prefix()
+    public function prefix()
     {
-        return static::randomElement(static::$prefix);
+        return $this->randomElement(static::$prefix);
     }
 
     /**
      * @example 1010101010
      */
-    public static function idNumber()
+    public function idNumber()
     {
-        $partialValue = static::numerify(
-            static::randomElement([1, 2]) . str_repeat('#', 8),
+        $partialValue = $this->numerify(
+            $this->randomElement([1, 2]) . str_repeat('#', 8),
         );
 
         return Luhn::generateLuhnNumber($partialValue);
@@ -102,9 +102,9 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 1010101010
      */
-    public static function nationalIdNumber()
+    public function nationalIdNumber()
     {
-        $partialValue = static::numerify(1 . str_repeat('#', 8));
+        $partialValue = $this->numerify(1 . str_repeat('#', 8));
 
         return Luhn::generateLuhnNumber($partialValue);
     }
@@ -112,9 +112,9 @@ class Person extends \Faker\Provider\Person
     /**
      * @example 2010101010
      */
-    public static function foreignerIdNumber()
+    public function foreignerIdNumber()
     {
-        $partialValue = static::numerify(2 . str_repeat('#', 8));
+        $partialValue = $this->numerify(2 . str_repeat('#', 8));
 
         return Luhn::generateLuhnNumber($partialValue);
     }

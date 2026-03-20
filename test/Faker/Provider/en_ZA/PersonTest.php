@@ -49,14 +49,14 @@ final class PersonTest extends TestCase
     {
         $validMaleTitles = ['Mr.', 'Dr.', 'Prof.', 'Rev.', 'Hon.'];
 
-        self::assertContains(Person::titleMale(), $validMaleTitles);
+        self::assertContains($this->faker->titleMale(), $validMaleTitles);
     }
 
     public function testFemaleTitles(): void
     {
         $validateFemaleTitles = ['Mrs.', 'Ms.', 'Miss', 'Dr.', 'Prof.', 'Rev.', 'Hon.'];
 
-        self::assertContains(Person::titleFemale(), $validateFemaleTitles);
+        self::assertContains($this->faker->titleFemale(), $validateFemaleTitles);
     }
 
     protected function getProviders(): iterable

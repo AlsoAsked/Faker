@@ -15,9 +15,9 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function bankAccountNumber($prefix = '', $countryCode = 'BG', $length = null)
+    public function bankAccountNumber($prefix = '', $countryCode = 'BG', $length = null)
     {
-        return static::iban($countryCode, $prefix, $length);
+        return $this->iban($countryCode, $prefix, $length);
     }
 
     /**
@@ -32,15 +32,15 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string VAT Number
      */
-    public static function vat($spacedNationalPrefix = true)
+    public function vat($spacedNationalPrefix = true)
     {
         $prefix = $spacedNationalPrefix ? 'BG ' : 'BG';
 
         return sprintf(
             '%s%d%d',
             $prefix,
-            self::randomNumber(5, true), // workaround for mt_getrandmax() limitation
-            self::randomNumber(self::randomElement([4, 5]), true),
+            $this->randomNumber(5, true),
+            $this->randomNumber($this->randomElement([4, 5]), true),
         );
     }
 }

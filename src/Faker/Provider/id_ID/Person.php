@@ -250,13 +250,13 @@ class Person extends \Faker\Provider\Person
     public function lastName($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            return static::lastNameMale();
+            return $this->lastNameMale();
         }
 
         if ($gender === static::GENDER_FEMALE) {
-            return static::lastNameFemale();
+            return $this->lastNameFemale();
         }
-        $lastNameRandomElement = static::randomElement(static::$lastNameFormat);
+        $lastNameRandomElement = $this->randomElement(static::$lastNameFormat);
 
         return $this->generator->parse($lastNameRandomElement);
     }
@@ -266,9 +266,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string last name
      */
-    public static function lastNameMale()
+    public function lastNameMale()
     {
-        return static::randomElement(static::$lastNameMale);
+        return $this->randomElement(static::$lastNameMale);
     }
 
     /**
@@ -276,9 +276,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string last name
      */
-    public static function lastNameFemale()
+    public function lastNameFemale()
     {
-        return static::randomElement(static::$lastNameFemale);
+        return $this->randomElement(static::$lastNameFemale);
     }
 
     /**
@@ -286,9 +286,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string suffix
      */
-    public static function suffix()
+    public function suffix()
     {
-        return static::randomElement(static::$suffix);
+        return $this->randomElement(static::$suffix);
     }
 
     /**
@@ -338,6 +338,6 @@ class Person extends \Faker\Provider\Person
      */
     protected function birthPlaceCode()
     {
-        return static::randomElement(static::$birthPlaceCode);
+        return $this->randomElement(static::$birthPlaceCode);
     }
 }

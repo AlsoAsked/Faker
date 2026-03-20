@@ -2,6 +2,7 @@
 
 namespace Faker\Test\Provider;
 
+use Faker\Provider\Miscellaneous;
 use Faker\Provider\UserAgent;
 use Faker\Test\TestCase;
 
@@ -18,42 +19,48 @@ final class UserAgentTest extends TestCase
         $agents->setAccessible(true);
 
         foreach ($agents->getValue() as $method) {
-            self::assertNotNull(UserAgent::$method());
+            self::assertNotNull($this->faker->$method());
         }
     }
 
     public function testRandomUserAgent(): void
     {
-        self::assertNotNull(UserAgent::userAgent());
+        self::assertNotNull($this->faker->userAgent());
     }
 
     public function testFirefoxUserAgent(): void
     {
-        self::assertStringContainsString(' Firefox/', UserAgent::firefox());
+        self::assertStringContainsString(' Firefox/', $this->faker->firefox());
     }
 
     public function testSafariUserAgent(): void
     {
-        self::assertStringContainsString('Safari/', UserAgent::safari());
+        self::assertStringContainsString('Safari/', $this->faker->safari());
     }
 
     public function testInternetExplorerUserAgent(): void
     {
-        self::assertStringStartsWith('Mozilla/5.0 (compatible; MSIE ', UserAgent::internetExplorer());
+        self::assertStringStartsWith('Mozilla/5.0 (compatible; MSIE ', $this->faker->internetExplorer());
     }
 
     public function testOperaUserAgent(): void
     {
-        self::assertStringStartsWith('Opera/', UserAgent::opera());
+        self::assertStringStartsWith('Opera/', $this->faker->opera());
     }
 
     public function testChromeUserAgent(): void
     {
-        self::assertStringContainsString('(KHTML, like Gecko) Chrome/', UserAgent::chrome());
+        self::assertStringContainsString('(KHTML, like Gecko) Chrome/', $this->faker->chrome());
     }
 
     public function testMSEdgeUserAgent(): void
     {
-        self::assertStringContainsString('Edg', UserAgent::msedge());
+        self::assertStringContainsString('Edg', $this->faker->msedge());
+    }
+
+    protected function getProviders(): iterable
+    {
+        yield new Miscellaneous($this->faker);
+        yield new UserAgent($this->faker);
     }
 }

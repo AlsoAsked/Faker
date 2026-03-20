@@ -15,8 +15,8 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function bankAccountNumber($prefix = '', $countryCode = 'ME', $length = 18)
+    public function bankAccountNumber($prefix = '', $countryCode = 'ME', $length = 18)
     {
-        return static::iban($countryCode, $prefix, $length);
+        return $this->iban($countryCode, $prefix, $length);
     }
 }

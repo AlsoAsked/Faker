@@ -44,9 +44,9 @@ class Color extends Base
      *
      * @return string
      */
-    public static function hexColor()
+    public function hexColor()
     {
-        return '#' . str_pad(dechex(self::numberBetween(1, 16777215)), 6, '0', STR_PAD_LEFT);
+        return '#' . str_pad(dechex($this->numberBetween(1, 16777215)), 6, '0', STR_PAD_LEFT);
     }
 
     /**
@@ -54,9 +54,9 @@ class Color extends Base
      *
      * @return string
      */
-    public static function safeHexColor()
+    public function safeHexColor()
     {
-        $color = str_pad(dechex(self::numberBetween(0, 255)), 3, '0', STR_PAD_LEFT);
+        $color = str_pad(dechex($this->numberBetween(0, 255)), 3, '0', STR_PAD_LEFT);
 
         return '#' . $color[0] . $color[0] . $color[1] . $color[1] . $color[2] . $color[2];
     }
@@ -66,9 +66,9 @@ class Color extends Base
      *
      * @return array
      */
-    public static function rgbColorAsArray()
+    public function rgbColorAsArray()
     {
-        $color = static::hexColor();
+        $color = $this->hexColor();
 
         return [
             hexdec(substr($color, 1, 2)),
@@ -82,9 +82,9 @@ class Color extends Base
      *
      * @return string
      */
-    public static function rgbColor()
+    public function rgbColor()
     {
-        return implode(',', static::rgbColorAsArray());
+        return implode(',', $this->rgbColorAsArray());
     }
 
     /**
@@ -92,9 +92,9 @@ class Color extends Base
      *
      * @return string
      */
-    public static function rgbCssColor()
+    public function rgbCssColor()
     {
-        return 'rgb(' . static::rgbColor() . ')';
+        return 'rgb(' . $this->rgbColor() . ')';
     }
 
     /**
@@ -102,9 +102,9 @@ class Color extends Base
      *
      * @return string
      */
-    public static function rgbaCssColor()
+    public function rgbaCssColor()
     {
-        return 'rgba(' . static::rgbColor() . ',' . static::randomFloat(1, 0, 1) . ')';
+        return 'rgba(' . $this->rgbColor() . ',' . $this->randomFloat(1, 0, 1) . ')';
     }
 
     /**
@@ -112,9 +112,9 @@ class Color extends Base
      *
      * @return string
      */
-    public static function safeColorName()
+    public function safeColorName()
     {
-        return static::randomElement(static::$safeColorNames);
+        return $this->randomElement(static::$safeColorNames);
     }
 
     /**
@@ -122,9 +122,9 @@ class Color extends Base
      *
      * @return string
      */
-    public static function colorName()
+    public function colorName()
     {
-        return static::randomElement(static::$allColorNames);
+        return $this->randomElement(static::$allColorNames);
     }
 
     /**
@@ -132,13 +132,13 @@ class Color extends Base
      *
      * @return string
      */
-    public static function hslColor()
+    public function hslColor()
     {
         return sprintf(
             '%s,%s,%s',
-            self::numberBetween(0, 360),
-            self::numberBetween(0, 100),
-            self::numberBetween(0, 100),
+            $this->numberBetween(0, 360),
+            $this->numberBetween(0, 100),
+            $this->numberBetween(0, 100),
         );
     }
 
@@ -147,12 +147,12 @@ class Color extends Base
      *
      * @return array
      */
-    public static function hslColorAsArray()
+    public function hslColorAsArray()
     {
         return [
-            self::numberBetween(0, 360),
-            self::numberBetween(0, 100),
-            self::numberBetween(0, 100),
+            $this->numberBetween(0, 360),
+            $this->numberBetween(0, 100),
+            $this->numberBetween(0, 100),
         ];
     }
 }

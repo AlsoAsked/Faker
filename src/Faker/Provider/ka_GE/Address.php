@@ -102,38 +102,38 @@ class Address extends \Faker\Provider\Address
         '{{cityPrefix}} {{cityName}}',
     ];
 
-    public static function regionSuffix()
+    public function regionSuffix()
     {
-        return static::randomElement(static::$regionSuffix);
+        return $this->randomElement(static::$regionSuffix);
     }
 
-    public static function region()
+    public function region()
     {
-        return static::randomElement(static::$region);
+        return $this->randomElement(static::$region);
     }
 
-    public static function regionGenitiveForm()
+    public function regionGenitiveForm()
     {
-        return static::randomElement(static::$regionGenitiveForm);
+        return $this->randomElement(static::$regionGenitiveForm);
     }
 
-    public static function cityName()
+    public function cityName()
     {
-        return static::randomElement(static::$city);
+        return $this->randomElement(static::$city);
     }
 
-    public static function cityPrefix()
+    public function cityPrefix()
     {
-        return static::randomElement(static::$cityPrefix);
+        return $this->randomElement(static::$cityPrefix);
     }
 
-    public static function streetSuffix()
+    public function streetSuffix()
     {
-        return static::randomElement(static::$streetSuffix);
+        return $this->randomElement(static::$streetSuffix);
     }
 
-    public static function street()
+    public function street()
     {
-        return static::randomElement(static::$street);
+        return $this->randomElement(static::$street);
     }
 }

@@ -77,7 +77,7 @@ class Person extends \Faker\Provider\Person
      */
     public function idNumber()
     {
-        return static::numerify($this->generator->parse(static::$idNumberFormat));
+        return $this->numerify($this->generator->parse(static::$idNumberFormat));
     }
 
     /**
@@ -87,7 +87,7 @@ class Person extends \Faker\Provider\Person
      */
     public function alphabet()
     {
-        return static::randomElement(static::$alphabet);
+        return $this->randomElement(static::$alphabet);
     }
 
     /**
@@ -97,6 +97,6 @@ class Person extends \Faker\Provider\Person
      */
     public function namePrefix()
     {
-        return static::randomElement(static::$namePrefix);
+        return $this->randomElement(static::$namePrefix);
     }
 }

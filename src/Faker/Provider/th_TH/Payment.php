@@ -37,8 +37,8 @@ class Payment extends \Faker\Provider\Payment
     /**
      * @example 'ธนาคารกสิกรไทย'
      */
-    public static function bank()
+    public function bank()
     {
-        return static::randomElement(static::$banks);
+        return $this->randomElement(static::$banks);
     }
 }

@@ -28,9 +28,9 @@ class Address extends Base
      *
      * @return string
      */
-    public static function citySuffix()
+    public function citySuffix()
     {
-        return static::randomElement(static::$citySuffix);
+        return $this->randomElement(static::$citySuffix);
     }
 
     /**
@@ -38,9 +38,9 @@ class Address extends Base
      *
      * @return string
      */
-    public static function streetSuffix()
+    public function streetSuffix()
     {
-        return static::randomElement(static::$streetSuffix);
+        return $this->randomElement(static::$streetSuffix);
     }
 
     /**
@@ -48,9 +48,9 @@ class Address extends Base
      *
      * @return string
      */
-    public static function buildingNumber()
+    public function buildingNumber()
     {
-        return static::numerify(static::randomElement(static::$buildingNumber));
+        return $this->numerify($this->randomElement(static::$buildingNumber));
     }
 
     /**
@@ -60,7 +60,7 @@ class Address extends Base
      */
     public function city()
     {
-        $format = static::randomElement(static::$cityFormats);
+        $format = $this->randomElement(static::$cityFormats);
 
         return $this->generator->parse($format);
     }
@@ -72,7 +72,7 @@ class Address extends Base
      */
     public function streetName()
     {
-        $format = static::randomElement(static::$streetNameFormats);
+        $format = $this->randomElement(static::$streetNameFormats);
 
         return $this->generator->parse($format);
     }
@@ -84,7 +84,7 @@ class Address extends Base
      */
     public function streetAddress()
     {
-        $format = static::randomElement(static::$streetAddressFormats);
+        $format = $this->randomElement(static::$streetAddressFormats);
 
         return $this->generator->parse($format);
     }
@@ -94,9 +94,9 @@ class Address extends Base
      *
      * @return string
      */
-    public static function postcode()
+    public function postcode()
     {
-        return static::toUpper(static::bothify(static::randomElement(static::$postcode)));
+        return $this->toUpper($this->bothify($this->randomElement(static::$postcode)));
     }
 
     /**
@@ -106,7 +106,7 @@ class Address extends Base
      */
     public function address()
     {
-        $format = static::randomElement(static::$addressFormats);
+        $format = $this->randomElement(static::$addressFormats);
 
         return $this->generator->parse($format);
     }
@@ -116,9 +116,9 @@ class Address extends Base
      *
      * @return string
      */
-    public static function country()
+    public function country()
     {
-        return static::randomElement(static::$country);
+        return $this->randomElement(static::$country);
     }
 
     /**
@@ -131,9 +131,9 @@ class Address extends Base
      *
      * @return float
      */
-    public static function latitude($min = -90, $max = 90)
+    public function latitude($min = -90, $max = 90)
     {
-        return static::randomFloat(6, $min, $max);
+        return $this->randomFloat(6, $min, $max);
     }
 
     /**
@@ -146,9 +146,9 @@ class Address extends Base
      *
      * @return float
      */
-    public static function longitude($min = -180, $max = 180)
+    public function longitude($min = -180, $max = 180)
     {
-        return static::randomFloat(6, $min, $max);
+        return $this->randomFloat(6, $min, $max);
     }
 
     /**
@@ -156,11 +156,11 @@ class Address extends Base
      *
      * @return float[]
      */
-    public static function localCoordinates()
+    public function localCoordinates()
     {
         return [
-            'latitude' => static::latitude(),
-            'longitude' => static::longitude(),
+            'latitude' => $this->latitude(),
+            'longitude' => $this->longitude(),
         ];
     }
 }

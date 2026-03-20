@@ -93,8 +93,8 @@ class Company extends \Faker\Provider\Company
      *
      * @return string
      */
-    public static function companyField()
+    public function companyField()
     {
-        return static::randomElement(static::$companyField);
+        return $this->randomElement(static::$companyField);
     }
 }

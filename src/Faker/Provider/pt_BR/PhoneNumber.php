@@ -20,7 +20,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function areaCode()
+    public function areaCode()
     {
         $areaCodes = [
             '11', '12', '13', '14', '15', '16', '17', '18', '19', '21', '22', '24',
@@ -31,7 +31,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
             '93', '94', '95', '96', '97', '98', '99',
         ];
 
-        return self::randomElement($areaCodes);
+        return $this->randomElement($areaCodes);
     }
 
     /**
@@ -41,9 +41,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function cellphone($formatted = true)
+    public function cellphone($formatted = true)
     {
-        $number = static::numerify(static::randomElement(static::$cellphoneFormats));
+        $number = $this->numerify($this->randomElement(static::$cellphoneFormats));
 
         if (!$formatted) {
             $number = strtr($number, ['-' => '']);
@@ -59,9 +59,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function landline($formatted = true)
+    public function landline($formatted = true)
     {
-        $number = static::numerify(static::randomElement(static::$landlineFormats));
+        $number = $this->numerify($this->randomElement(static::$landlineFormats));
 
         if (!$formatted) {
             $number = strtr($number, ['-' => '']);
@@ -75,15 +75,15 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @param bool $formatted [def: true] If it should return a formatted number or not.
      */
-    public static function phone($formatted = true)
+    public function phone($formatted = true)
     {
-        $options = static::randomElement([
+        $options = $this->randomElement([
             ['cellphone', false],
             ['cellphone', true],
             ['landline', null],
         ]);
 
-        return call_user_func([static::class, $options[0]], $formatted, $options[1]);
+        return call_user_func([$this, $options[0]], $formatted, $options[1]);
     }
 
     /**
@@ -94,12 +94,12 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    protected static function anyPhoneNumber($type, $formatted = true)
+    protected function anyPhoneNumber($type, $formatted = true)
     {
-        $area = static::areaCode();
+        $area = $this->areaCode();
         $number = ($type == 'cellphone') ?
-            static::cellphone($formatted) :
-            static::landline($formatted);
+            $this->cellphone($formatted) :
+            $this->landline($formatted);
 
         return $formatted ? "($area) $number" : $area . $number;
     }
@@ -111,9 +111,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function cellphoneNumber($formatted = true)
+    public function cellphoneNumber($formatted = true)
     {
-        return static::anyPhoneNumber('cellphone', $formatted);
+        return $this->anyPhoneNumber('cellphone', $formatted);
     }
 
     /**
@@ -123,9 +123,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function landlineNumber($formatted = true)
+    public function landlineNumber($formatted = true)
     {
-        return static::anyPhoneNumber('landline', $formatted);
+        return $this->anyPhoneNumber('landline', $formatted);
     }
 
     /**
@@ -133,18 +133,18 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function phoneNumber()
     {
-        $method = static::randomElement(['cellphoneNumber', 'landlineNumber']);
+        $method = $this->randomElement(['cellphoneNumber', 'landlineNumber']);
 
-        return call_user_func([static::class, $method], true);
+        return call_user_func([$this, $method], true);
     }
 
     /**
      * Randomizes between complete cellphone and landline numbers, cleared from formatting symbols.
      */
-    public static function phoneNumberCleared()
+    public function phoneNumberCleared()
     {
-        $method = static::randomElement(['cellphoneNumber', 'landlineNumber']);
+        $method = $this->randomElement(['cellphoneNumber', 'landlineNumber']);
 
-        return call_user_func([static::class, $method], false);
+        return call_user_func([$this, $method], false);
     }
 }

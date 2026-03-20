@@ -90,7 +90,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
     {
         $regex = '([0-24-8]\d|3[0-8]|9[589])( \d{2}){3}';
 
-        return static::regexify($regex);
+        return $this->regexify($regex);
     }
 
     public function phoneNumber07()
@@ -110,7 +110,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
     {
         $regex = '([3-8]\d)( \d{2}){3}';
 
-        return static::regexify($regex);
+        return $this->regexify($regex);
     }
 
     public function phoneNumber08()
@@ -143,7 +143,7 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
     {
         $regex = '([012]\d|(9[1-357-9])( \d{2}){3}';
 
-        return static::regexify($regex);
+        return $this->regexify($regex);
     }
 
     /**
@@ -151,9 +151,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function mobileNumber()
     {
-        $format = static::randomElement(static::$mobileFormats);
+        $format = $this->randomElement(static::$mobileFormats);
 
-        return static::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 
     /**
@@ -161,8 +161,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function serviceNumber()
     {
-        $format = static::randomElement(static::$serviceFormats);
+        $format = $this->randomElement(static::$serviceFormats);
 
-        return static::numerify($this->generator->parse($format));
+        return $this->numerify($this->generator->parse($format));
     }
 }

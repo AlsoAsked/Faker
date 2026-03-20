@@ -15,9 +15,9 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string
      */
-    public static function bankAccountNumber($prefix = '', $countryCode = 'BE', $length = null)
+    public function bankAccountNumber($prefix = '', $countryCode = 'BE', $length = null)
     {
-        return static::iban($countryCode, $prefix, $length);
+        return $this->iban($countryCode, $prefix, $length);
     }
 
     /**
@@ -33,12 +33,12 @@ class Payment extends \Faker\Provider\Payment
      *
      * @return string VAT Number
      */
-    public static function vat($spacedNationalPrefix = true)
+    public function vat($spacedNationalPrefix = true)
     {
         $prefix = $spacedNationalPrefix ? 'BE ' : 'BE';
 
         // Generate 7 numbers of vat.
-        $firstSeven = self::randomNumber(7, true);
+        $firstSeven = $this->randomNumber(7, true);
 
         // Generate checksum for number
         $checksum = 97 - fmod($firstSeven, 97);

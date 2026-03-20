@@ -76,23 +76,23 @@ class Person extends \Faker\Provider\Person
 
     public function title($gender = null)
     {
-        return static::titleMale();
+        return $this->titleMale();
     }
 
     /**
      * replaced by specific unisex Turkish title
      */
-    public static function titleMale()
+    public function titleMale()
     {
-        return static::randomElement(static::$title);
+        return $this->randomElement(static::$title);
     }
 
     /**
      * replaced by specific unisex Turkish title
      */
-    public static function titleFemale()
+    public function titleFemale()
     {
-        return static::titleMale();
+        return $this->titleMale();
     }
 
     /**
@@ -104,8 +104,8 @@ class Person extends \Faker\Provider\Person
      */
     public function tcNo()
     {
-        $randomDigits = static::numerify('#########');
-        $checksum = self::tcNoChecksum($randomDigits);
+        $randomDigits = $this->numerify('#########');
+        $checksum = $this->tcNoChecksum($randomDigits);
 
         return $randomDigits . $checksum;
     }
@@ -120,7 +120,7 @@ class Person extends \Faker\Provider\Person
      *
      * @return string Checksum (two digit)
      */
-    public static function tcNoChecksum($identityPrefix)
+    public function tcNoChecksum($identityPrefix)
     {
         if (strlen((string) $identityPrefix) !== 9) {
             throw new \InvalidArgumentException('Argument should be an integer and should be 9 digits.');
@@ -152,8 +152,8 @@ class Person extends \Faker\Provider\Person
      *
      * @return bool
      */
-    public static function tcNoIsValid($tcNo)
+    public function tcNoIsValid($tcNo)
     {
-        return self::tcNoChecksum(substr($tcNo, 0, -2)) === substr($tcNo, -2, 2);
+        return $this->tcNoChecksum(substr($tcNo, 0, -2)) === substr($tcNo, -2, 2);
     }
 }

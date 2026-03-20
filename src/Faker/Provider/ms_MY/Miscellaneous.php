@@ -90,7 +90,7 @@ class Miscellaneous extends \Faker\Provider\Miscellaneous
      */
     public function jpjNumberPlate()
     {
-        $formats = static::toUpper(static::lexify(static::bothify(static::randomElement(static::$jpjNumberPlateFormats))));
+        $formats = $this->toUpper($this->lexify($this->bothify($this->randomElement(static::$jpjNumberPlateFormats))));
 
         return $this->generator->parse($formats);
     }
@@ -102,9 +102,9 @@ class Miscellaneous extends \Faker\Provider\Miscellaneous
      *
      * @return string
      */
-    public static function peninsularPrefix()
+    public function peninsularPrefix()
     {
-        return static::randomElement(static::$peninsularPrefix);
+        return $this->randomElement(static::$peninsularPrefix);
     }
 
     /**
@@ -114,9 +114,9 @@ class Miscellaneous extends \Faker\Provider\Miscellaneous
      *
      * @return string
      */
-    public static function sarawakPrefix()
+    public function sarawakPrefix()
     {
-        return static::randomElement(static::$sarawakPrefix);
+        return $this->randomElement(static::$sarawakPrefix);
     }
 
     /**
@@ -126,9 +126,9 @@ class Miscellaneous extends \Faker\Provider\Miscellaneous
      *
      * @return string
      */
-    public static function sabahPrefix()
+    public function sabahPrefix()
     {
-        return static::randomElement(static::$sabahPrefix);
+        return $this->randomElement(static::$sabahPrefix);
     }
 
     /**
@@ -138,9 +138,9 @@ class Miscellaneous extends \Faker\Provider\Miscellaneous
      *
      * @return string
      */
-    public static function specialPrefix()
+    public function specialPrefix()
     {
-        return static::randomElement(static::$specialPrefix);
+        return $this->randomElement(static::$specialPrefix);
     }
 
     /**
@@ -150,9 +150,9 @@ class Miscellaneous extends \Faker\Provider\Miscellaneous
      *
      * @return string
      */
-    public static function validAlphabet()
+    public function validAlphabet()
     {
-        return static::randomElement(static::$validAlphabets);
+        return $this->randomElement(static::$validAlphabets);
     }
 
     /**
@@ -162,8 +162,8 @@ class Miscellaneous extends \Faker\Provider\Miscellaneous
      *
      * @return int
      */
-    public static function numberSequence()
+    public function numberSequence()
     {
-        return self::numberBetween(1, 9999);
+        return $this->numberBetween(1, 9999);
     }
 }

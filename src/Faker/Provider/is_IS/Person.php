@@ -48,9 +48,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function middleName()
+    public function middleName()
     {
-        return static::randomElement(static::$middleName);
+        return $this->randomElement(static::$middleName);
     }
 
     /**
@@ -60,7 +60,7 @@ class Person extends \Faker\Provider\Person
      */
     public function lastName()
     {
-        $name = static::firstNameMale();
+        $name = $this->firstNameMale();
 
         if (substr($name, -2) === 'ur') {
             $name = substr($name, 0, strlen($name) - 2);
@@ -100,10 +100,10 @@ class Person extends \Faker\Provider\Person
      *
      * @return string
      */
-    public static function ssn()
+    public function ssn()
     {
         // random birth date
-        $birthdate = DateTime::dateTimeThisCentury();
+        $birthdate = $this->generator->dateTimeThisCentury();
 
         // last four buffer
         $lastFour = null;
@@ -116,7 +116,7 @@ class Person extends \Faker\Provider\Person
 
         while (!$valid) {
             // make two random numbers
-            $rand = static::randomDigit() . static::randomDigit();
+            $rand = $this->randomDigit() . $this->randomDigit();
 
             // 8 char string with birth date and two random numbers
             $tmp = $birthdate->format('dmy') . $rand;

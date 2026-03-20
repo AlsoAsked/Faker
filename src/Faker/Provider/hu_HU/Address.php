@@ -28,41 +28,41 @@ class Address extends \Faker\Provider\Address
     /**
      * @example '10. emelet'
      */
-    public static function secondaryAddress()
+    public function secondaryAddress()
     {
-        return static::numerify(static::randomElement(static::$secondaryAddressFormats));
+        return $this->numerify($this->randomElement(static::$secondaryAddressFormats));
     }
 
     /**
      * @example 'Pest'
      */
-    public static function state()
+    public function state()
     {
-        return static::randomElement(static::$state);
+        return $this->randomElement(static::$state);
     }
 
     /**
      * @example 'Budapest'
      */
-    public static function capital()
+    public function capital()
     {
-        return static::randomElement(static::$capitals);
+        return $this->randomElement(static::$capitals);
     }
 
     /**
      * @example 'Pécs'
      */
-    public static function bigCity()
+    public function bigCity()
     {
-        return static::randomElement(static::$bigCities);
+        return $this->randomElement(static::$bigCities);
     }
 
     /**
      * @example 'Várpalota'
      */
-    public static function smallerCity()
+    public function smallerCity()
     {
-        return static::randomElement(static::$smallerCities);
+        return $this->randomElement(static::$smallerCities);
     }
 
     protected static $buildingNumber = ['%##', '%#', '%#', '%'];
@@ -74,11 +74,11 @@ class Address extends \Faker\Provider\Address
      *
      * @return array | latitude, longitude
      */
-    public static function localCoordinates()
+    public function localCoordinates()
     {
         return [
-            'latitude' => static::latitude(46.262740, 47.564721),
-            'longitude' => static::longitude(17.077949, 20.604560),
+            'latitude' => $this->latitude(46.262740, 47.564721),
+            'longitude' => $this->longitude(17.077949, 20.604560),
         ];
     }
 

@@ -46,7 +46,7 @@ class Internet extends Base
      */
     public function email()
     {
-        $format = static::randomElement(static::$emailFormats);
+        $format = $this->randomElement(static::$emailFormats);
 
         return $this->generator->parse($format);
     }
@@ -58,7 +58,7 @@ class Internet extends Base
      */
     final public function safeEmail()
     {
-        return preg_replace('/\s/u', '', $this->userName() . '@' . static::safeEmailDomain());
+        return preg_replace('/\s/u', '', $this->userName() . '@' . $this->safeEmailDomain());
     }
 
     /**
@@ -68,7 +68,7 @@ class Internet extends Base
      */
     public function freeEmail()
     {
-        return preg_replace('/\s/u', '', $this->userName() . '@' . static::freeEmailDomain());
+        return preg_replace('/\s/u', '', $this->userName() . '@' . $this->freeEmailDomain());
     }
 
     /**
@@ -86,9 +86,9 @@ class Internet extends Base
      *
      * @return string
      */
-    public static function freeEmailDomain()
+    public function freeEmailDomain()
     {
-        return static::randomElement(static::$freeEmailDomain);
+        return $this->randomElement(static::$freeEmailDomain);
     }
 
     /**
@@ -96,7 +96,7 @@ class Internet extends Base
      *
      * @return string
      */
-    final public static function safeEmailDomain()
+    final public function safeEmailDomain()
     {
         $domains = [
             'example.com',
@@ -104,7 +104,7 @@ class Internet extends Base
             'example.net',
         ];
 
-        return static::randomElement($domains);
+        return $this->randomElement($domains);
     }
 
     /**
@@ -114,10 +114,10 @@ class Internet extends Base
      */
     public function userName()
     {
-        $format = static::randomElement(static::$userNameFormats);
-        $username = static::bothify($this->generator->parse($format));
+        $format = $this->randomElement(static::$userNameFormats);
+        $username = $this->bothify($this->generator->parse($format));
 
-        $username = strtolower(static::transliterate($username));
+        $username = strtolower($this->transliterate($username));
 
         // check if transliterate() didn't support the language and removed all letters
         if (trim($username, '._') === '') {
@@ -162,7 +162,7 @@ class Internet extends Base
     {
         $lastName = $this->generator->format('lastName');
 
-        $lastName = strtolower(static::transliterate($lastName));
+        $lastName = strtolower($this->transliterate($lastName));
 
         // check if transliterate() didn't support the language and removed all letters
         if (trim($lastName, '._') === '') {
@@ -182,7 +182,7 @@ class Internet extends Base
      */
     public function tld()
     {
-        return static::randomElement(static::$tld);
+        return $this->randomElement(static::$tld);
     }
 
     /**
@@ -192,7 +192,7 @@ class Internet extends Base
      */
     public function url()
     {
-        $format = static::randomElement(static::$urlFormats);
+        $format = $this->randomElement(static::$urlFormats);
 
         return $this->generator->parse($format);
     }
@@ -209,7 +209,7 @@ class Internet extends Base
         }
 
         if ($variableNbWords) {
-            $nbWords = (int) ($nbWords * self::numberBetween(60, 140) / 100) + 1;
+            $nbWords = (int) ($nbWords * $this->numberBetween(60, 140) / 100) + 1;
         }
         $words = $this->generator->words($nbWords);
 
@@ -223,7 +223,7 @@ class Internet extends Base
      */
     public function ipv4()
     {
-        return long2ip(Miscellaneous::boolean() ? self::numberBetween(-2147483648, -2) : self::numberBetween(16777216, 2147483647));
+        return long2ip($this->generator->boolean() ? $this->numberBetween(-2147483648, -2) : $this->numberBetween(16777216, 2147483647));
     }
 
     /**
@@ -236,7 +236,7 @@ class Internet extends Base
         $res = [];
 
         for ($i = 0; $i < 8; ++$i) {
-            $res[] = dechex(self::numberBetween(0, 65535));
+            $res[] = dechex($this->numberBetween(0, 65535));
         }
 
         return implode(':', $res);
@@ -247,11 +247,11 @@ class Internet extends Base
      *
      * @return string
      */
-    public static function localIpv4()
+    public function localIpv4()
     {
-        $ipBlock = self::randomElement(static::$localIpBlocks);
+        $ipBlock = $this->randomElement(static::$localIpBlocks);
 
-        return long2ip(static::numberBetween(ip2long($ipBlock[0]), ip2long($ipBlock[1])));
+        return long2ip($this->numberBetween(ip2long($ipBlock[0]), ip2long($ipBlock[1])));
     }
 
     /**
@@ -259,12 +259,12 @@ class Internet extends Base
      *
      * @return string
      */
-    public static function macAddress()
+    public function macAddress()
     {
         $mac = [];
 
         for ($i = 0; $i < 6; ++$i) {
-            $mac[] = sprintf('%02X', self::numberBetween(0, 0xff));
+            $mac[] = sprintf('%02X', $this->numberBetween(0, 0xff));
         }
 
         return implode(':', $mac);
@@ -281,7 +281,7 @@ class Internet extends Base
         if (class_exists(\Transliterator::class, false) && $transliterator = \Transliterator::create($transId)) {
             $transString = $transliterator->transliterate($string);
         } else {
-            $transString = static::toAscii($string);
+            $transString = $this->toAscii($string);
         }
 
         return preg_replace('/[^A-Za-z0-9_.]/u', '', $transString);

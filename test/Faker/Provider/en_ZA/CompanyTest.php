@@ -20,6 +20,7 @@ final class CompanyTest extends TestCase
 
     protected function getProviders(): iterable
     {
+        yield new \Faker\Provider\DateTime($this->faker);
         yield new Company($this->faker);
     }
 }

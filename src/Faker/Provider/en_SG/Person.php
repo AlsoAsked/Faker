@@ -13,9 +13,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string in format S1234567D or T1234567J
      */
-    public static function nric(?\DateTime $birthDate = null): string
+    public function nric(?\DateTime $birthDate = null): string
     {
-        return self::singaporeId($birthDate, false);
+        return $this->singaporeId($birthDate, false);
     }
 
     /**
@@ -25,9 +25,9 @@ class Person extends \Faker\Provider\Person
      *
      * @return string in format F1234567N or G1234567X
      */
-    public static function fin(?\DateTime $issueDate = null): string
+    public function fin(?\DateTime $issueDate = null): string
     {
-        return self::singaporeId($issueDate, true);
+        return $this->singaporeId($issueDate, true);
     }
 
     /**
@@ -38,10 +38,10 @@ class Person extends \Faker\Provider\Person
      *
      * @return string in format S1234567D, T1234567J, F1234567N or G1234567X
      */
-    public static function singaporeId(?\DateTime $issueDate = null, bool $foreigner = false): string
+    public function singaporeId(?\DateTime $issueDate = null, bool $foreigner = false): string
     {
         if ($issueDate === null) {
-            $issueDate = DateTime::dateTimeThisCentury();
+            $issueDate = $this->generator->dateTimeThisCentury();
         }
 
         $weights = [2, 7, 6, 5, 4, 3, 2];
@@ -53,14 +53,14 @@ class Person extends \Faker\Provider\Person
         } else {
             $prefix = ($issueDate < new \DateTime('2000-01-01')) ? 'S' : 'T';
             // NRICs before 1968 did not contain YOB
-            $result .= ($issueDate < new \DateTime('1968-01-01')) ? static::randomElement(['00', '01']) : $issueDate->format('y');
+            $result .= ($issueDate < new \DateTime('1968-01-01')) ? $this->randomElement(['00', '01']) : $issueDate->format('y');
             $checksumArr = ['J', 'Z', 'I', 'H', 'G', 'F', 'E', 'D', 'C', 'B', 'A'];
         }
 
         $length = count($weights);
 
         for ($i = strlen($result); $i < $length; ++$i) {
-            $result .= static::randomDigit();
+            $result .= $this->randomDigit();
         }
 
         $checksum = in_array($prefix, ['G', 'T'], true) ? 4 : 0;

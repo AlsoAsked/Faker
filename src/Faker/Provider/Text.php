@@ -84,7 +84,7 @@ abstract class Text extends Base
             }
 
             $result = $this->generateText($maxNbChars, $words);
-        } while (static::strlen($result) <= $minNbChars);
+        } while ($this->strlen($result) <= $minNbChars);
 
         return $result;
     }
@@ -100,35 +100,35 @@ abstract class Text extends Base
         $result = [];
         $resultLength = 0;
         // take a random starting point
-        $next = static::randomKey($words);
+        $next = $this->randomKey($words);
 
         while ($resultLength < $maxNbChars && isset($words[$next])) {
             // fetch a random word to append
-            $word = static::randomElement($words[$next]);
+            $word = $this->randomElement($words[$next]);
 
             // calculate next index
-            $currentWords = static::explode($next);
+            $currentWords = $this->explode($next);
             $currentWords[] = $word;
             array_shift($currentWords);
-            $next = static::implode($currentWords);
+            $next = $this->implode($currentWords);
 
             // ensure text starts with an uppercase letter
-            if ($resultLength == 0 && !static::validStart($word)) {
+            if ($resultLength == 0 && !$this->validStart($word)) {
                 continue;
             }
 
             // append the element
             $result[] = $word;
-            $resultLength += static::strlen($word) + static::$separatorLen;
+            $resultLength += $this->strlen($word) + static::$separatorLen;
         }
 
         // remove the element that caused the text to overflow
         array_pop($result);
 
         // build result
-        $result = static::implode($result);
+        $result = $this->implode($result);
 
-        return static::appendEnd($result);
+        return $this->appendEnd($result);
     }
 
     protected function getConsecutiveWords($indexSize)
@@ -143,7 +143,7 @@ abstract class Text extends Base
             }
 
             for ($i = 0, $count = count($parts); $i < $count; ++$i) {
-                $stringIndex = static::implode($index);
+                $stringIndex = $this->implode($index);
 
                 if (!isset($words[$stringIndex])) {
                     $words[$stringIndex] = [];
@@ -163,7 +163,7 @@ abstract class Text extends Base
     protected function getExplodedText()
     {
         if ($this->explodedText === null) {
-            $this->explodedText = static::explode(preg_replace('/\s+/u', ' ', static::$baseText));
+            $this->explodedText = $this->explode(preg_replace('/\s+/u', ' ', static::$baseText));
         }
 
         return $this->explodedText;

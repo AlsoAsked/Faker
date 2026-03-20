@@ -50,9 +50,9 @@ class Company extends \Faker\Provider\Company
      *
      * @return string
      */
-    public static function cvr()
+    public function cvr()
     {
-        return static::numerify(static::$cvrFormat);
+        return $this->numerify(static::$cvrFormat);
     }
 
     /**
@@ -60,8 +60,8 @@ class Company extends \Faker\Provider\Company
      *
      * @return string
      */
-    public static function p()
+    public function p()
     {
-        return static::numerify(static::$pFormat);
+        return $this->numerify(static::$pFormat);
     }
 }

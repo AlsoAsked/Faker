@@ -127,7 +127,7 @@ class Address extends \Faker\Provider\Address
      */
     public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 
     /**
@@ -139,7 +139,7 @@ class Address extends \Faker\Provider\Address
      */
     public function streetSuffixShort()
     {
-        return static::randomElement(static::$streetSuffixShort);
+        return $this->randomElement(static::$streetSuffixShort);
     }
 
     /**
@@ -151,7 +151,7 @@ class Address extends \Faker\Provider\Address
      */
     public function streetSuffixLong()
     {
-        return static::randomElement(static::$streetSuffixLong);
+        return $this->randomElement(static::$streetSuffixLong);
     }
 
     /**
@@ -161,9 +161,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return array
      */
-    public static function canton()
+    public function canton()
     {
-        return static::randomElement(static::$canton);
+        return $this->randomElement(static::$canton);
     }
 
     /**
@@ -171,9 +171,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function cantonShort()
+    public function cantonShort()
     {
-        $canton = static::canton();
+        $canton = $this->canton();
 
         return key($canton);
     }
@@ -183,15 +183,15 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function cantonName()
+    public function cantonName()
     {
-        $canton = static::canton();
+        $canton = $this->canton();
 
         return current($canton);
     }
 
-    public static function buildingNumber()
+    public function buildingNumber()
     {
-        return static::regexify(self::numerify(static::randomElement(static::$buildingNumber)));
+        return $this->regexify($this->numerify($this->randomElement(static::$buildingNumber)));
     }
 }

@@ -3,6 +3,7 @@
 namespace Faker;
 
 use Faker\Extension\Extension;
+use Random\Randomizer;
 
 /**
  * This generator returns a default value for all called properties
@@ -15,20 +16,22 @@ class ChanceGenerator
     private $generator;
     private $weight;
     protected $default;
+    private Randomizer $randomizer;
 
     /**
      * @param Extension|Generator $generator
      */
-    public function __construct($generator, float $weight, $default = null)
+    public function __construct($generator, float $weight, $default = null, Randomizer $randomizer)
     {
         $this->default = $default;
         $this->generator = $generator;
         $this->weight = $weight;
+        $this->randomizer = $randomizer;
     }
 
     public function ext(string $id)
     {
-        return new self($this->generator->ext($id), $this->weight, $this->default);
+        return new self($this->generator->ext($id), $this->weight, $this->default, $this->randomizer);
     }
 
     /**
@@ -51,7 +54,7 @@ class ChanceGenerator
      */
     public function __call($name, $arguments)
     {
-        if (mt_rand(1, 100) <= (100 * $this->weight)) {
+        if ($this->randomizer->getInt(1, 100) <= (100 * $this->weight)) {
             return call_user_func_array([$this->generator, $name], $arguments);
         }
 

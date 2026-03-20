@@ -30,6 +30,7 @@ final class PersonTest extends TestCase
 
     protected function getProviders(): iterable
     {
+        yield new \Faker\Provider\fr_FR\Address($this->faker);
         yield new Person($this->faker);
     }
 }

@@ -18,20 +18,20 @@ class Company extends \Faker\Provider\Company
      *
      * @see https://en.wikipedia.org/wiki/VAT_identification_number#VAT_numbers_by_country
      */
-    public static function vat(?string $type = null): string
+    public function vat(?string $type = null): string
     {
         switch ($type) {
             case static::VAT_TYPE_BRANCH:
-                return static::generateBranchTraderVatNumber();
+                return $this->generateBranchTraderVatNumber();
 
             case static::VAT_TYPE_GOVERNMENT:
-                return static::generateGovernmentVatNumber();
+                return $this->generateGovernmentVatNumber();
 
             case static::VAT_TYPE_HEALTH_AUTHORITY:
-                return static::generateHealthAuthorityVatNumber();
+                return $this->generateHealthAuthorityVatNumber();
 
             default:
-                return static::generateStandardVatNumber();
+                return $this->generateStandardVatNumber();
         }
     }
 
@@ -43,17 +43,17 @@ class Company extends \Faker\Provider\Company
      * block starts from 100 and the final two digits are generated via a the
      * modulus 9755 algorithm
      */
-    private static function generateStandardVatNumber(): string
+    private function generateStandardVatNumber(): string
     {
-        $firstBlock = static::numberBetween(100, 999);
-        $secondBlock = static::randomNumber(4, true);
+        $firstBlock = $this->numberBetween(100, 999);
+        $secondBlock = $this->randomNumber(4, true);
 
         return sprintf(
             '%s%d %d %d',
             static::VAT_PREFIX,
             $firstBlock,
             $secondBlock,
-            static::calculateModulus97($firstBlock . $secondBlock),
+            $this->calculateModulus97($firstBlock . $secondBlock),
         );
     }
 
@@ -61,12 +61,12 @@ class Company extends \Faker\Provider\Company
      * Health authorities
      * the letters HA then 3 digits from 500 to 999 (e.g. GBHA599)
      */
-    private static function generateHealthAuthorityVatNumber(): string
+    private function generateHealthAuthorityVatNumber(): string
     {
         return sprintf(
             '%sHA%d',
             static::VAT_PREFIX,
-            static::numberBetween(500, 999),
+            $this->numberBetween(500, 999),
         );
     }
 
@@ -74,12 +74,12 @@ class Company extends \Faker\Provider\Company
      * Branch traders
      * 12 digits (as for 9 digits, followed by a block of 3 digits)
      */
-    private static function generateBranchTraderVatNumber(): string
+    private function generateBranchTraderVatNumber(): string
     {
         return sprintf(
             '%s %d',
-            static::generateStandardVatNumber(),
-            static::randomNumber(3, true),
+            $this->generateStandardVatNumber(),
+            $this->randomNumber(3, true),
         );
     }
 
@@ -87,12 +87,12 @@ class Company extends \Faker\Provider\Company
      * Government departments
      * the letters GD then 3 digits from 000 to 499 (e.g. GBGD001)
      */
-    private static function generateGovernmentVatNumber(): string
+    private function generateGovernmentVatNumber(): string
     {
         return sprintf(
             '%sGD%s',
             static::VAT_PREFIX,
-            str_pad((string) static::numberBetween(0, 499), 3, '0', STR_PAD_LEFT),
+            str_pad((string) $this->numberBetween(0, 499), 3, '0', STR_PAD_LEFT),
         );
     }
 
@@ -101,7 +101,7 @@ class Company extends \Faker\Provider\Company
      *
      * @see https://library.croneri.co.uk/cch_uk/bvr/43-600
      */
-    public static function calculateModulus97(string $input, bool $use9755 = true): string
+    public function calculateModulus97(string $input, bool $use9755 = true): string
     {
         $digits = str_split($input);
 

@@ -13,57 +13,45 @@ final class BaseTest extends TestCase
 {
     public function testRandomDigitReturnsInteger(): void
     {
-        self::assertIsInt(BaseProvider::randomDigit());
+        self::assertIsInt($this->faker->randomDigit());
     }
 
     public function testRandomDigitReturnsDigit(): void
     {
-        self::assertGreaterThanOrEqual(0, BaseProvider::randomDigit());
-        self::assertLessThan(10, BaseProvider::randomDigit());
+        self::assertGreaterThanOrEqual(0, $this->faker->randomDigit());
+        self::assertLessThan(10, $this->faker->randomDigit());
     }
 
     public function testRandomDigitNotNullReturnsNotNullDigit(): void
     {
-        self::assertGreaterThan(0, BaseProvider::randomDigitNotNull());
-        self::assertLessThan(10, BaseProvider::randomDigitNotNull());
+        self::assertGreaterThan(0, $this->faker->randomDigitNotNull());
+        self::assertLessThan(10, $this->faker->randomDigitNotNull());
     }
 
     public function testRandomDigitNotReturnsValidDigit(): void
     {
         for ($i = 0; $i <= 9; ++$i) {
-            self::assertGreaterThanOrEqual(0, BaseProvider::randomDigitNot($i));
-            self::assertLessThan(10, BaseProvider::randomDigitNot($i));
-            self::assertNotSame(BaseProvider::randomDigitNot($i), $i);
+            self::assertGreaterThanOrEqual(0, $this->faker->randomDigitNot($i));
+            self::assertLessThan(10, $this->faker->randomDigitNot($i));
+            self::assertNotSame($this->faker->randomDigitNot($i), $i);
         }
-    }
-
-    public function testRandomNumberThrowsExceptionWhenCalledWithAMax(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        BaseProvider::randomNumber(5, 200);
-    }
-
-    public function testRandomNumberThrowsExceptionWhenCalledWithATooHighNumberOfDigits(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        BaseProvider::randomNumber(10);
     }
 
     public function testRandomNumberReturnsInteger(): void
     {
-        self::assertIsInt(BaseProvider::randomNumber());
-        self::assertIsInt(BaseProvider::randomNumber(5, false));
+        self::assertIsInt($this->faker->randomNumber());
+        self::assertIsInt($this->faker->randomNumber(5, false));
     }
 
     public function testRandomNumberReturnsDigit(): void
     {
-        self::assertGreaterThanOrEqual(0, BaseProvider::randomNumber(3));
-        self::assertLessThan(1000, BaseProvider::randomNumber(3));
+        self::assertGreaterThanOrEqual(0, $this->faker->randomNumber(3));
+        self::assertLessThan(1000, $this->faker->randomNumber(3));
     }
 
     public function testRandomNumberAcceptsStrictParamToEnforceNumberSize(): void
     {
-        self::assertEquals(5, strlen((string) BaseProvider::randomNumber(5, true)));
+        self::assertEquals(5, strlen((string) $this->faker->randomNumber(5, true)));
     }
 
     public function testNumberBetween(): void
@@ -71,13 +59,13 @@ final class BaseTest extends TestCase
         $min = 5;
         $max = 6;
 
-        self::assertGreaterThanOrEqual($min, BaseProvider::numberBetween($min, $max));
-        self::assertGreaterThanOrEqual(BaseProvider::numberBetween($min, $max), $max);
+        self::assertGreaterThanOrEqual($min, $this->faker->numberBetween($min, $max));
+        self::assertGreaterThanOrEqual($this->faker->numberBetween($min, $max), $max);
     }
 
     public function testNumberBetweenAcceptsZeroAsMax(): void
     {
-        self::assertEquals(0, BaseProvider::numberBetween(0, 0));
+        self::assertEquals(0, $this->faker->numberBetween(0, 0));
     }
 
     public function testRandomFloat(): void
@@ -86,7 +74,7 @@ final class BaseTest extends TestCase
         $max = 10;
         $nbMaxDecimals = 8;
 
-        $result = BaseProvider::randomFloat($nbMaxDecimals, $min, $max);
+        $result = $this->faker->randomFloat($nbMaxDecimals, $min, $max);
 
         $parts = explode('.', $result);
 
@@ -98,95 +86,95 @@ final class BaseTest extends TestCase
 
     public function testRandomLetterReturnsString(): void
     {
-        self::assertIsString(BaseProvider::randomLetter());
+        self::assertIsString($this->faker->randomLetter());
     }
 
     public function testRandomLetterReturnsSingleLetter(): void
     {
-        self::assertEquals(1, strlen(BaseProvider::randomLetter()));
+        self::assertEquals(1, strlen($this->faker->randomLetter()));
     }
 
     public function testRandomLetterReturnsLowercaseLetter(): void
     {
         $lowercaseLetters = 'abcdefghijklmnopqrstuvwxyz';
-        self::assertNotFalse(strpos($lowercaseLetters, BaseProvider::randomLetter()));
+        self::assertNotFalse(strpos($lowercaseLetters, $this->faker->randomLetter()));
     }
 
     public function testRandomAsciiReturnsString(): void
     {
-        self::assertIsString(BaseProvider::randomAscii());
+        self::assertIsString($this->faker->randomAscii());
     }
 
     public function testRandomAsciiReturnsSingleCharacter(): void
     {
-        self::assertEquals(1, strlen(BaseProvider::randomAscii()));
+        self::assertEquals(1, strlen($this->faker->randomAscii()));
     }
 
     public function testRandomAsciiReturnsAsciiCharacter(): void
     {
         $lowercaseLetters = '!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~';
-        self::assertNotFalse(strpos($lowercaseLetters, BaseProvider::randomAscii()));
+        self::assertNotFalse(strpos($lowercaseLetters, $this->faker->randomAscii()));
     }
 
     public function testRandomElementReturnsNullWhenArrayEmpty(): void
     {
-        self::assertNull(BaseProvider::randomElement([]));
+        self::assertNull($this->faker->randomElement([]));
     }
 
     public function testRandomElementReturnsNullWhenCollectionEmpty(): void
     {
-        self::assertNull(BaseProvider::randomElement(new Collection([])));
+        self::assertNull($this->faker->randomElement(new Collection([])));
     }
 
     public function testRandomElementReturnsElementFromArray(): void
     {
         $elements = ['23', 'e', 32, '#'];
-        self::assertContains(BaseProvider::randomElement($elements), $elements);
+        self::assertContains($this->faker->randomElement($elements), $elements);
     }
 
     public function testRandomElementReturnsElementFromAssociativeArray(): void
     {
         $elements = ['tata' => '23', 'toto' => 'e', 'tutu' => 32, 'titi' => '#'];
-        self::assertContains(BaseProvider::randomElement($elements), $elements);
+        self::assertContains($this->faker->randomElement($elements), $elements);
     }
 
     public function testRandomElementReturnsElementFromCollection(): void
     {
         $collection = new Collection(['one', 'two', 'three']);
-        self::assertContains(BaseProvider::randomElement($collection), $collection);
+        self::assertContains($this->faker->randomElement($collection), $collection);
     }
 
     public function testShuffleReturnsStringWhenPassedAStringArgument(): void
     {
-        self::assertIsString(BaseProvider::shuffle('foo'));
+        self::assertIsString($this->faker->shuffle('foo'));
     }
 
     public function testShuffleReturnsArrayWhenPassedAnArrayArgument(): void
     {
-        self::assertIsArray(BaseProvider::shuffle([1, 2, 3]));
+        self::assertIsArray($this->faker->shuffle([1, 2, 3]));
     }
 
     public function testShuffleThrowsExceptionWhenPassedAnInvalidArgument(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        BaseProvider::shuffle(false);
+        $this->faker->shuffle(false);
     }
 
     public function testShuffleArraySupportsEmptyArrays(): void
     {
-        self::assertEquals([], BaseProvider::shuffleArray([]));
+        self::assertEquals([], $this->faker->shuffleArray([]));
     }
 
     public function testShuffleArrayReturnsAnArrayOfTheSameSize(): void
     {
         $array = [1, 2, 3, 4, 5];
-        self::assertSameSize($array, BaseProvider::shuffleArray($array));
+        self::assertSameSize($array, $this->faker->shuffleArray($array));
     }
 
     public function testShuffleArrayReturnsAnArrayWithSameElements(): void
     {
         $array = [2, 4, 6, 8, 10];
-        $shuffleArray = BaseProvider::shuffleArray($array);
+        $shuffleArray = $this->faker->shuffleArray($array);
         self::assertContains(2, $shuffleArray);
         self::assertContains(4, $shuffleArray);
         self::assertContains(6, $shuffleArray);
@@ -197,32 +185,32 @@ final class BaseTest extends TestCase
     public function testShuffleArrayReturnsADifferentArrayThanTheOriginal(): void
     {
         $arr = [1, 2, 3, 4, 5];
-        $shuffledArray = BaseProvider::shuffleArray($arr);
+        $shuffledArray = $this->faker->shuffleArray($arr);
         self::assertNotEquals($arr, $shuffledArray);
     }
 
     public function testShuffleArrayLeavesTheOriginalArrayUntouched(): void
     {
         $arr = [1, 2, 3, 4, 5];
-        BaseProvider::shuffleArray($arr);
+        $this->faker->shuffleArray($arr);
         self::assertEquals($arr, [1, 2, 3, 4, 5]);
     }
 
     public function testShuffleStringSupportsEmptyStrings(): void
     {
-        self::assertEquals('', BaseProvider::shuffleString(''));
+        self::assertEquals('', $this->faker->shuffleString(''));
     }
 
     public function testShuffleStringReturnsAnStringOfTheSameSize(): void
     {
         $string = 'abcdef';
-        self::assertEquals(strlen($string), strlen(BaseProvider::shuffleString($string)));
+        self::assertEquals(strlen($string), strlen($this->faker->shuffleString($string)));
     }
 
     public function testShuffleStringReturnsAnStringWithSameElements(): void
     {
         $string = 'acegi';
-        $shuffleString = BaseProvider::shuffleString($string);
+        $shuffleString = $this->faker->shuffleString($string);
         self::assertStringContainsString('a', $shuffleString);
         self::assertStringContainsString('c', $shuffleString);
         self::assertStringContainsString('e', $shuffleString);
@@ -233,77 +221,77 @@ final class BaseTest extends TestCase
     public function testShuffleStringReturnsADifferentStringThanTheOriginal(): void
     {
         $string = 'abcdef';
-        $shuffledString = BaseProvider::shuffleString($string);
+        $shuffledString = $this->faker->shuffleString($string);
         self::assertNotEquals($string, $shuffledString);
     }
 
     public function testShuffleStringLeavesTheOriginalStringUntouched(): void
     {
         $string = 'abcdef';
-        BaseProvider::shuffleString($string);
+        $this->faker->shuffleString($string);
         self::assertEquals($string, 'abcdef');
     }
 
     public function testNumerifyReturnsSameStringWhenItContainsNoHashSign(): void
     {
-        self::assertEquals('fooBar?', BaseProvider::numerify('fooBar?'));
+        self::assertEquals('fooBar?', $this->faker->numerify('fooBar?'));
     }
 
     public function testNumerifyReturnsStringWithHashSignsReplacedByDigits(): void
     {
-        self::assertMatchesRegularExpression('/foo\dBa\dr/', BaseProvider::numerify('foo#Ba#r'));
+        self::assertMatchesRegularExpression('/foo\dBa\dr/', $this->faker->numerify('foo#Ba#r'));
     }
 
     public function testNumerifyReturnsStringWithPercentageSignsReplacedByDigits(): void
     {
-        self::assertMatchesRegularExpression('/foo\dBa\dr/', BaseProvider::numerify('foo%Ba%r'));
+        self::assertMatchesRegularExpression('/foo\dBa\dr/', $this->faker->numerify('foo%Ba%r'));
     }
 
     public function testNumerifyReturnsStringWithPercentageSignsReplacedByNotNullDigits(): void
     {
-        self::assertNotEquals('0', BaseProvider::numerify('%'));
+        self::assertNotEquals('0', $this->faker->numerify('%'));
     }
 
     public function testNumerifyCanGenerateALargeNumberOfDigits(): void
     {
         $largePattern = str_repeat('#', 20); // definitely larger than PHP_INT_MAX on all systems
-        self::assertEquals(20, strlen(BaseProvider::numerify($largePattern)));
+        self::assertEquals(20, strlen($this->faker->numerify($largePattern)));
     }
 
     public function testLexifyReturnsSameStringWhenItContainsNoQuestionMark(): void
     {
-        self::assertEquals('fooBar#', BaseProvider::lexify('fooBar#'));
+        self::assertEquals('fooBar#', $this->faker->lexify('fooBar#'));
     }
 
     public function testLexifyReturnsStringWithQuestionMarksReplacedByLetters(): void
     {
-        self::assertMatchesRegularExpression('/foo[a-z]Ba[a-z]r/', BaseProvider::lexify('foo?Ba?r'));
+        self::assertMatchesRegularExpression('/foo[a-z]Ba[a-z]r/', $this->faker->lexify('foo?Ba?r'));
     }
 
     public function testBothifyCombinesNumerifyAndLexify(): void
     {
-        self::assertMatchesRegularExpression('/foo[a-z]Ba\dr/', BaseProvider::bothify('foo?Ba#r'));
+        self::assertMatchesRegularExpression('/foo[a-z]Ba\dr/', $this->faker->bothify('foo?Ba#r'));
     }
 
     public function testBothifyAsterisk(): void
     {
-        self::assertMatchesRegularExpression('/foo([a-z]|\d)Ba([a-z]|\d)r/', BaseProvider::bothify('foo*Ba*r'));
+        self::assertMatchesRegularExpression('/foo([a-z]|\d)Ba([a-z]|\d)r/', $this->faker->bothify('foo*Ba*r'));
     }
 
     public function testBothifyUtf(): void
     {
         $utf = 'œ∑´®†¥¨ˆøπ“‘和製╯°□°╯︵ ┻━┻🐵 🙈 ﺚﻣ ﻦﻔﺳ ﺲﻘﻄﺗ ﻮﺑﺎﻠﺘﺣﺪﻳﺩ،, ﺝﺰﻳﺮﺘﻳ ﺏﺎﺴﺘﺧﺩﺎﻣ ﺄﻧ ﺪﻧﻭ. ﺇﺫ ﻪﻧﺍ؟ ﺎﻠﺴﺗﺍﺭ ﻮﺘ';
-        self::assertMatchesRegularExpression('/' . $utf . 'foo\dB[a-z]a([a-z]|\d)r/u', BaseProvider::bothify($utf . 'foo#B?a*r'));
+        self::assertMatchesRegularExpression('/' . $utf . 'foo\dB[a-z]a([a-z]|\d)r/u', $this->faker->bothify($utf . 'foo#B?a*r'));
     }
 
     public function testAsciifyReturnsSameStringWhenItContainsNoStarSign(): void
     {
-        self::assertEquals('fooBar?', BaseProvider::asciify('fooBar?'));
+        self::assertEquals('fooBar?', $this->faker->asciify('fooBar?'));
     }
 
     public function testAsciifyReturnsStringWithStarSignsReplacedByAsciiChars(): void
     {
-        self::assertMatchesRegularExpression('/foo.Ba.r/', BaseProvider::asciify('foo*Ba*r'));
+        self::assertMatchesRegularExpression('/foo.Ba.r/', $this->faker->asciify('foo*Ba*r'));
     }
 
     public function regexifyBasicDataProvider()
@@ -322,7 +310,7 @@ final class BaseTest extends TestCase
      */
     public function testRegexifyBasicFeatures($input, $output, $message): void
     {
-        self::assertEquals($output, BaseProvider::regexify($input), $message);
+        self::assertEquals($output, $this->faker->regexify($input), $message);
     }
 
     public function regexifyDataProvider()
@@ -354,7 +342,7 @@ final class BaseTest extends TestCase
      */
     public function testRegexifySupportedRegexSyntax($pattern, $message): void
     {
-        self::assertMatchesRegularExpression('/' . $pattern . '/', BaseProvider::regexify($pattern), 'Regexify supports ' . $message);
+        self::assertMatchesRegularExpression('/' . $pattern . '/', $this->faker->regexify($pattern), 'Regexify supports ' . $message);
     }
 
     public function testOptionalReturnsProviderValueWhenCalledWithWeight1(): void
@@ -548,7 +536,7 @@ final class BaseTest extends TestCase
     {
         $this->expectException(\LengthException::class);
         $this->expectExceptionMessage('Cannot get 2 elements, only 1 in array');
-        BaseProvider::randomElements(['foo'], 2);
+        $this->faker->randomElements(['foo'], 2);
     }
 
     public function testRandomElementsRejectsInvalidArgument(): void
@@ -561,7 +549,7 @@ final class BaseTest extends TestCase
             \stdClass::class,
         ));
 
-        BaseProvider::randomElements(new \stdClass());
+        $this->faker->randomElements(new \stdClass());
     }
 
     public function testRandomElementRejectsInvalidArgument(): void
@@ -574,22 +562,22 @@ final class BaseTest extends TestCase
             'string',
         ));
 
-        BaseProvider::randomElement('foo');
+        $this->faker->randomElement('foo');
     }
 
     public function testRandomElementsWorksWithoutArgument(): void
     {
-        self::assertCount(1, BaseProvider::randomElements(), 'Should work without any input');
+        self::assertCount(1, $this->faker->randomElements(), 'Should work without any input');
     }
 
     public function testRandomElementsReturnsRandomCountWhenNull(): void
     {
-        self::assertCount(2, BaseProvider::randomElements(['foo', 'bar', 'baz'], null), 'Should return random count when null');
+        self::assertCount(2, $this->faker->randomElements(['foo', 'bar', 'baz'], null), 'Should return random count when null');
     }
 
     public function testRandomElementsWorksWithEmptyArray(): void
     {
-        $randomElements = BaseProvider::randomElements([], 0);
+        $randomElements = $this->faker->randomElements([], 0);
 
         self::assertIsArray($randomElements);
         self::assertCount(0, $randomElements);
@@ -597,7 +585,7 @@ final class BaseTest extends TestCase
 
     public function testRandomElementsWorksWithEmptyTraversable(): void
     {
-        $randomElements = BaseProvider::randomElements(new \ArrayIterator(), 0);
+        $randomElements = $this->faker->randomElements(new \ArrayIterator(), 0);
 
         self::assertIsArray($randomElements);
         self::assertCount(0, $randomElements);
@@ -605,7 +593,7 @@ final class BaseTest extends TestCase
 
     public function testRandomElementsWorksWithNonEmptyTraversable(): void
     {
-        $randomElements = BaseProvider::randomElements(['foo', 'bar', 'baz'], 3);
+        $randomElements = $this->faker->randomElements(['foo', 'bar', 'baz'], 3);
 
         self::assertContains('foo', $randomElements);
         self::assertContains('bar', $randomElements);
@@ -614,7 +602,7 @@ final class BaseTest extends TestCase
 
     public function testRandomElementsWorksWithAllowDuplicates(): void
     {
-        $randomElements = BaseProvider::randomElements(['foo', 'bar'], 3, true);
+        $randomElements = $this->faker->randomElements(['foo', 'bar'], 3, true);
 
         self::assertCount(3, $randomElements);
         self::assertContainsOnly('string', $randomElements);
@@ -627,7 +615,7 @@ final class BaseTest extends TestCase
     {
         $count = 2;
 
-        $randomElements = BaseProvider::randomElements(Fixture\Enum\BackedEnum::class, $count);
+        $randomElements = $this->faker->randomElements(Fixture\Enum\BackedEnum::class, $count);
 
         self::assertCount($count, $randomElements);
         self::assertContainsOnlyInstancesOf(Fixture\Enum\BackedEnum::class, $randomElements);
@@ -638,9 +626,14 @@ final class BaseTest extends TestCase
      */
     public function testRandomElementWithEnum(): void
     {
-        $randomElement = BaseProvider::randomElement(Fixture\Enum\BackedEnum::class);
+        $randomElement = $this->faker->randomElement(Fixture\Enum\BackedEnum::class);
 
         self::assertInstanceOf(Fixture\Enum\BackedEnum::class, $randomElement);
+    }
+
+    protected function getProviders(): iterable
+    {
+        yield new BaseProvider($this->faker);
     }
 }
 

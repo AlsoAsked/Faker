@@ -397,21 +397,21 @@ class Address extends \Faker\Provider\en_US\Address
 
     public function province()
     {
-        return static::randomElement(static::$province);
+        return $this->randomElement(static::$province);
     }
 
     public function city()
     {
-        return static::randomElement(static::$city);
+        return $this->randomElement(static::$city);
     }
 
     public function municipality()
     {
-        return static::randomElement(static::$municipality);
+        return $this->randomElement(static::$municipality);
     }
 
     public function barangay()
     {
-        return static::randomElement(static::$barangay);
+        return $this->randomElement(static::$barangay);
     }
 }

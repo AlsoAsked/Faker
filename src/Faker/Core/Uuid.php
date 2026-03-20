@@ -3,25 +3,21 @@
 namespace Faker\Core;
 
 use Faker\Extension;
+use Faker\Extension\NumberExtension;
 
 /**
  * @experimental This class is experimental and does not fall under our BC promise
  */
-final class Uuid implements Extension\UuidExtension
+final class Uuid implements Extension\UuidExtension, Extension\GeneratorAwareExtension
 {
-    private Extension\NumberExtension $numberExtension;
-
-    public function __construct(?Extension\NumberExtension $numberExtension = null)
-    {
-
-        $this->numberExtension = $numberExtension ?: new Number();
-    }
+    use Extension\GeneratorAwareExtensionTrait;
 
     public function uuid3(): string
     {
-        // fix for compatibility with 32bit architecture; each mt_rand call is restricted to 32bit
-        // two such calls will cause 64bits of randomness regardless of architecture
-        $seed = $this->numberExtension->numberBetween(0, 2147483647) . '#' . $this->numberExtension->numberBetween(0, 2147483647);
+        $numberExtension = $this->generator->ext(NumberExtension::class);
+
+        // two calls will cause 64bits of randomness regardless of architecture
+        $seed = $numberExtension->numberBetween(0, 2147483647) . '#' . $numberExtension->numberBetween(0, 2147483647);
 
         // Hash the seed and convert to a byte array
         $val = md5($seed, true);

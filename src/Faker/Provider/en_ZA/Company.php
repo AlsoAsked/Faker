@@ -18,9 +18,9 @@ class Company extends \Faker\Provider\Company
     {
         return sprintf(
             '%s/%s/%s',
-            \Faker\Provider\DateTime::dateTimeBetween('-50 years', 'now')->format('Y'),
-            static::randomNumber(6, true),
-            static::randomElement(static::$legalEntities),
+            $this->generator->dateTimeBetween('-50 years', 'now')->format('Y'),
+            $this->randomNumber(6, true),
+            $this->randomElement(static::$legalEntities),
         );
     }
 }

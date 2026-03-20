@@ -57,9 +57,9 @@ class Address extends \Faker\Provider\fr_FR\Address
      *
      * @return string
      */
-    public static function province()
+    public function province()
     {
-        return static::randomElement(static::$province);
+        return $this->randomElement(static::$province);
     }
 
     /**
@@ -67,6 +67,6 @@ class Address extends \Faker\Provider\fr_FR\Address
      */
     public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 }

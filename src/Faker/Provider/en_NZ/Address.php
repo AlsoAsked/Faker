@@ -71,9 +71,9 @@ class Address extends \Faker\Provider\en_US\Address
      *
      * @return string
      */
-    public static function postcode()
+    public function postcode()
     {
-        return static::numerify(static::randomElement(static::$postcode));
+        return $this->numerify($this->randomElement(static::$postcode));
     }
 
     /**
@@ -81,8 +81,8 @@ class Address extends \Faker\Provider\en_US\Address
      *
      * @return string
      */
-    public static function region()
+    public function region()
     {
-        return static::randomElement(static::$region);
+        return $this->randomElement(static::$region);
     }
 }

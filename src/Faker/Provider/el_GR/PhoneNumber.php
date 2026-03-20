@@ -135,9 +135,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function internationalCodePrefix()
+    public function internationalCodePrefix()
     {
-        return static::randomElement(static::$internationalCallPrefixes);
+        return $this->randomElement(static::$internationalCallPrefixes);
     }
 
     /**
@@ -155,10 +155,10 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function areaCode()
+    public function areaCode()
     {
-        return static::numerify(
-            str_pad(static::randomElement(static::$areaCodes), 4, '#'),
+        return $this->numerify(
+            str_pad($this->randomElement(static::$areaCodes), 4, '#'),
         );
     }
 
@@ -181,8 +181,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function fixedLineNumber()
     {
-        return ltrim(static::numerify($this->generator->parse(
-            static::randomElement(static::$fixedLineFormats),
+        return ltrim($this->numerify($this->generator->parse(
+            $this->randomElement(static::$fixedLineFormats),
         )));
     }
 
@@ -193,9 +193,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function mobileCode()
+    public function mobileCode()
     {
-        return static::randomElement(static::$mobileCodes);
+        return $this->randomElement(static::$mobileCodes);
     }
 
     /**
@@ -210,20 +210,20 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function mobileNumber()
     {
-        return ltrim(static::numerify($this->generator->parse(
-            static::randomElement(static::$mobileFormats),
+        return ltrim($this->numerify($this->generator->parse(
+            $this->randomElement(static::$mobileFormats),
         )));
     }
 
     /**
      * @deprecated Use PhoneNumber::mobileNumber() instead.
      */
-    public static function mobilePhoneNumber()
+    public function mobilePhoneNumber()
     {
-        return static::numerify(
-            strtr(static::randomElement(static::$mobileFormats), [
-                '{{internationalCodePrefix}}' => static::internationalCodePrefix(),
-                '{{mobileCode}}' => static::mobileCode(),
+        return $this->numerify(
+            strtr($this->randomElement(static::$mobileFormats), [
+                '{{internationalCodePrefix}}' => $this->internationalCodePrefix(),
+                '{{mobileCode}}' => $this->mobileCode(),
             ]),
         );
     }
@@ -240,8 +240,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function personalNumber()
     {
-        return ltrim(static::numerify($this->generator->parse(
-            static::randomElement(static::$personalFormats),
+        return ltrim($this->numerify($this->generator->parse(
+            $this->randomElement(static::$personalFormats),
         )));
     }
 
@@ -255,11 +255,11 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function tollFreeNumber()
+    public function tollFreeNumber()
     {
-        return ltrim(static::numerify(
-            strtr(static::randomElement(static::$tollFreeFormats), [
-                '{{internationalCodePrefix}}' => static::internationalCodePrefix(),
+        return ltrim($this->numerify(
+            strtr($this->randomElement(static::$tollFreeFormats), [
+                '{{internationalCodePrefix}}' => $this->internationalCodePrefix(),
             ]),
         ));
     }
@@ -271,9 +271,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function sharedCostCode()
+    public function sharedCostCode()
     {
-        return static::randomElement(static::$sharedCostCodes);
+        return $this->randomElement(static::$sharedCostCodes);
     }
 
     /**
@@ -288,8 +288,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function sharedCostNumber()
     {
-        return ltrim(static::numerify($this->generator->parse(
-            static::randomElement(static::$sharedCostFormats),
+        return ltrim($this->numerify($this->generator->parse(
+            $this->randomElement(static::$sharedCostFormats),
         )));
     }
 
@@ -300,9 +300,9 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      *
      * @return string
      */
-    public static function premiumRateCode()
+    public function premiumRateCode()
     {
-        return static::randomElement(static::$premiumRateCodes);
+        return $this->randomElement(static::$premiumRateCodes);
     }
 
     /**
@@ -317,8 +317,8 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function premiumRateNumber()
     {
-        return ltrim(static::numerify($this->generator->parse(
-            static::randomElement(static::$premiumRateFormats),
+        return ltrim($this->numerify($this->generator->parse(
+            $this->randomElement(static::$premiumRateFormats),
         )));
     }
 }

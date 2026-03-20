@@ -62,7 +62,7 @@ class Company extends \Faker\Provider\Company
      */
     public function catchPhraseNoun()
     {
-        return static::randomElement(static::$noun);
+        return $this->randomElement(static::$noun);
     }
 
     /**
@@ -72,7 +72,7 @@ class Company extends \Faker\Provider\Company
      */
     public function catchPhraseAttribute()
     {
-        return static::randomElement(static::$attribute);
+        return $this->randomElement(static::$attribute);
     }
 
     /**
@@ -82,7 +82,7 @@ class Company extends \Faker\Provider\Company
      */
     public function catchPhraseVerb()
     {
-        return static::randomElement(static::$verb);
+        return $this->randomElement(static::$verb);
     }
 
     /**
@@ -93,7 +93,7 @@ class Company extends \Faker\Provider\Company
     public function catchPhrase()
     {
         do {
-            $format = static::randomElement(static::$catchPhraseFormats);
+            $format = $this->randomElement(static::$catchPhraseFormats);
             $catchPhrase = ucfirst($this->generator->parse($format));
 
             if ($this->isCatchPhraseValid($catchPhrase)) {
@@ -113,8 +113,8 @@ class Company extends \Faker\Provider\Company
      */
     public function siret($formatted = true)
     {
-        $siret = self::siren(false);
-        $nicFormat = static::randomElement(static::$siretNicFormats);
+        $siret = $this->siren(false);
+        $nicFormat = $this->randomElement(static::$siretNicFormats);
         $siret .= $this->numerify($nicFormat);
         $siret .= Luhn::computeCheckDigit($siret);
 
@@ -132,9 +132,9 @@ class Company extends \Faker\Provider\Company
      *
      * @return string
      */
-    public static function siren($formatted = true)
+    public function siren($formatted = true)
     {
-        $siren = self::numerify('%#######');
+        $siren = $this->numerify('%#######');
         $siren .= Luhn::computeCheckDigit($siren);
 
         if ($formatted) {

@@ -23,9 +23,9 @@ class Company extends \Faker\Provider\Company
     /**
      * @example 'Grupo'
      */
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefix);
+        return $this->randomElement(static::$companyPrefix);
     }
 
     /**
@@ -37,6 +37,6 @@ class Company extends \Faker\Provider\Company
      */
     public function taxpayerIdentificationNumber($separator = '')
     {
-        return static::randomElement(['J', 'G', 'V', 'E', 'P', 'C']) . $separator . static::numerify('########') . $separator . static::numerify('#');
+        return $this->randomElement(['J', 'G', 'V', 'E', 'P', 'C']) . $separator . $this->numerify('########') . $separator . $this->numerify('#');
     }
 }

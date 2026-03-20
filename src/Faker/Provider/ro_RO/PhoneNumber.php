@@ -45,18 +45,18 @@ class PhoneNumber extends \Faker\Provider\PhoneNumber
      */
     public function phoneNumber()
     {
-        $type = static::randomElement(array_keys(static::$normalFormats));
+        $type = $this->randomElement(array_keys(static::$normalFormats));
 
-        return static::numerify(static::randomElement(static::$normalFormats[$type]));
+        return $this->numerify($this->randomElement(static::$normalFormats[$type]));
     }
 
-    public static function tollFreePhoneNumber()
+    public function tollFreePhoneNumber()
     {
-        return static::numerify(static::randomElement(static::$specialFormats['toll-free']));
+        return $this->numerify($this->randomElement(static::$specialFormats['toll-free']));
     }
 
-    public static function premiumRatePhoneNumber()
+    public function premiumRatePhoneNumber()
     {
-        return static::numerify(static::randomElement(static::$specialFormats['premium-rate']));
+        return $this->numerify($this->randomElement(static::$specialFormats['premium-rate']));
     }
 }

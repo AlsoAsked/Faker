@@ -9,14 +9,16 @@ use Faker\Extension;
 /**
  * @experimental This class is experimental and does not fall under our BC promise
  */
-final class Number implements Extension\NumberExtension
+final class Number implements Extension\NumberExtension, Extension\GeneratorAwareExtension
 {
+    use Extension\GeneratorAwareExtensionTrait;
+
     public function numberBetween(int $min = 0, int $max = 2147483647): int
     {
         $int1 = min($min, $max);
         $int2 = max($min, $max);
 
-        return mt_rand($int1, $int2);
+        return $this->generator->getRandomizer()->getInt($int1, $int2);
     }
 
     public function randomDigit(): int
@@ -60,7 +62,7 @@ final class Number implements Extension\NumberExtension
             $max = $tmp;
         }
 
-        return round($min + $this->numberBetween() / mt_getrandmax() * ($max - $min), $nbMaxDecimals);
+        return round($min + $this->generator->getRandomizer()->getInt(0, PHP_INT_MAX) / PHP_INT_MAX * ($max - $min), $nbMaxDecimals);
     }
 
     public function randomNumber(?int $nbDigits = null, bool $strict = false): int
@@ -69,10 +71,6 @@ final class Number implements Extension\NumberExtension
             $nbDigits = $this->randomDigitNotZero();
         }
         $max = 10 ** $nbDigits - 1;
-
-        if ($max > mt_getrandmax()) {
-            throw new \InvalidArgumentException('randomNumber() can only generate numbers up to mt_getrandmax()');
-        }
 
         if ($strict) {
             return $this->numberBetween(10 ** ($nbDigits - 1), $max);

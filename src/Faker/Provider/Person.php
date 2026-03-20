@@ -49,11 +49,11 @@ class Person extends Base
     public function name($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            $format = static::randomElement(static::$maleNameFormats);
+            $format = $this->randomElement(static::$maleNameFormats);
         } elseif ($gender === static::GENDER_FEMALE) {
-            $format = static::randomElement(static::$femaleNameFormats);
+            $format = $this->randomElement(static::$femaleNameFormats);
         } else {
-            $format = static::randomElement(array_merge(static::$maleNameFormats, static::$femaleNameFormats));
+            $format = $this->randomElement(array_merge(static::$maleNameFormats, static::$femaleNameFormats));
         }
 
         return $this->generator->parse($format);
@@ -69,30 +69,30 @@ class Person extends Base
     public function firstName($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            return static::firstNameMale();
+            return $this->firstNameMale();
         }
 
         if ($gender === static::GENDER_FEMALE) {
-            return static::firstNameFemale();
+            return $this->firstNameFemale();
         }
 
-        return $this->generator->parse(static::randomElement(static::$firstNameFormat));
+        return $this->generator->parse($this->randomElement(static::$firstNameFormat));
     }
 
     /**
      * @return string
      */
-    public static function firstNameMale()
+    public function firstNameMale()
     {
-        return static::randomElement(static::$firstNameMale);
+        return $this->randomElement(static::$firstNameMale);
     }
 
     /**
      * @return string
      */
-    public static function firstNameFemale()
+    public function firstNameFemale()
     {
-        return static::randomElement(static::$firstNameFemale);
+        return $this->randomElement(static::$firstNameFemale);
     }
 
     /**
@@ -102,7 +102,7 @@ class Person extends Base
      */
     public function lastName()
     {
-        return static::randomElement(static::$lastName);
+        return $this->randomElement(static::$lastName);
     }
 
     /**
@@ -115,14 +115,14 @@ class Person extends Base
     public function title($gender = null)
     {
         if ($gender === static::GENDER_MALE) {
-            return static::titleMale();
+            return $this->titleMale();
         }
 
         if ($gender === static::GENDER_FEMALE) {
-            return static::titleFemale();
+            return $this->titleFemale();
         }
 
-        return $this->generator->parse(static::randomElement(static::$titleFormat));
+        return $this->generator->parse($this->randomElement(static::$titleFormat));
     }
 
     /**
@@ -130,9 +130,9 @@ class Person extends Base
      *
      * @return string
      */
-    public static function titleMale()
+    public function titleMale()
     {
-        return static::randomElement(static::$titleMale);
+        return $this->randomElement(static::$titleMale);
     }
 
     /**
@@ -140,8 +140,8 @@ class Person extends Base
      *
      * @return string
      */
-    public static function titleFemale()
+    public function titleFemale()
     {
-        return static::randomElement(static::$titleFemale);
+        return $this->randomElement(static::$titleFemale);
     }
 }

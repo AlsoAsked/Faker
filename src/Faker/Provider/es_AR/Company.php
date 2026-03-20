@@ -46,7 +46,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$catchPhraseWords as &$word) {
-            $result[] = static::randomElement($word);
+            $result[] = $this->randomElement($word);
         }
 
         return implode(' ', $result);
@@ -60,7 +60,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$bsWords as &$word) {
-            $result[] = static::randomElement($word);
+            $result[] = $this->randomElement($word);
         }
 
         return implode(' ', $result);

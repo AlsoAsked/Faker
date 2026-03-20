@@ -107,32 +107,32 @@ class Address extends \Faker\Provider\Address
 
     public function cityName()
     {
-        return static::randomElement(static::$cityNames);
+        return $this->randomElement(static::$cityNames);
     }
 
-    public static function block()
+    public function block()
     {
-        return static::numerify(static::randomElement(static::$block));
+        return $this->numerify($this->randomElement(static::$block));
     }
 
     public function blockSegment()
     {
-        return static::randomElement(static::$blockSegment);
+        return $this->randomElement(static::$blockSegment);
     }
 
-    public static function floor()
+    public function floor()
     {
-        return static::numerify(static::randomElement(static::$floor));
+        return $this->numerify($this->randomElement(static::$floor));
     }
 
-    public static function apartmentNumber()
+    public function apartmentNumber()
     {
-        return static::numerify(static::randomElement(static::$apartmentNumber));
+        return $this->numerify($this->randomElement(static::$apartmentNumber));
     }
 
     public function streetPrefix()
     {
-        return static::randomElement(static::$streetPrefix);
+        return $this->randomElement(static::$streetPrefix);
     }
 
     /**
@@ -140,7 +140,7 @@ class Address extends \Faker\Provider\Address
      */
     public function streetPlainName()
     {
-        return static::randomElement(static::$streetPlainName);
+        return $this->randomElement(static::$streetPlainName);
     }
 
     /**
@@ -148,6 +148,6 @@ class Address extends \Faker\Provider\Address
      */
     public function county()
     {
-        return static::randomElement(static::$counties);
+        return $this->randomElement(static::$counties);
     }
 }

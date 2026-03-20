@@ -6,6 +6,7 @@ use Faker\Calculator\Iban;
 use Faker\Calculator\Luhn;
 use Faker\Provider\Base as BaseProvider;
 use Faker\Provider\DateTime as DateTimeProvider;
+use Faker\Provider\Miscellaneous;
 use Faker\Provider\Payment as PaymentProvider;
 use Faker\Provider\Person as PersonProvider;
 use Faker\Test\TestCase;
@@ -194,6 +195,8 @@ final class PaymentTest extends TestCase
         yield new DateTimeProvider($this->faker);
 
         yield new PersonProvider($this->faker);
+
+        yield new Miscellaneous($this->faker);
 
         yield new PaymentProvider($this->faker);
     }

@@ -194,46 +194,46 @@ class Address extends \Faker\Provider\Address
 
     public function city()
     {
-        return static::randomElement(static::$cities);
+        return $this->randomElement(static::$cities);
     }
 
     public function town()
     {
-        return $this->generator->parse(static::randomElement(static::$towns));
+        return $this->generator->parse($this->randomElement(static::$towns));
     }
 
     public function syllable()
     {
-        return static::randomElement(static::$syllables);
+        return $this->randomElement(static::$syllables);
     }
 
     public function direction()
     {
-        return static::randomElement(static::$directions);
+        return $this->randomElement(static::$directions);
     }
 
     public function englishStreetName()
     {
-        return static::randomElement(static::$englishStreetNames);
+        return $this->randomElement(static::$englishStreetNames);
     }
 
     public function villageSuffix()
     {
-        return static::randomElement(static::$villageSuffixes);
+        return $this->randomElement(static::$villageSuffixes);
     }
 
     public function estateSuffix()
     {
-        return static::randomElement(static::$estateSuffixes);
+        return $this->randomElement(static::$estateSuffixes);
     }
 
     public function village()
     {
-        return $this->generator->parse(static::randomElement(static::$villageNameFormats));
+        return $this->generator->parse($this->randomElement(static::$villageNameFormats));
     }
 
     public function estate()
     {
-        return $this->generator->parse(static::randomElement(static::$estateNameFormats));
+        return $this->generator->parse($this->randomElement(static::$estateNameFormats));
     }
 }

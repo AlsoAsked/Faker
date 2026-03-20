@@ -237,7 +237,7 @@ class PhoneNumber extends Base
      */
     public function phoneNumber()
     {
-        return static::numerify($this->generator->parse(static::randomElement(static::$formats)));
+        return $this->numerify($this->generator->parse($this->randomElement(static::$formats)));
     }
 
     /**
@@ -247,7 +247,7 @@ class PhoneNumber extends Base
      */
     public function e164PhoneNumber()
     {
-        return static::numerify($this->generator->parse(static::randomElement(static::$e164Formats)));
+        return $this->numerify($this->generator->parse($this->randomElement(static::$e164Formats)));
     }
 
     /**
@@ -262,7 +262,7 @@ class PhoneNumber extends Base
      */
     public function imei()
     {
-        $imei = (string) static::numerify('##############');
+        $imei = (string) $this->numerify('##############');
         $imei .= Luhn::computeCheckDigit($imei);
 
         return $imei;

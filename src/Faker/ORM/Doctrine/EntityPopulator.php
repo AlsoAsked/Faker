@@ -240,7 +240,7 @@ class EntityPopulator
         $ids = array_map('current', $result->toArray());
 
         do {
-            $id = mt_rand();
+            $id = random_int(0, 2147483647);
         } while (in_array($id, $ids, false));
 
         return $id;

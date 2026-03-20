@@ -11,7 +11,7 @@ final class PhoneNumberTest extends TestCase
     {
         for ($i = 0; $i < 100; ++$i) {
             $number = $this->faker->phoneNumber();
-            self::assertMatchesRegularExpression('/^(((\+39 )?((3[1-9]\d)|(0[1-9]\d{0,1})) \d{3,4} \d{3,4})|((\+39)?(0|3)[1-9]\d{7,9}))$/', $number);
+            $this->assertMatchesRegularExpression('/^(((\+39 )?((3[1-9]\d)|(0[1-9]\d{0,1})) \d{3,4} \d{3,4})|((\+39)?(0|3)[1-9]\d{7,9}))$/', $number);
         }
     }
 
@@ -19,7 +19,7 @@ final class PhoneNumberTest extends TestCase
     {
         for ($i = 0; $i < 10; ++$i) {
             $number = $this->faker->e164PhoneNumber();
-            self::assertMatchesRegularExpression('/^\+39(0|3)[1-9]\d{7,9}$/', $number);
+            $this->assertMatchesRegularExpression('/^\+39(0|3)[1-9]\d{7,9}$/', $number);
         }
     }
 

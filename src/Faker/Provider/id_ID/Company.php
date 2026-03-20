@@ -47,9 +47,9 @@ class Company extends \Faker\Provider\Company
      *
      * @return string company prefix
      */
-    public static function companyPrefix()
+    public function companyPrefix()
     {
-        return static::randomElement(static::$companyPrefix);
+        return $this->randomElement(static::$companyPrefix);
     }
 
     /**
@@ -57,8 +57,8 @@ class Company extends \Faker\Provider\Company
      *
      * @return string company suffix
      */
-    public static function companySuffix()
+    public function companySuffix()
     {
-        return static::randomElement(static::$companySuffix);
+        return $this->randomElement(static::$companySuffix);
     }
 }

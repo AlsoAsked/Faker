@@ -2,6 +2,8 @@
 
 namespace Faker\Extension;
 
+use Random\Randomizer;
+
 /**
  * A class with some methods that may make building extensions easier.
  *
@@ -12,13 +14,15 @@ final class Helper
     /**
      * Returns a random element from a passed array.
      */
-    public static function randomElement(array $array)
+    public static function randomElement(array $array, Randomizer $randomizer)
     {
         if ($array === []) {
             return null;
         }
 
-        return $array[array_rand($array, 1)];
+        $key = $randomizer->pickArrayKeys($array, 1)[0];
+
+        return $array[$key];
     }
 
     /**
@@ -27,7 +31,7 @@ final class Helper
      *
      * @param string $string String that needs to bet parsed
      */
-    public static function numerify(string $string): string
+    public static function numerify(string $string, Randomizer $randomizer): string
     {
         // instead of using randomDigit() several times, which is slow,
         // count the number of hashes and generate once a large number
@@ -42,13 +46,13 @@ final class Helper
         }
 
         if ($nbReplacements = count($toReplace)) {
-            $maxAtOnce = strlen((string) mt_getrandmax()) - 1;
+            $maxAtOnce = strlen((string) PHP_INT_MAX) - 1;
             $numbers = '';
             $i = 0;
 
             while ($i < $nbReplacements) {
                 $size = min($nbReplacements - $i, $maxAtOnce);
-                $numbers .= str_pad((string) mt_rand(0, 10 ** $size - 1), $size, '0', STR_PAD_LEFT);
+                $numbers .= str_pad((string) $randomizer->getInt(0, 10 ** $size - 1), $size, '0', STR_PAD_LEFT);
                 $i += $size;
             }
 
@@ -57,8 +61,8 @@ final class Helper
             }
         }
 
-        return self::replaceWildcard($string, '%', static function () {
-            return mt_rand(1, 9);
+        return self::replaceWildcard($string, '%', static function () use ($randomizer) {
+            return $randomizer->getInt(1, 9);
         });
     }
 
@@ -67,10 +71,10 @@ final class Helper
      *
      * @param string $string String that needs to bet parsed
      */
-    public static function lexify(string $string): string
+    public static function lexify(string $string, Randomizer $randomizer): string
     {
-        return self::replaceWildcard($string, '?', static function () {
-            return chr(mt_rand(97, 122));
+        return self::replaceWildcard($string, '?', static function () use ($randomizer) {
+            return chr($randomizer->getInt(97, 122));
         });
     }
 
@@ -80,13 +84,13 @@ final class Helper
      *
      * @param string $string String that needs to bet parsed
      */
-    public static function bothify(string $string): string
+    public static function bothify(string $string, Randomizer $randomizer): string
     {
-        $string = self::replaceWildcard($string, '*', static function () {
-            return mt_rand(0, 1) === 1 ? '#' : '?';
+        $string = self::replaceWildcard($string, '*', static function () use ($randomizer) {
+            return $randomizer->getInt(0, 1) === 1 ? '#' : '?';
         });
 
-        return self::lexify(self::numerify($string));
+        return self::lexify(self::numerify($string, $randomizer), $randomizer);
     }
 
     private static function replaceWildcard(string $string, string $wildcard, callable $callback): string

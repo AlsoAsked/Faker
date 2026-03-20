@@ -5,18 +5,14 @@ declare(strict_types=1);
 namespace Faker\Core;
 
 use Faker\Extension;
+use Faker\Extension\NumberExtension;
 
 /**
  * @experimental This class is experimental and does not fall under our BC promise
  */
-final class Coordinates implements Extension\Extension
+final class Coordinates implements Extension\Extension, Extension\GeneratorAwareExtension
 {
-    private Extension\NumberExtension $numberExtension;
-
-    public function __construct(?Extension\NumberExtension $numberExtension = null)
-    {
-        $this->numberExtension = $numberExtension ?: new Number();
-    }
+    use Extension\GeneratorAwareExtensionTrait;
 
     /**
      * @example '77.147489'
@@ -73,6 +69,6 @@ final class Coordinates implements Extension\Extension
             throw new \LogicException('Invalid coordinates boundaries');
         }
 
-        return $this->numberExtension->randomFloat($nbMaxDecimals, $min, $max);
+        return $this->generator->ext(NumberExtension::class)->randomFloat($nbMaxDecimals, $min, $max);
     }
 }

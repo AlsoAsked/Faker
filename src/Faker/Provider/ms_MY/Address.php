@@ -500,9 +500,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function buildingPrefix()
+    public function buildingPrefix()
     {
-        return static::randomElement(static::$buildingPrefix);
+        return $this->randomElement(static::$buildingPrefix);
     }
 
     /**
@@ -512,9 +512,9 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function buildingNumber()
+    public function buildingNumber()
     {
-        return static::toUpper(static::lexify(static::numerify(static::randomElement(static::$buildingNumber))));
+        return $this->toUpper($this->lexify($this->numerify($this->randomElement(static::$buildingNumber))));
     }
 
     /**
@@ -524,7 +524,7 @@ class Address extends \Faker\Provider\Address
      */
     public function streetPrefix()
     {
-        $format = static::randomElement(static::$streetPrefix);
+        $format = $this->randomElement(static::$streetPrefix);
 
         return $this->generator->parse($format);
     }
@@ -538,7 +538,7 @@ class Address extends \Faker\Provider\Address
      */
     public function streetName()
     {
-        $format = static::toUpper(static::lexify(static::numerify(static::randomElement(static::$streetNameFormats))));
+        $format = $this->toUpper($this->lexify($this->numerify($this->randomElement(static::$streetNameFormats))));
 
         return $this->generator->parse($format);
     }
@@ -552,7 +552,7 @@ class Address extends \Faker\Provider\Address
      */
     public function township()
     {
-        $format = static::toUpper(static::lexify(static::numerify(static::randomElement(static::$townshipFormats))));
+        $format = $this->toUpper($this->lexify($this->numerify($this->randomElement(static::$townshipFormats))));
 
         return $this->generator->parse($format);
     }
@@ -566,7 +566,7 @@ class Address extends \Faker\Provider\Address
      */
     public function townshipPrefixAbbr()
     {
-        return static::randomElement(static::$townshipPrefixAbbr);
+        return $this->randomElement(static::$townshipPrefixAbbr);
     }
 
     /**
@@ -578,7 +578,7 @@ class Address extends \Faker\Provider\Address
      */
     public function townshipPrefix()
     {
-        return static::randomElement(static::$townshipPrefix);
+        return $this->randomElement(static::$townshipPrefix);
     }
 
     /**
@@ -588,7 +588,7 @@ class Address extends \Faker\Provider\Address
      */
     public function townshipSuffix()
     {
-        return static::randomElement(static::$townshipSuffix);
+        return $this->randomElement(static::$townshipSuffix);
     }
 
     /**
@@ -602,65 +602,65 @@ class Address extends \Faker\Provider\Address
      *
      * @return string
      */
-    public static function postcode($state = null)
+    public function postcode($state = null)
     {
         $format = [
             'perlis' => [ // (01000 - 02800)
-                '0' . self::numberBetween(1000, 2800),
+                '0' . $this->numberBetween(1000, 2800),
             ],
             'kedah' => [ // (05000 - 09810)
-                '0' . self::numberBetween(5000, 9810),
+                '0' . $this->numberBetween(5000, 9810),
             ],
             'penang' => [ // (10000 - 14400)
-                self::numberBetween(10000, 14400),
+                $this->numberBetween(10000, 14400),
             ],
             'kelantan' => [ // (15000 - 18500)
-                self::numberBetween(15000, 18500),
+                $this->numberBetween(15000, 18500),
             ],
             'terengganu' => [ // (20000 - 24300)
-                self::numberBetween(20000, 24300),
+                $this->numberBetween(20000, 24300),
             ],
             'pahang' => [ // (25000 - 28800 | 39000 - 39200 | 49000, 69000)
-                self::numberBetween(25000, 28800),
-                self::numberBetween(39000, 39200),
-                self::numberBetween(49000, 69000),
+                $this->numberBetween(25000, 28800),
+                $this->numberBetween(39000, 39200),
+                $this->numberBetween(49000, 69000),
             ],
             'perak' => [ // (30000 - 36810)
-                self::numberBetween(30000, 36810),
+                $this->numberBetween(30000, 36810),
             ],
             'selangor' => [ // (40000 - 48300 | 63000 - 68100)
-                self::numberBetween(40000, 48300),
-                self::numberBetween(63000, 68100),
+                $this->numberBetween(40000, 48300),
+                $this->numberBetween(63000, 68100),
             ],
             'kl' => [ // (50000 - 60000)
-                self::numberBetween(50000, 60000),
+                $this->numberBetween(50000, 60000),
             ],
             'putrajaya' => [ // (62000 - 62988)
-                self::numberBetween(62000, 62988),
+                $this->numberBetween(62000, 62988),
             ],
             'nsembilan' => [ // (70000 - 73509)
-                self::numberBetween(70000, 73509),
+                $this->numberBetween(70000, 73509),
             ],
             'melaka' => [ // (75000 - 78309)
-                self::numberBetween(75000, 78309),
+                $this->numberBetween(75000, 78309),
             ],
             'johor' => [ // (79000 - 86900)
-                self::numberBetween(79000, 86900),
+                $this->numberBetween(79000, 86900),
             ],
             'labuan' => [ // (87000 - 87033)
-                self::numberBetween(87000, 87033),
+                $this->numberBetween(87000, 87033),
             ],
             'sabah' => [ // (88000 - 91309)
-                self::numberBetween(88000, 91309),
+                $this->numberBetween(88000, 91309),
             ],
             'sarawak' => [ // (93000 - 98859)
-                self::numberBetween(93000, 98859),
+                $this->numberBetween(93000, 98859),
             ],
         ];
 
-        $postcode = null === $state ? static::randomElement($format) : $format[$state];
+        $postcode = null === $state ? $this->randomElement($format) : $format[$state];
 
-        return (string) static::randomElement($postcode);
+        return (string) $this->randomElement($postcode);
     }
 
     /**
@@ -672,10 +672,10 @@ class Address extends \Faker\Provider\Address
      */
     public function townState()
     {
-        $state = static::randomElement(array_keys(static::$states));
-        $postcode = static::postcode($state);
-        $town = static::randomElement(static::$towns[$state]);
-        $state = static::randomElement(static::$states[$state]);
+        $state = $this->randomElement(array_keys(static::$states));
+        $postcode = $this->postcode($state);
+        $town = $this->randomElement(static::$towns[$state]);
+        $state = $this->randomElement(static::$states[$state]);
 
         return $postcode . ' ' . $town . ', ' . $state;
     }
@@ -689,9 +689,9 @@ class Address extends \Faker\Provider\Address
      */
     public function city()
     {
-        $state = static::randomElement(array_keys(static::$towns));
+        $state = $this->randomElement(array_keys(static::$towns));
 
-        return static::randomElement(static::$towns[$state]);
+        return $this->randomElement(static::$towns[$state]);
     }
 
     /**
@@ -703,8 +703,8 @@ class Address extends \Faker\Provider\Address
      */
     public function state()
     {
-        $state = static::randomElement(array_keys(static::$states));
+        $state = $this->randomElement(array_keys(static::$states));
 
-        return static::randomElement(static::$states[$state]);
+        return $this->randomElement(static::$states[$state]);
     }
 }

@@ -22,19 +22,19 @@ class DateTime extends \Faker\Provider\DateTime
         '{{dayOfMonth}}. {{monthNameGenitive}} {{year}}',
     ];
 
-    public static function monthName($max = 'now')
+    public function monthName($max = 'now')
     {
         return static::$months[parent::month($max) - 1];
     }
 
-    public static function monthNameGenitive($max = 'now')
+    public function monthNameGenitive($max = 'now')
     {
         return static::$monthsGenitive[parent::month($max) - 1];
     }
 
-    public static function dayOfWeek($max = 'now')
+    public function dayOfWeek($max = 'now')
     {
-        return static::$days[static::dateTime($max)->format('w')];
+        return static::$days[$this->dateTime($max)->format('w')];
     }
 
     /**
@@ -44,9 +44,9 @@ class DateTime extends \Faker\Provider\DateTime
      *
      * @example '2'
      */
-    public static function dayOfMonth($max = 'now')
+    public function dayOfMonth($max = 'now')
     {
-        return static::dateTime($max)->format('j');
+        return $this->dateTime($max)->format('j');
     }
 
     /**
@@ -58,7 +58,7 @@ class DateTime extends \Faker\Provider\DateTime
      */
     public function formattedDate()
     {
-        $format = static::randomElement(static::$formattedDateFormat);
+        $format = $this->randomElement(static::$formattedDateFormat);
 
         return $this->generator->parse($format);
     }

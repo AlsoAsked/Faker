@@ -46,7 +46,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$catchPhraseWords as &$word) {
-            $result[] = static::randomElement($word);
+            $result[] = $this->randomElement($word);
         }
 
         return implode(' ', $result);
@@ -60,7 +60,7 @@ class Company extends \Faker\Provider\Company
         $result = [];
 
         foreach (static::$bsWords as &$word) {
-            $result[] = static::randomElement($word);
+            $result[] = $this->randomElement($word);
         }
 
         return implode(' ', $result);
@@ -73,9 +73,9 @@ class Company extends \Faker\Provider\Company
      *
      * @return string
      */
-    public static function vat()
+    public function vat()
     {
-        $code = sprintf('%s%03d', static::numerify('#######'), self::numberBetween(1, 121));
+        $code = sprintf('%s%03d', $this->numerify('#######'), $this->numberBetween(1, 121));
 
         return sprintf('IT%s%d', $code, Luhn::computeCheckDigit($code));
     }
@@ -88,8 +88,8 @@ class Company extends \Faker\Provider\Company
      * @deprecated use {@link \Faker\Provider\it_IT\Company::vat()} instead
      * @see \Faker\Provider\it_IT\Company::vat()
      */
-    public static function vatId()
+    public function vatId()
     {
-        return self::vat();
+        return $this->vat();
     }
 }

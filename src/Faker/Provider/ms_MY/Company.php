@@ -88,9 +88,9 @@ class Company extends \Faker\Provider\Company
      *
      * @example 'AirAsia'
      */
-    public static function companyName()
+    public function companyName()
     {
-        return static::randomElement(static::$companies);
+        return $this->randomElement(static::$companies);
     }
 
     /**
@@ -98,8 +98,8 @@ class Company extends \Faker\Provider\Company
      *
      * @example 'Automobil'
      */
-    public static function industry()
+    public function industry()
     {
-        return static::randomElement(static::$industry);
+        return $this->randomElement(static::$industry);
     }
 }

@@ -70,26 +70,26 @@ class Address extends \Faker\Provider\Address
     /**
      * @example 111
      */
-    public static function postcode1()
+    public function postcode1()
     {
-        return self::numberBetween(100, 999);
+        return $this->numberBetween(100, 999);
     }
 
     /**
      * @example 2222
      */
-    public static function postcode2()
+    public function postcode2()
     {
-        return self::numberBetween(1000, 9999);
+        return $this->numberBetween(1000, 9999);
     }
 
     /**
      * @example 1112222
      */
-    public static function postcode()
+    public function postcode()
     {
-        $postcode1 = static::postcode1();
-        $postcode2 = static::postcode2();
+        $postcode1 = $this->postcode1();
+        $postcode2 = $this->postcode2();
 
         return $postcode1 . $postcode2;
     }
@@ -97,18 +97,18 @@ class Address extends \Faker\Provider\Address
     /**
      * @example '東京都'
      */
-    public static function prefecture()
+    public function prefecture()
     {
-        return static::randomElement(static::$prefecture);
+        return $this->randomElement(static::$prefecture);
     }
 
     /**
      * @example '北区'
      */
-    public static function ward()
+    public function ward()
     {
-        $ward = static::randomElement(static::$ward);
-        $suffix = static::randomElement(static::$wardSuffix);
+        $ward = $this->randomElement(static::$ward);
+        $suffix = $this->randomElement(static::$wardSuffix);
 
         return $ward . $suffix;
     }
@@ -118,19 +118,19 @@ class Address extends \Faker\Provider\Address
      *
      * @return int
      */
-    public static function areaNumber()
+    public function areaNumber()
     {
-        return self::numberBetween(1, 10);
+        return $this->numberBetween(1, 10);
     }
 
-    public static function buildingNumber()
+    public function buildingNumber()
     {
-        return (string) self::numberBetween(101, 110);
+        return (string) $this->numberBetween(101, 110);
     }
 
     public function secondaryAddress()
     {
-        $format = static::randomElement(static::$secondaryAddressFormats);
+        $format = $this->randomElement(static::$secondaryAddressFormats);
 
         return $this->generator->parse($format);
     }
